@@ -1,0 +1,14 @@
+{
+  "name": "agnote",
+  "productName": "agnote",
+  "version": "1.0.0",
+  "description": "Ứng dụng ghi chú và vẽ cá nhân",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^45.7.0"
+  }
+}

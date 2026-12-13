@@ -1,0 +1,179 @@
+const { app, BrowserWindow, ipcMain, dialog, shell, clipboard, nativeImage, Menu } = require('electron');
+const path = require('path');
+const fs = require('fs');
+
+// Dữ liệu nằm cạnh app: data/pages/<id>.json (thông tin trang) + <id>.html (nội dung ghi chú)
+const ROOT = process.env.AGNOTE_DATA || path.join(__dirname, 'data');
+const PAGES = path.join(ROOT, 'pages');
+const SETTINGS = path.join(ROOT, 'settings.json');
+const BOUNDS = path.join(ROOT, 'window.json');
+const TASKS = path.join(ROOT, 'tasks.json');
+const CONTENT = { text: '.html', board: '.board.json' };
+fs.mkdirSync(PAGES, { recursive: true });
+
+const safe = id => (/^[a-z0-9-]+$/i.test(String(id)) ? String(id) : null);
+const file = (id, ext) => path.join(PAGES, id + ext);
+const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
+function writeAtomic(f, data) {
+  const t = f + '.tmp';
+  fs.writeFileSync(t, data);
+  fs.renameSync(t, f);
+}
+
+if (!app.requestSingleInstanceLock()) app.quit();
+app.setAppUserModelId('agnote');
+let win;
+
+function createWindow() {
+  const b = { width: 1280, height: 820, ...readJson(BOUNDS, {}) };
+  const icon = path.join(__dirname, 'agnote.png');
+  win = new BrowserWindow({
+    x: b.x, y: b.y, width: b.width, height: b.height,
+    minWidth: 780, minHeight: 520,
+    title: 'agnote',
+    icon: fs.existsSync(icon) ? icon : undefined,
+    backgroundColor: '#1d1726',
+    titleBarStyle: 'hidden',
+    titleBarOverlay: { color: '#fdfcfe', symbolColor: '#3b2f4d', height: 40 },
+    show: false,
+    webPreferences: {
+      preload: path.join(__dirname, 'preload.js'),
+      contextIsolation: true,
+      nodeIntegration: false,
+      spellcheck: false
+    }
+  });
+  if (b.max) win.maximize();
+  // Để ghim vào taskbar từ cửa sổ đang chạy mở lại đúng agnote (không phải Electron trống)
+  if (process.platform === 'win32') win.setAppDetails({
+    appId: 'agnote',
+    appIconPath: path.join(__dirname, 'agnote.ico'),
+    relaunchCommand: `"${process.execPath}" "${__dirname}"`,
+    relaunchDisplayName: 'agnote'
+  });
+  win.once('ready-to-show', () => win.show());
+  win.loadFile(path.join(__dirname, 'index.html'));
+  win.webContents.setWindowOpenHandler(({ url }) => {
+    if (/^(https?:|mailto:)/i.test(url)) shell.openExternal(url);
+    return { action: 'deny' };
+  });
+  win.webContents.on('will-navigate', e => e.preventDefault());
+
+  // Lưu nốt trang đang mở trước khi đóng cửa sổ
+  let allowClose = false;
+  win.on('close', e => {
+    try { fs.writeFileSync(BOUNDS, JSON.stringify({ ...win.getNormalBounds(), max: win.isMaximized() })); } catch {}
+    if (allowClose) return;
+    e.preventDefault();
+    win.webContents.send('flush');
+    setTimeout(() => { allowClose = true; win.close(); }, 3000);
+  });
+  ipcMain.once('flushed', () => { allowClose = true; win.close(); });
+}
+
+app.on('second-instance', () => {
+  if (win) { if (win.isMinimized()) win.restore(); win.focus(); }
+});
+app.whenReady().then(() => {
+  Menu.setApplicationMenu(null);
+  createWindow();
+});
+app.on('window-all-closed', () => app.quit());
+
+ipcMain.handle('list', () =>
+  fs.readdirSync(PAGES).filter(f => f.endsWith('.json') && !f.endsWith('.board.json'))
+    .map(f => readJson(path.join(PAGES, f), null)).filter(Boolean)
+);
+
+ipcMain.handle('load', (e, id) => {
+  id = safe(id);
+  if (!id) throw new Error('bad id');
+  const meta = readJson(file(id, '.json'), null);
+  if (!meta) throw new Error('missing page');
+  const f = file(id, CONTENT[meta.type] || '.html');
+  return { meta, content: fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '' };
+});
+
+// content === undefined: chỉ lưu thông tin trang (đổi tên, di chuyển, ghim)
+ipcMain.handle('save', (e, meta, content) => {
+  const id = safe(meta && meta.id);
+  if (!id) throw new Error('bad id');
+  if (content !== undefined) writeAtomic(file(id, CONTENT[meta.type] || '.html'), String(content));
+  writeAtomic(file(id, '.json'), JSON.stringify(meta));
+  return true;
+});
+
+ipcMain.handle('remove', async (e, ids) => {
+  for (const raw of [].concat(ids)) {
+    const id = safe(raw);
+    if (!id) continue;
+    for (const ext of ['.json', ...Object.values(CONTENT)]) {
+      const f = file(id, ext);
+      if (!fs.existsSync(f)) continue;
+      try { await shell.trashItem(f); } catch { fs.unlinkSync(f); }
+    }
+  }
+  return true;
+});
+
+ipcMain.handle('getTasks', () => readJson(TASKS, []));
+ipcMain.handle('setTasks', (e, list) => {
+  if (!Array.isArray(list)) return false;
+  writeAtomic(TASKS, JSON.stringify(list));
+  return true;
+});
+
+ipcMain.handle('getSettings', () => readJson(SETTINGS, {}));
+ipcMain.handle('setSettings', (e, patch) => {
+  const s = { ...readJson(SETTINGS, {}), ...patch };
+  writeAtomic(SETTINGS, JSON.stringify(s, null, 2));
+  return s;
+});
+
+ipcMain.handle('setTitleBar', (e, { color, symbolColor }) => {
+  try { win.setTitleBarOverlay({ color, symbolColor, height: 40 }); } catch {}
+  try { win.setBackgroundColor(color); } catch {}
+});
+
+const cleanName = n => String(n || 'agnote').replace(/[\\/:*?"<>|]/g, '_').trim().slice(0, 120) || 'agnote';
+const FILTERS = {
+  pdf: [{ name: 'PDF', extensions: ['pdf'] }],
+  html: [{ name: 'Trang web', extensions: ['html'] }],
+  txt: [{ name: 'Văn bản', extensions: ['txt'] }],
+  md: [{ name: 'Markdown', extensions: ['md'] }],
+  png: [{ name: 'Ảnh PNG', extensions: ['png'] }],
+  svg: [{ name: 'Ảnh vector SVG', extensions: ['svg'] }]
+};
+
+ipcMain.handle('export', async (e, { name, ext, data }) => {
+  const r = await dialog.showSaveDialog(win, {
+    defaultPath: path.join(app.getPath('documents'), cleanName(name) + '.' + ext),
+    filters: FILTERS[ext]
+  });
+  if (r.canceled || !r.filePath) return false;
+  if (ext === 'pdf') {
+    // data là trang HTML hoàn chỉnh: mở ẩn rồi in ra PDF
+    const tmp = path.join(app.getPath('temp'), `agnote-${Date.now()}.html`);
+    fs.writeFileSync(tmp, String(data));
+    const w = new BrowserWindow({ show: false, webPreferences: { javascript: false } });
+    try {
+      await w.loadFile(tmp);
+      const pdf = await w.webContents.printToPDF({ printBackground: true, pageSize: 'A4' });
+      fs.writeFileSync(r.filePath, pdf);
+    } finally {
+      w.destroy();
+      fs.unlink(tmp, () => {});
+    }
+  } else {
+    const s = String(data);
+    fs.writeFileSync(r.filePath, s.startsWith('data:') ? Buffer.from(s.split(',')[1], 'base64') : s);
+  }
+  return r.filePath;
+});
+
+ipcMain.handle('copyImage', (e, dataUrl) => {
+  clipboard.writeImage(nativeImage.createFromDataURL(dataUrl));
+  return true;
+});
+
+ipcMain.handle('openDir', () => shell.openPath(PAGES));

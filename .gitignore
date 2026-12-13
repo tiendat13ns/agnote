@@ -1,0 +1,16 @@
+# Dữ liệu cá nhân (ghi chú, bảng vẽ, việc cần làm, cài đặt) — KHÔNG đưa lên git
+data/
+
+# Thư viện cài lại được bằng `npm install`
+node_modules/
+
+# File build
+dist/
+out/
+
+# Rác hệ thống / tạm
+*.tmp
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>agnote</title>
+<link rel="icon" href="agnote.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <div class="sidetop drag">
+      <img class="logo" src="agnote.png" alt="" draggable="false"><b>agnote</b>
+      <button id="collapse" class="ghost" data-i="sidebar" title="Ẩn thanh bên (Ctrl+\)"></button>
+    </div>
+    <label class="search"><span data-i="search"></span><input id="q" type="search" placeholder="Tìm trang… (Ctrl+P)" autocomplete="off"></label>
+    <div class="newrow">
+      <button id="newPage" class="newpage" data-i="plus" title="Trang ghi chú mới (Ctrl+N)">Trang mới</button>
+      <button id="newBoard" class="newpage" data-i="board" title="Trang vẽ mới (Ctrl+Shift+D)">Trang vẽ</button>
+    </div>
+    <button id="tasksBtn" data-i="calendar" title="Việc cần làm (Ctrl+T)"><span class="nm">Việc cần làm</span><span id="tasksBadge" hidden></span></button>
+    <nav id="nav"></nav>
+    <div id="pickBar" hidden>
+      <span id="pickN"></span>
+      <button id="pickDel" class="danger" title="Xóa các trang đã chọn (Delete)">Xóa</button>
+      <button id="pickClear" title="Bỏ chọn (Esc)">Bỏ chọn</button>
+    </div>
+    <button id="helpBtn" data-i="help" title="Hướng dẫn sử dụng (F1)">Hướng dẫn sử dụng</button>
+    <div class="sidefoot">
+      <button id="themeBtn" data-i="palette">Giao diện</button>
+      <button id="openDir" data-i="folder" title="Mở thư mục chứa dữ liệu"></button>
+    </div>
+    <div id="resizer" title="Kéo để đổi độ rộng"></div>
+  </aside>
+
+  <main id="main">
+    <header id="top" class="drag">
+      <button id="expand" class="ghost" data-i="sidebar" title="Hiện thanh bên (Ctrl+\)" hidden></button>
+      <nav id="crumbs"></nav>
+      <span id="status"></span>
+      <div id="acts">
+        <button id="pin" data-i="pin" title="Ghim trang"></button>
+        <button id="copyImg" data-i="copy" title="Sao chép bảng vẽ thành ảnh" hidden></button>
+        <button id="export" data-i="download" title="Xuất file (Ctrl+Shift+E)"></button>
+        <button id="more" data-i="more" title="Tùy chọn khác"></button>
+      </div>
+    </header>
+
+    <div id="toolbar" class="tools" hidden>
+      <select id="block" title="Kiểu đoạn">
+        <option value="p">Văn bản</option>
+        <option value="h1">Tiêu đề 1</option>
+        <option value="h2">Tiêu đề 2</option>
+        <option value="h3">Tiêu đề 3</option>
+        <option value="blockquote">Trích dẫn</option>
+        <option value="pre">Khối code</option>
+      </select>
+      <span class="sep"></span>
+      <button data-cmd="bold" title="In đậm (Ctrl+B)"><b>B</b></button>
+      <button data-cmd="italic" title="In nghiêng (Ctrl+I)"><i>I</i></button>
+      <button data-cmd="underline" title="Gạch chân (Ctrl+U)"><u>U</u></button>
+      <button data-cmd="strikeThrough" title="Gạch ngang"><s>S</s></button>
+      <button data-pop="fg" class="cbtn" title="Màu chữ"><span class="glyph">A</span><i id="fgBar"></i></button>
+      <button data-pop="hl" class="cbtn" title="Tô nền chữ"><span data-i="marker"></span><i id="hlBar"></i></button>
+      <span class="sep"></span>
+      <button data-cmd="ul" data-i="list" title="Danh sách gạch đầu dòng (gõ - rồi dấu cách)"></button>
+      <button data-cmd="ol" data-i="olist" title="Danh sách số (gõ 1. rồi dấu cách)"></button>
+      <button data-cmd="todo" data-i="check" title="Checklist (gõ [] rồi dấu cách)"></button>
+      <button data-cmd="outdent" data-i="outdent" title="Lùi ra (Shift+Tab)"></button>
+      <button data-cmd="indent" data-i="indent" title="Thụt vào (Tab)"></button>
+      <span class="sep"></span>
+      <button data-cmd="alignLeft" data-i="alignLeft" title="Căn trái (Ctrl+L)"></button>
+      <button data-cmd="alignCenter" data-i="alignCenter" title="Căn giữa (Ctrl+E)"></button>
+      <button data-cmd="alignRight" data-i="alignRight" title="Căn phải (Ctrl+R)"></button>
+      <button data-cmd="alignJustify" data-i="alignJustify" title="Căn đều hai bên (Ctrl+J)"></button>
+      <span class="sep"></span>
+      <button data-cmd="link" data-i="link" title="Liên kết (Ctrl+K)"></button>
+      <button data-cmd="image" data-i="image" title="Chèn ảnh (hoặc dán Ctrl+V)"></button>
+      <button data-cmd="table" data-i="table" title="Chèn bảng"></button>
+      <button data-cmd="hr" data-i="hr" title="Đường kẻ ngang"></button>
+      <button data-cmd="subpage" data-i="page" title="Tạo trang con"></button>
+      <button data-cmd="removeFormat" data-i="eraseFmt" title="Xóa định dạng"></button>
+      <span class="sep"></span>
+      <button data-cmd="undo" data-i="undo" title="Hoàn tác (Ctrl+Z)"></button>
+      <button data-cmd="redo" data-i="redo" title="Làm lại (Ctrl+Y)"></button>
+      <span id="words"></span>
+    </div>
+
+    <div id="scroller" hidden>
+      <div class="docwrap">
+        <textarea id="title" rows="1" placeholder="Không tiêu đề" spellcheck="false"></textarea>
+        <div id="editor"></div>
+      </div>
+    </div>
+
+    <div id="boardWrap" hidden>
+      <input id="bTitle" placeholder="Bảng vẽ không tên" autocomplete="off" spellcheck="false">
+      <div id="boardView"></div>
+    </div>
+
+    <div id="tasksWrap" hidden></div>
+
+    <div id="empty" hidden>
+      <div class="hero">
+        <svg viewBox="0 0 240 150" class="art" aria-hidden="true">
+          <rect x="20" y="12" width="128" height="126" rx="12" fill="var(--page)" stroke="var(--line)" stroke-width="2"/>
+          <rect x="38" y="30" width="64" height="10" rx="5" fill="var(--strong)"/>
+          <path d="M38 60h8M54 60h70M50 76h8M66 76h52M38 92h8M54 92h60" stroke="var(--mut)" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+          <rect x="38" y="106" width="12" height="12" rx="3" fill="var(--acc)"/>
+          <path d="M58 112h44" stroke="var(--mut)" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+          <rect x="118" y="44" width="104" height="92" rx="12" fill="var(--accs)" stroke="var(--line)" stroke-width="2"/>
+          <path d="M134 112c10-22 22-34 32-22s14 18 24-4 16-20 20-14" fill="none" stroke="var(--acc)" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <h1>Chưa có trang nào được mở</h1>
+        <p>Tạo một trang mới để bắt đầu ghi chép, hoặc chọn một trang ở thanh bên.</p>
+        <button class="primary" id="emptyNew" data-i="plus">Trang mới</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="tblbar" class="floatbar" hidden>
+  <button data-t="rowAdd" data-i="rowAdd">Hàng</button>
+  <button data-t="colAdd" data-i="colAdd">Cột</button>
+  <button data-t="head" title="Bật/tắt hàng tiêu đề">Hàng tiêu đề</button>
+  <span class="sep"></span>
+  <button data-t="rowDel" title="Xóa hàng đang chọn">Xóa hàng</button>
+  <button data-t="colDel" title="Xóa cột đang chọn">Xóa cột</button>
+  <button data-t="del" data-i="trash" title="Xóa cả bảng"></button>
+</div>
+<div id="imgbar" class="floatbar" hidden>
+  <button data-w="25%">Nhỏ</button>
+  <button data-w="50%">Vừa</button>
+  <button data-w="100%">Rộng</button>
+  <button data-w="">Gốc</button>
+  <span class="sep"></span>
+  <button data-w="del" data-i="trash" title="Xóa ảnh"></button>
+</div>
+<div id="pop" hidden></div>
+<div id="modal" hidden>
+  <div class="box" role="dialog" aria-modal="true">
+    <p id="mMsg"></p>
+    <div id="mBody"></div>
+    <div id="mBtns"></div>
+  </div>
+</div>
+<div id="toast" hidden></div>
+<input type="file" id="file" accept="image/*" hidden>
+<script src="theme.js"></script>
+<script src="editor.js"></script>
+<script src="board.js"></script>
+<script src="lunar.js"></script>
+<script src="tasks.js"></script>
+<script src="help.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
