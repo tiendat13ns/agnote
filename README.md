@@ -6,6 +6,11 @@
 - **Bảng vẽ**: vẽ tay, hình khối, mũi tên nối, giấy note, ảnh; xuất PNG/SVG.
 - **Việc cần làm**: danh sách theo ngày / tuần / tháng, lịch có âm lịch Việt Nam.
 - Giao diện sáng / tối / theo Windows, chế độ dịu mắt, đổi màu nhấn.
+- 4 ngôn ngữ: Tiếng Việt, English, Español, 日本語 (đổi ở nút **Giao diện**).
+
+## Thêm / sửa bản dịch
+
+Tiếng Việt là ngôn ngữ gốc trong code: mọi chữ hiển thị viết dạng `_t('chuỗi tiếng Việt')`. Bản dịch nằm trong `lang/en.js`, `lang/es.js`, `lang/ja.js` (bảng chữ, hướng dẫn sử dụng, trang chào mừng). Chuỗi chưa dịch sẽ hiện tiếng Việt.
 
 ## Chạy thử
 

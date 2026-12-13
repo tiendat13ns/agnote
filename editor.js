@@ -336,7 +336,7 @@ function createEditor(root, hooks) {
     if (s.rangeCount && inside(s.anchorNode)) lastRange = s.getRangeAt(0).cloneRange();
     const keep = lastRange;
     const existing = el(s.anchorNode)?.closest('a:not(.pagelink)');
-    const r = await hooks.ask({ msg: 'Chèn liên kết', html: `<label>Địa chỉ<input name="url" placeholder="https://…" value="${existing ? esc(existing.getAttribute('href')) : ''}"></label>` });
+    const r = await hooks.ask({ msg: _t('Chèn liên kết'), html: `<label>${_t('Địa chỉ')}<input name="url" placeholder="https://…" value="${existing ? esc(existing.getAttribute('href')) : ''}"></label>` });
     lastRange = keep;
     if (!r) return;
     let url = (r.f.url || '').trim();
@@ -358,7 +358,7 @@ function createEditor(root, hooks) {
     root.focus();
     if (keep) { sel().removeAllRanges(); sel().addRange(keep); }
     flushRec();
-    document.execCommand('insertHTML', false, `<p><a class="pagelink" data-page="${esc(pg.id)}" contenteditable="false" href="#">${esc(pg.title || 'Không tiêu đề')}</a></p><p><br></p>`);
+    document.execCommand('insertHTML', false, `<p><a class="pagelink" data-page="${esc(pg.id)}" contenteditable="false" href="#">${esc(pg.title || _t('Không tiêu đề'))}</a></p><p><br></p>`);
     record(true);
     changed();
     hooks.openPage(pg.id, { focusTitle: true });
@@ -434,20 +434,20 @@ function createEditor(root, hooks) {
 
   // ---------- Menu "/" ----------
   const CMDS = [
-    { t: 'Văn bản', d: 'Đoạn văn thường', kw: 'text paragraph van ban doan', i: 'text', run: () => setBlock('p') },
-    { t: 'Tiêu đề 1', d: 'Tiêu đề lớn', kw: 'h1 heading tieu de', i: 'h1', run: () => setBlock('h1') },
-    { t: 'Tiêu đề 2', d: 'Tiêu đề vừa', kw: 'h2 heading tieu de', i: 'h2', run: () => setBlock('h2') },
-    { t: 'Tiêu đề 3', d: 'Tiêu đề nhỏ', kw: 'h3 heading tieu de', i: 'h3', run: () => setBlock('h3') },
-    { t: 'Danh sách gạch đầu dòng', d: 'Gõ tắt: - và dấu cách', kw: 'bullet list ul danh sach gach dau dong', i: 'list', run: () => toggleList('ul') },
-    { t: 'Danh sách số', d: 'Gõ tắt: 1. và dấu cách', kw: 'number ordered ol danh sach so', i: 'olist', run: () => toggleList('ol') },
-    { t: 'Checklist', d: 'Gõ tắt: [] và dấu cách', kw: 'todo check task viec can lam', i: 'check', run: () => toggleList('todo') },
-    { t: 'Bảng', d: 'Bảng 3 × 3', kw: 'table bang grid', i: 'table', run: () => insertTable(3, 3) },
-    { t: 'Ảnh', d: 'Chọn ảnh từ máy', kw: 'image picture anh hinh', i: 'image', run: () => { lastRange = sel().getRangeAt(0).cloneRange(); pickImage(); } },
-    { t: 'Trang con', d: 'Tạo trang ghi chú nằm trong trang này', kw: 'page subpage trang con', i: 'page', run: () => insertSubpage('text') },
-    { t: 'Trang vẽ con', d: 'Tạo bảng vẽ nằm trong trang này', kw: 'board draw whiteboard ve bang trang ve', i: 'board', run: () => insertSubpage('board') },
-    { t: 'Khối code', d: 'Gõ tắt: ``` rồi Enter', kw: 'code pre ma lap trinh', i: 'code', run: () => setBlock('pre') },
-    { t: 'Trích dẫn', d: 'Gõ tắt: > và dấu cách', kw: 'quote blockquote trich dan', i: 'quote', run: () => setBlock('blockquote') },
-    { t: 'Đường kẻ ngang', d: 'Ngăn cách các phần', kw: 'divider hr line duong ke', i: 'hr', run: insertHr }
+    { t: _t('Văn bản'), d: _t('Đoạn văn thường'), kw: 'text paragraph van ban doan', i: 'text', run: () => setBlock('p') },
+    { t: _t('Tiêu đề 1'), d: _t('Tiêu đề lớn'), kw: 'h1 heading tieu de', i: 'h1', run: () => setBlock('h1') },
+    { t: _t('Tiêu đề 2'), d: _t('Tiêu đề vừa'), kw: 'h2 heading tieu de', i: 'h2', run: () => setBlock('h2') },
+    { t: _t('Tiêu đề 3'), d: _t('Tiêu đề nhỏ'), kw: 'h3 heading tieu de', i: 'h3', run: () => setBlock('h3') },
+    { t: _t('Danh sách gạch đầu dòng'), d: _t('Gõ tắt: - và dấu cách'), kw: 'bullet list ul danh sach gach dau dong', i: 'list', run: () => toggleList('ul') },
+    { t: _t('Danh sách số'), d: _t('Gõ tắt: 1. và dấu cách'), kw: 'number ordered ol danh sach so', i: 'olist', run: () => toggleList('ol') },
+    { t: _t('Checklist'), d: _t('Gõ tắt: [] và dấu cách'), kw: 'todo check task viec can lam', i: 'check', run: () => toggleList('todo') },
+    { t: _t('Bảng'), d: _t('Bảng 3 × 3'), kw: 'table bang grid', i: 'table', run: () => insertTable(3, 3) },
+    { t: _t('Ảnh'), d: _t('Chọn ảnh từ máy'), kw: 'image picture anh hinh', i: 'image', run: () => { lastRange = sel().getRangeAt(0).cloneRange(); pickImage(); } },
+    { t: _t('Trang con'), d: _t('Tạo trang ghi chú nằm trong trang này'), kw: 'page subpage trang con', i: 'page', run: () => insertSubpage('text') },
+    { t: _t('Trang vẽ con'), d: _t('Tạo bảng vẽ nằm trong trang này'), kw: 'board draw whiteboard ve bang trang ve', i: 'board', run: () => insertSubpage('board') },
+    { t: _t('Khối code'), d: _t('Gõ tắt: ``` rồi Enter'), kw: 'code pre ma lap trinh', i: 'code', run: () => setBlock('pre') },
+    { t: _t('Trích dẫn'), d: _t('Gõ tắt: > và dấu cách'), kw: 'quote blockquote trich dan', i: 'quote', run: () => setBlock('blockquote') },
+    { t: _t('Đường kẻ ngang'), d: _t('Ngăn cách các phần'), kw: 'divider hr line duong ke', i: 'hr', run: insertHr }
   ];
   const menu = document.createElement('div');
   menu.className = 'slash';
@@ -480,7 +480,7 @@ function createEditor(root, hooks) {
   function renderSlash() {
     menu.innerHTML = slash.items.length
       ? slash.items.map((c, i) => `<button class="${i === slash.idx ? 'on' : ''}" data-k="${i}" tabindex="-1"><span class="ic">${icon(c.i)}</span><span><b>${c.t}</b><small>${c.d}</small></span></button>`).join('')
-      : '<p class="none">Không tìm thấy lệnh</p>';
+      : `<p class="none">${_t('Không tìm thấy lệnh')}</p>`;
     menu.hidden = false;
     const r = sel().getRangeAt(0).getBoundingClientRect();
     const h = menu.offsetHeight, w = menu.offsetWidth;
@@ -701,7 +701,7 @@ function createEditor(root, hooks) {
     if (!show) { ph.hidden = true; return; }
     const pr = root.parentElement.getBoundingClientRect(), br = b.getBoundingClientRect();
     const cs = getComputedStyle(b);
-    ph.textContent = blank && b === root.firstElementChild ? 'Bắt đầu viết, hoặc gõ / để chèn tiêu đề, bảng, checklist…' : b.tagName === 'P' ? 'Gõ / để chèn…' : 'Tiêu đề';
+    ph.textContent = blank && b === root.firstElementChild ? _t('Bắt đầu viết, hoặc gõ / để chèn tiêu đề, bảng, checklist…') : b.tagName === 'P' ? _t('Gõ / để chèn…') : _t('Tiêu đề');
     ph.style.cssText = `top:${br.top - pr.top + parseFloat(cs.paddingTop)}px;left:${br.left - pr.left + parseFloat(cs.paddingLeft)}px;font:${cs.font};`;
     ph.hidden = false;
   }
@@ -782,7 +782,7 @@ function createEditor(root, hooks) {
       root.querySelectorAll('.pagelink').forEach(a => {
         const t = hooks.pageTitle(a.dataset.page);
         a.classList.toggle('dead', t === null);
-        a.textContent = t === null ? 'Trang đã bị xóa' : t || 'Không tiêu đề';
+        a.textContent = t === null ? _t('Trang đã bị xóa') : t || _t('Không tiêu đề');
       });
     },
     updatePh,

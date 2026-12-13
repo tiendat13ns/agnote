@@ -3,6 +3,7 @@ const $ = s => document.querySelector(s);
 function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 function norm(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[đĐ]/g, 'd').toLowerCase(); }
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+I18N.applyStatic(document.body);
 
 const ICONS = {
   pen: 'M12 20h9 M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z',
@@ -87,12 +88,13 @@ const db = window.store || {
   setSettings: async s => ls.set('settings', { ...ls.get('settings', {}), ...s }),
   exportFile: async ({ name, ext, data }) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data])); a.download = name + '.' + ext; a.click(); return true; },
   openDir: async () => {},
+  reload: async () => location.reload(),
   onFlush: () => {}
 };
 
 // ---------- Hộp thoại, popover, thông báo ----------
 const modal = $('#modal'), mBtns = $('#mBtns'), mBody = $('#mBody');
-function ask({ msg, html = '', buttons = [['Hủy', null], ['Đồng ý', true, 'primary']] }) {
+function ask({ msg, html = '', buttons = [[_t('Hủy'), null], [_t('Đồng ý'), true, 'primary']] }) {
   return new Promise(res => {
     $('#mMsg').textContent = msg;
     mBody.innerHTML = html;
@@ -148,7 +150,7 @@ let dirty = false;
 let saveT = null;
 const expanded = new Set(ls.get('exp', []));
 const saveExp = () => ls.set('exp', [...expanded]);
-const titleOf = p => (p && p.title) || 'Không tiêu đề';
+const titleOf = p => (p && p.title) || _t('Không tiêu đề');
 const parentOf = p => (p.parent && pages[p.parent] ? p.parent : null);
 const kids = pid => Object.values(pages).filter(p => parentOf(p) === (pid || null)).sort((a, b) => (a.order ?? 0) - (b.order ?? 0) || a.created - b.created);
 function ancestors(p) { const a = []; let x = p && pages[parentOf(p)]; while (x && a.length < 50) { a.unshift(x); x = pages[parentOf(x)]; } return a; }
@@ -181,7 +183,7 @@ const tk = createTasks(tasksWrap, {
   save: list => db.setTasks(list),
   active: () => !tasksWrap.hidden && modal.hidden,
   toast,
-  onCount: n => { const b = $('#tasksBadge'); b.hidden = !n; b.textContent = n; b.title = `Hôm nay còn ${n} việc`; }
+  onCount: n => { const b = $('#tasksBadge'); b.hidden = !n; b.textContent = n; b.title = _t('Hôm nay còn {n} việc', { n }); }
 });
 async function openTasks() {
   await saveNow();
@@ -191,7 +193,7 @@ async function openTasks() {
   $('#toolbar').hidden = $('#acts').hidden = true;
   tasksWrap.hidden = false;
   $('#tasksBtn').classList.add('on');
-  $('#crumbs').innerHTML = '<span class="crumb-static">Việc cần làm</span>';
+  $('#crumbs').innerHTML = `<span class="crumb-static">${_t('Việc cần làm')}</span>`;
   setStatus('');
   hideBars();
   renderNav();
@@ -205,7 +207,7 @@ function setStatus(s) { $('#status').textContent = s; }
 function changed() {
   if (!cur) return;
   dirty = true;
-  setStatus('Đang lưu…');
+  setStatus(_t('Đang lưu…'));
   clearTimeout(saveT);
   saveT = setTimeout(saveNow, 700);
   clearTimeout(changed.w);
@@ -222,14 +224,14 @@ async function saveNow() {
   const board = m.type === 'board';
   m.text = (board ? bd.text() : ed.text()).slice(0, 20000);
   const content = board ? bd.serialize() : ed.html();
-  try { await db.save(m, content); if (m === cur && !dirty) setStatus('Đã lưu'); }
-  catch (e) { dirty = true; setStatus('Lỗi khi lưu!'); toast('Không lưu được: ' + e.message); }
+  try { await db.save(m, content); if (m === cur && !dirty) setStatus(_t('Đã lưu')); }
+  catch (e) { dirty = true; setStatus(_t('Lỗi khi lưu!')); toast(_t('Không lưu được: {e}', { e: e.message })); }
 }
-const saveMeta = m => db.save(m).catch(e => toast('Không lưu được: ' + e.message));
+const saveMeta = m => db.save(m).catch(e => toast(_t('Không lưu được: {e}', { e: e.message })));
 function updateWords() {
   if (isBoard()) { $('#words').textContent = ''; return; }
   const n = cur ? (ed.text().match(/[\p{L}\p{N}]+/gu) || []).length : 0;
-  $('#words').textContent = n ? `${n} từ` : '';
+  $('#words').textContent = n ? _t('{n} từ', { n }) : '';
 }
 
 async function newPage(parent = null, { go = true, type = 'text' } = {}) {
@@ -247,7 +249,7 @@ async function open(id, o = {}) {
   if (!pages[id]) return;
   await saveNow();
   let data;
-  try { data = await db.load(id); } catch (e) { toast('Không mở được trang'); return; }
+  try { data = await db.load(id); } catch (e) { toast(_t('Không mở được trang')); return; }
   bd.finishEdit();
   cur = pages[id];
   const board = cur.type === 'board';
@@ -295,12 +297,12 @@ async function deletePages(rootIds) {
   const tops = rootIds.filter(id => !ancestors(pages[id]).some(a => rootIds.includes(a.id)));
   const ids = [...new Set(tops.flatMap(descendants))];
   const sub = ids.length - tops.length;
-  const names = tops.slice(0, 8).map(id => `<li>${esc(titleOf(pages[id]))}</li>`).join('') + (tops.length > 8 ? `<li>… và ${tops.length - 8} trang khác</li>` : '');
+  const names = tops.slice(0, 8).map(id => `<li>${esc(titleOf(pages[id]))}</li>`).join('') + (tops.length > 8 ? `<li>${_t('… và {n} trang khác', { n: tops.length - 8 })}</li>` : '');
   const r = await ask({
-    msg: tops.length === 1 ? `Xóa "${titleOf(pages[tops[0]])}"?` : `Xóa ${tops.length} trang?`,
+    msg: tops.length === 1 ? _t('Xóa "{t}"?', { t: titleOf(pages[tops[0]]) }) : _t('Xóa {n} trang?', { n: tops.length }),
     html: (tops.length > 1 ? `<ul class="dlist">${names}</ul>` : '') +
-      `<p style="margin:0">${sub ? `Kèm theo ${sub} trang con bên trong. ` : ''}Các file sẽ được chuyển vào Thùng rác của Windows nên vẫn khôi phục được.</p>`,
-    buttons: [['Hủy', null], [tops.length > 1 ? `Xóa ${ids.length} trang` : 'Xóa', true, 'danger']]
+      `<p style="margin:0">${sub ? _t('Kèm theo {n} trang con bên trong.', { n: sub }) + ' ' : ''}${_t('Các file sẽ được chuyển vào Thùng rác của Windows nên vẫn khôi phục được.')}</p>`,
+    buttons: [[_t('Hủy'), null], [tops.length > 1 ? _t('Xóa {n} trang', { n: ids.length }) : _t('Xóa'), true, 'danger']]
   });
   if (!r) return;
   if (cur && ids.includes(cur.id)) { clearTimeout(saveT); dirty = false; }
@@ -314,7 +316,7 @@ async function deletePages(rootIds) {
     const next = back?.id || kids(null)[0]?.id;
     if (next) open(next); else showEmpty();
   } else { renderNav(); if (cur) ed.refreshLinks(); }
-  toast(ids.length > 1 ? `Đã chuyển ${ids.length} trang vào Thùng rác` : 'Đã chuyển vào Thùng rác');
+  toast(ids.length > 1 ? _t('Đã chuyển {n} trang vào Thùng rác', { n: ids.length }) : _t('Đã chuyển vào Thùng rác'));
 }
 const deletePage = id => deletePages([id]);
 
@@ -324,7 +326,7 @@ let pickAnchor = null;
 function updatePick() {
   const n = picked.size;
   $('#pickBar').hidden = !n;
-  $('#pickN').textContent = `Đã chọn ${n} trang`;
+  $('#pickN').textContent = _t('Đã chọn {n} trang', { n });
   nav.querySelectorAll('.row').forEach(r => r.classList.toggle('picked', picked.has(r.dataset.id)));
 }
 function clearPick() { if (!picked.size) return; picked.clear(); pickAnchor = null; updatePick(); }
@@ -366,8 +368,8 @@ function row(p, d, flat, withPath) {
     (flat ? '<span style="width:4px"></span>' : `<button class="tw${has ? '' : ' leaf'}" data-act="tog" tabindex="-1">${icon(expanded.has(p.id) ? 'chevD' : 'chevR')}</button>`) +
     `<span class="pi">${icon(p.type === 'board' ? 'board' : 'page')}</span>` +
     `<span class="nm">${esc(titleOf(p))}${path ? `<small>${esc(path)}</small>` : ''}</span>` +
-    `<button class="ra" data-act="more" title="Tùy chọn" tabindex="-1">${icon('more')}</button>` +
-    `<button class="ra" data-act="add" title="Thêm trang con" tabindex="-1">${icon('plus')}</button></div>`;
+    `<button class="ra" data-act="more" title="${_t('Tùy chọn')}" tabindex="-1">${icon('more')}</button>` +
+    `<button class="ra" data-act="add" title="${_t('Thêm trang con')}" tabindex="-1">${icon('plus')}</button></div>`;
 }
 function tree(pid, d) { return kids(pid).map(p => row(p, d) + (expanded.has(p.id) ? tree(p.id, d + 1) : '')).join(''); }
 function searchResults() {
@@ -382,11 +384,11 @@ function renderNav() {
   const res = searchResults();
   let h = '';
   if (res) {
-    h = `<div class="sec">Kết quả tìm kiếm</div>` + (res.map(p => row(p, 0, true, true)).join('') || '<p class="none">Không có trang nào khớp</p>');
+    h = `<div class="sec">${_t('Kết quả tìm kiếm')}</div>` + (res.map(p => row(p, 0, true, true)).join('') || `<p class="none">${_t('Không có trang nào khớp')}</p>`);
   } else {
     const pins = Object.values(pages).filter(p => p.pinned).sort((a, b) => titleOf(a).localeCompare(titleOf(b), 'vi'));
-    if (pins.length) h += `<div class="sec">Đã ghim</div>` + pins.map(p => row(p, 0, true)).join('');
-    h += `<div class="sec">Trang</div>` + (tree(null, 0) || '<p class="none">Chưa có trang nào</p>');
+    if (pins.length) h += `<div class="sec">${_t('Đã ghim')}</div>` + pins.map(p => row(p, 0, true)).join('');
+    h += `<div class="sec">${_t('Trang')}</div>` + (tree(null, 0) || `<p class="none">${_t('Chưa có trang nào')}</p>`);
   }
   nav.innerHTML = h;
 }
@@ -400,13 +402,13 @@ $('#crumbs').addEventListener('click', e => { const b = e.target.closest('[data-
 function pageMenu(id, anchor) {
   const p = pages[id];
   menu(anchor, [
-    { t: 'Mở', i: 'open', run: () => open(id) },
-    { t: 'Thêm trang con', i: 'plus', run: () => newPage(id) },
-    { t: 'Thêm trang vẽ con', i: 'board', run: () => newPage(id, { type: 'board' }) },
-    { t: p.pinned ? 'Bỏ ghim' : 'Ghim lên đầu', i: 'pin', run: () => togglePin(id) },
-    { t: 'Xuất file…', i: 'download', run: async () => { if (cur?.id !== id) await open(id); exportDialog(); } },
+    { t: _t('Mở'), i: 'open', run: () => open(id) },
+    { t: _t('Thêm trang con'), i: 'plus', run: () => newPage(id) },
+    { t: _t('Thêm trang vẽ con'), i: 'board', run: () => newPage(id, { type: 'board' }) },
+    { t: p.pinned ? _t('Bỏ ghim') : _t('Ghim lên đầu'), i: 'pin', run: () => togglePin(id) },
+    { t: _t('Xuất file…'), i: 'download', run: async () => { if (cur?.id !== id) await open(id); exportDialog(); } },
     '-',
-    { t: 'Xóa trang', i: 'trash', danger: true, run: () => deletePage(id) }
+    { t: _t('Xóa trang'), i: 'trash', danger: true, run: () => deletePage(id) }
   ]);
 }
 nav.addEventListener('click', e => {
@@ -428,8 +430,8 @@ nav.addEventListener('contextmenu', e => {
   const at = { left: e.clientX, right: e.clientX, top: e.clientY, bottom: e.clientY };
   if (picked.size > 1 && picked.has(r.dataset.id)) {
     return menu(at, [
-      { t: `Xóa ${picked.size} trang đã chọn`, i: 'trash', danger: true, run: () => deletePages([...picked]) },
-      { t: 'Bỏ chọn', i: 'x', run: clearPick }
+      { t: _t('Xóa {n} trang đã chọn', { n: picked.size }), i: 'trash', danger: true, run: () => deletePages([...picked]) },
+      { t: _t('Bỏ chọn'), i: 'x', run: clearPick }
     ]);
   }
   clearPick();
@@ -494,8 +496,8 @@ toolbar.addEventListener('click', e => {
   if (b.dataset.pop) colorPop(b, b.dataset.pop);
 });
 $('#block').addEventListener('change', e => ed.setBlock(e.target.value));
-const FG = [['Mặc định', null], ['Xám', '#8b8d98'], ['Đỏ', '#e5484d'], ['Cam', '#f76b15'], ['Vàng', '#c98a00'], ['Xanh lá', '#2f9e5b'], ['Xanh dương', '#0b84e0'], ['Tím', '#8e4ec6'], ['Hồng', '#d6409f']];
-const HL = [['Không tô', null], ['Xám', 'rgba(139,141,152,.28)'], ['Đỏ', 'rgba(229,72,77,.25)'], ['Cam', 'rgba(247,107,21,.25)'], ['Vàng', 'rgba(255,214,10,.4)'], ['Xanh lá', 'rgba(48,164,108,.26)'], ['Xanh dương', 'rgba(11,132,224,.24)'], ['Tím', 'rgba(142,78,198,.26)'], ['Hồng', 'rgba(214,64,159,.25)']];
+const FG = [[_t('Mặc định'), null], [_t('Xám'), '#8b8d98'], [_t('Đỏ'), '#e5484d'], [_t('Cam'), '#f76b15'], [_t('Vàng'), '#c98a00'], [_t('Xanh lá'), '#2f9e5b'], [_t('Xanh dương'), '#0b84e0'], [_t('Tím'), '#8e4ec6'], [_t('Hồng'), '#d6409f']];
+const HL = [[_t('Không tô'), null], [_t('Xám'), 'rgba(139,141,152,.28)'], [_t('Đỏ'), 'rgba(229,72,77,.25)'], [_t('Cam'), 'rgba(247,107,21,.25)'], [_t('Vàng'), 'rgba(255,214,10,.4)'], [_t('Xanh lá'), 'rgba(48,164,108,.26)'], [_t('Xanh dương'), 'rgba(11,132,224,.24)'], [_t('Tím'), 'rgba(142,78,198,.26)'], [_t('Hồng'), 'rgba(214,64,159,.25)']];
 function colorPop(btn, kind) {
   const list = kind === 'fg' ? FG : HL;
   showPop(btn, `<div class="colors">${list.map(([t, c], i) => `<button data-k="${i}"><span class="chip" style="${kind === 'fg' ? `color:${c || 'var(--ink)'}` : `background:${c || 'transparent'}`}">${kind === 'fg' ? 'A' : ''}</span>${t}</button>`).join('')}</div>`);
@@ -647,7 +649,7 @@ function toMarkdown(root) {
     if (t === 'CODE') return '`' + s + '`';
     if (t === 'A') return c.classList.contains('pagelink') ? `[[${s}]]` : `[${s}](${c.getAttribute('href')})`;
     if (t === 'BR') return '\n';
-    if (t === 'IMG') return '![ảnh]()';
+    if (t === 'IMG') return `![${_t('ảnh')}]()`;
     return s;
   }).join('');
   const out = [];
@@ -678,46 +680,49 @@ async function exportDialog() {
   await saveNow();
   if (isBoard()) {
     const r = await ask({
-      msg: 'Xuất bảng vẽ ra file',
-      html: '<p style="margin:0">PNG là ảnh thường, mở được ở mọi nơi. SVG là ảnh vector, phóng to không bị vỡ.</p>',
-      buttons: [['Hủy', null], ['SVG', 'svg'], ['Ảnh PNG', 'png', 'primary']]
+      msg: _t('Xuất bảng vẽ ra file'),
+      html: `<p style="margin:0">${_t('PNG là ảnh thường, mở được ở mọi nơi. SVG là ảnh vector, phóng to không bị vỡ.')}</p>`,
+      buttons: [[_t('Hủy'), null], ['SVG', 'svg'], [_t('Ảnh PNG'), 'png', 'primary']]
     });
     if (!r) return;
     try {
       const data = r.v === 'png' ? await bd.exportPNG() : bd.exportSVG();
-      const path = await db.exportFile({ name: titleOf(cur), ext: r.v, data });
-      if (path) toast('Đã xuất: ' + (typeof path === 'string' ? path : r.v.toUpperCase()));
-    } catch (e) { toast('Xuất file lỗi: ' + e.message); }
+      const path = await db.exportFile({ name: titleOf(cur), ext: r.v, data, label: r.v === 'png' ? _t('Ảnh PNG') : _t('Ảnh vector SVG') });
+      if (path) toast(_t('Đã xuất: {p}', { p: typeof path === 'string' ? path : r.v.toUpperCase() }));
+    } catch (e) { toast(_t('Xuất file lỗi: {e}', { e: e.message })); }
     return;
   }
   const r = await ask({
-    msg: 'Xuất trang ra file',
-    html: '<p style="margin:0">Chọn định dạng. File được lưu vào nơi bạn chọn, mặc định là thư mục Documents.</p>',
-    buttons: [['Hủy', null], ['Văn bản .txt', 'txt'], ['Markdown', 'md'], ['HTML', 'html'], ['PDF', 'pdf', 'primary']]
+    msg: _t('Xuất trang ra file'),
+    html: `<p style="margin:0">${_t('Chọn định dạng. File được lưu vào nơi bạn chọn, mặc định là thư mục Documents.')}</p>`,
+    buttons: [[_t('Hủy'), null], [_t('Văn bản .txt'), 'txt'], ['Markdown', 'md'], ['HTML', 'html'], ['PDF', 'pdf', 'primary']]
   });
   if (!r) return;
   const ext = r.v;
   const data = ext === 'txt' ? titleOf(cur) + '\n\n' + ed.text() : ext === 'md' ? `# ${titleOf(cur)}\n\n` + toMarkdown($('#editor')) : exportHtml();
   try {
-    const path = await db.exportFile({ name: titleOf(cur), ext, data });
-    if (path) toast('Đã xuất: ' + (typeof path === 'string' ? path : ext.toUpperCase()));
-  } catch (e) { toast('Xuất file lỗi: ' + e.message); }
+    const path = await db.exportFile({ name: titleOf(cur), ext, data, label: { pdf: 'PDF', html: _t('Trang web'), txt: _t('Văn bản'), md: 'Markdown' }[ext] });
+    if (path) toast(_t('Đã xuất: {p}', { p: typeof path === 'string' ? path : ext.toUpperCase() }));
+  } catch (e) { toast(_t('Xuất file lỗi: {e}', { e: e.message })); }
 }
 
 // ---------- Giao diện (bảng màu Devopags) ----------
 function themePop() {
   const c = Theme.cfg;
   const html = `<div class="tpop">
-    <h4>Chế độ</h4>
-    <div class="seg">${[['system', 'Theo Windows'], ['light', 'Sáng'], ['dark', 'Tối']].map(([v, t]) => `<button data-mode="${v}" class="${c.mode === v ? 'on' : ''}">${t}</button>`).join('')}</div>
-    <label class="tog"><input type="checkbox" id="softChk" ${c.soft ? 'checked' : ''}><span>Dịu mắt<small>Nền bớt chói, chữ bớt gắt</small></span></label>
-    <h4>Màu nhấn</h4>
+    <h4>${_t('Chế độ')}</h4>
+    <div class="seg">${[['system', _t('Theo Windows')], ['light', _t('Sáng')], ['dark', _t('Tối')]].map(([v, t]) => `<button data-mode="${v}" class="${c.mode === v ? 'on' : ''}">${t}</button>`).join('')}</div>
+    <label class="tog"><input type="checkbox" id="softChk" ${c.soft ? 'checked' : ''}><span>${_t('Dịu mắt')}<small>${_t('Nền bớt chói, chữ bớt gắt')}</small></span></label>
+    <h4>${_t('Màu nhấn')}</h4>
     <div class="accents">${Theme.PRESETS.map(p => `<button data-hex="${p.hex}" title="${esc(p.label)} ${p.hex}" style="background:${p.hex}" class="${c.accent.toLowerCase() === p.hex ? 'on' : ''}"></button>`).join('')}</div>
-    <div class="hexrow"><input type="text" id="hexIn" value="${esc(c.accent)}" maxlength="7" spellcheck="false" placeholder="#7b2cbf"><input type="color" id="hexPick" value="${esc(c.accent)}" title="Chọn màu bất kỳ"></div>
+    <div class="hexrow"><input type="text" id="hexIn" value="${esc(c.accent)}" maxlength="7" spellcheck="false" placeholder="#7b2cbf"><input type="color" id="hexPick" value="${esc(c.accent)}" title="${_t('Chọn màu bất kỳ')}"></div>
+    <h4>${_t('Ngôn ngữ')}</h4>
+    <div class="langs">${I18N.LANGS.map(([v, n]) => `<button data-lang="${v}" class="${I18N.lang === v ? 'on' : ''}">${n}</button>`).join('')}</div>
   </div>`;
   showPop($('#themeBtn'), html, { up: true });
   pop.onclick = e => {
-    const m = e.target.closest('button[data-mode]'), h = e.target.closest('button[data-hex]');
+    const m = e.target.closest('button[data-mode]'), h = e.target.closest('button[data-hex]'), l = e.target.closest('button[data-lang]');
+    if (l) return setLang(l.dataset.lang);
     if (m) Theme.set({ mode: m.dataset.mode });
     else if (h) Theme.set({ accent: h.dataset.hex });
     else return;
@@ -727,6 +732,14 @@ function themePop() {
   const setHex = v => { v = v.trim().toLowerCase(); if (!v.startsWith('#')) v = '#' + v; if (Theme.isHex(v)) { Theme.set({ accent: v }); pop.querySelectorAll('[data-hex]').forEach(b => b.classList.toggle('on', b.dataset.hex === v)); $('#hexPick').value = v; } };
   $('#hexIn').oninput = e => setHex(e.target.value);
   $('#hexPick').oninput = e => { $('#hexIn').value = e.target.value; setHex(e.target.value); };
+}
+async function setLang(l) {
+  if (l === I18N.lang) return;
+  hidePop();
+  await saveNow();
+  await tk.flush();
+  I18N.set(l);
+  db.reload();
 }
 $('#themeBtn').addEventListener('click', () => (pop.hidden ? themePop() : hidePop()));
 
@@ -738,13 +751,13 @@ function openHelp(tab) {
   if (tab) helpTab = tab;
   const box = modal.querySelector('.box');
   const render = () => {
-    mBody.querySelector('.hnav').innerHTML = HELP.map(s => `<button data-h="${s.id}" class="${s.id === helpTab ? 'on' : ''}">${esc(s.t)}</button>`).join('');
+    mBody.querySelector('.hnav').innerHTML = (I18N_HELP[I18N.lang] || I18N_HELP.vi).map(s => `<button data-h="${s.id}" class="${s.id === helpTab ? 'on' : ''}">${esc(s.t)}</button>`).join('');
     const c = mBody.querySelector('.hbody');
-    c.innerHTML = HELP.find(s => s.id === helpTab).html;
+    c.innerHTML = (I18N_HELP[I18N.lang] || I18N_HELP.vi).find(s => s.id === helpTab).html;
     c.scrollTop = 0;
   };
   box.classList.add('wide');
-  ask({ msg: 'Hướng dẫn sử dụng agnote', html: '<div class="help"><nav class="hnav"></nav><div class="hbody"></div></div>', buttons: [['Đóng', null, 'primary']] })
+  ask({ msg: _t('Hướng dẫn sử dụng agnote'), html: '<div class="help"><nav class="hnav"></nav><div class="hbody"></div></div>', buttons: [[_t('Đóng'), null, 'primary']] })
     .then(() => { box.classList.remove('wide'); mBody.onclick = null; });
   render();
   mBody.onclick = e => { const b = e.target.closest('[data-h]'); if (b) { helpTab = b.dataset.h; render(); } };
@@ -772,17 +785,17 @@ resizer.addEventListener('pointerdown', e => {
 // ---------- Nút & phím tắt chung ----------
 $('#newPage').onclick = () => newPage(null);
 $('#newBoard').onclick = () => newPage(null, { type: 'board' });
-$('#copyImg').onclick = async () => { if (!isBoard()) return; try { await db.copyImage(await bd.exportPNG()); toast('Đã sao chép ảnh bảng vẽ, dán vào đâu cũng được'); } catch (e) { toast('Không sao chép được: ' + e.message); } };
+$('#copyImg').onclick = async () => { if (!isBoard()) return; try { await db.copyImage(await bd.exportPNG()); toast(_t('Đã sao chép ảnh bảng vẽ, dán vào đâu cũng được')); } catch (e) { toast(_t('Không sao chép được: {e}', { e: e.message })); } };
 $('#emptyNew').onclick = () => newPage(null);
 $('#openDir').onclick = () => db.openDir();
 $('#pin').onclick = () => cur && togglePin(cur.id);
 $('#export').onclick = exportDialog;
 $('#more').onclick = e => cur && menu(e.currentTarget, [
-  { t: 'Thêm trang con', i: 'plus', run: () => newPage(cur.id) },
-  { t: 'Thêm trang vẽ con', i: 'board', run: () => newPage(cur.id, { type: 'board' }) },
-  { t: 'Mở thư mục dữ liệu', i: 'folder', run: () => db.openDir() },
+  { t: _t('Thêm trang con'), i: 'plus', run: () => newPage(cur.id) },
+  { t: _t('Thêm trang vẽ con'), i: 'board', run: () => newPage(cur.id, { type: 'board' }) },
+  { t: _t('Mở thư mục dữ liệu'), i: 'folder', run: () => db.openDir() },
   '-',
-  { t: 'Xóa trang', i: 'trash', danger: true, run: () => deletePage(cur.id) }
+  { t: _t('Xóa trang'), i: 'trash', danger: true, run: () => deletePage(cur.id) }
 ], { align: 'right' });
 $('#q').addEventListener('input', renderNav);
 $('#q').addEventListener('keydown', e => {
@@ -799,7 +812,7 @@ document.addEventListener('keydown', e => {
   else if (k === 'd' && e.shiftKey) { e.preventDefault(); newPage(null, { type: 'board' }); }
   else if (k === 't' && !e.shiftKey) { e.preventDefault(); openTasks(); }
   else if (k === 'p' || (k === 'f' && document.activeElement !== $('#editor'))) { e.preventDefault(); setCollapsed(false); $('#q').focus(); $('#q').select(); }
-  else if (k === 's') { e.preventDefault(); if (cur) { dirty = true; saveNow().then(() => toast('Đã lưu')); } }
+  else if (k === 's') { e.preventDefault(); if (cur) { dirty = true; saveNow().then(() => toast(_t('Đã lưu'))); } }
   else if (k === 'e' && e.shiftKey) { e.preventDefault(); exportDialog(); }
   else if (k === '\\') { e.preventDefault(); setCollapsed(!$('#app').classList.contains('collapsed')); }
 });
@@ -807,7 +820,7 @@ db.onFlush(async () => { await saveNow(); await tk.flush(); });
 addEventListener('beforeunload', () => { if (dirty) saveNow(); tk.flush(); });
 
 // ---------- Trang chào mừng cho lần mở đầu tiên ----------
-const WELCOME = `<p>Đây là nơi ghi chép của riêng bạn. Mọi thứ tự động lưu vào thư mục <code>data</code> nằm cạnh app.</p>
+I18N_WELCOME.vi = { title: 'Chào mừng đến agnote', html: `<p>Đây là nơi ghi chép của riêng bạn. Mọi thứ tự động lưu vào thư mục <code>data</code> nằm cạnh app.</p>
 <h2>Danh sách kiểu Word</h2>
 <ul><li>Gõ <code>-</code> rồi dấu cách để bắt đầu danh sách<ul><li>Nhấn <b>Tab</b> để thụt vào một cấp<ul><li>Cấp nào cũng là một dấu gạch ngang</li></ul></li><li>Nhấn <b>Shift+Tab</b> để lùi ra</li></ul></li><li>Nhấn <b>Enter</b> hai lần để thoát khỏi danh sách</li><li>Bôi đen nhiều dòng rồi nhấn Tab để thụt cả nhóm</li></ul>
 <ol><li>Gõ <code>1.</code> rồi dấu cách để đánh số</li><li>Cấp con tự chuyển sang a, b, c<ol><li>như thế này</li></ol></li></ol>
@@ -816,7 +829,8 @@ const WELCOME = `<p>Đây là nơi ghi chép của riêng bạn. Mọi thứ t�
 <ul class="todo"><li class="done">Mở agnote lần đầu</li><li>Tạo trang đầu tiên của bạn</li><li>Kéo thả trang ở thanh bên để sắp xếp hoặc lồng vào nhau</li></ul>
 <h2>Phím tắt</h2>
 <table><tbody><tr><th>Phím</th><th>Tác dụng</th></tr><tr><td>Ctrl+N</td><td>Trang mới (Ctrl+Shift+N: trang con)</td></tr><tr><td>Ctrl+P</td><td>Tìm trang, gõ không dấu cũng được</td></tr><tr><td>Ctrl+K</td><td>Chèn liên kết</td></tr><tr><td>Ctrl+Shift+8 / 7 / 9</td><td>Danh sách gạch / số / checklist</td></tr><tr><td>Ctrl+Alt+1, 2, 3</td><td>Tiêu đề cấp 1, 2, 3 (Ctrl+Alt+0: văn bản)</td></tr><tr><td>Ctrl+L / E / R / J</td><td>Căn trái / giữa / phải / đều hai bên</td></tr><tr><td>Ctrl+Shift+E</td><td>Xuất PDF, HTML, Markdown, TXT</td></tr><tr><td>Ctrl+T</td><td>Mở Việc cần làm (lịch ngày / tuần / tháng)</td></tr><tr><td>Ctrl+\\</td><td>Ẩn hoặc hiện thanh bên</td></tr></tbody></table>
-<p>Đổi màu nhấn, sáng/tối và chế độ dịu mắt ở nút <b>Giao diện</b> góc dưới bên trái.</p>`;
+<p>Đổi màu nhấn, sáng/tối và chế độ dịu mắt ở nút <b>Giao diện</b> góc dưới bên trái.</p>` };
+const WELCOME = I18N_WELCOME[I18N.lang] || I18N_WELCOME.vi;
 
 // ---------- Khởi động ----------
 (async () => {
@@ -827,9 +841,9 @@ const WELCOME = `<p>Đây là nơi ghi chép của riêng bạn. Mọi thứ t�
   setCollapsed(ls.get('collapsed', false));
   for (const m of await db.list()) pages[m.id] = m;
   if (!Object.keys(pages).length && !s.welcomed) {
-    const m = { id: uid(), parent: null, type: 'text', title: 'Chào mừng đến agnote', created: Date.now(), updated: Date.now(), order: 0, pinned: false, text: '' };
+    const m = { id: uid(), parent: null, type: 'text', title: WELCOME.title, created: Date.now(), updated: Date.now(), order: 0, pinned: false, text: '' };
     pages[m.id] = m;
-    await db.save(m, WELCOME);
+    await db.save(m, WELCOME.html);
   }
   if (!s.welcomed) db.setSettings({ welcomed: true });
   await tk.init();

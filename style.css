@@ -209,6 +209,10 @@ body:has(#imgbox.drag){cursor:nwse-resize}
 .hexrow{display:flex;gap:6px;align-items:center}
 .hexrow input[type=text]{flex:1;height:32px;border:1px solid var(--line);border-radius:7px;padding:0 9px;background:var(--page);font-family:var(--mono);font-size:13px;user-select:text}
 .hexrow input[type=color]{width:36px;height:32px;padding:0;border:1px solid var(--line);border-radius:7px;background:none;cursor:pointer}
+.tpop .hexrow{margin-bottom:12px}
+.langs{display:grid;grid-template-columns:repeat(2,1fr);background:var(--bg);border-radius:8px;padding:3px;gap:2px}
+.langs button{height:30px;font-size:13px}
+.langs button.on{background:var(--page);color:var(--strong);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 
 /* Hộp thoại */
 #modal{position:fixed;inset:0;z-index:40;background:rgba(10,6,16,.42);display:grid;place-items:center}

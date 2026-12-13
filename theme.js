@@ -4,16 +4,16 @@ const Theme = (() => {
   const MAX_CHROMA = 0.19;
   const DEFAULT = '#7b2cbf';
   const PRESETS = [
-    { hex: DEFAULT, label: 'Mặc định devopags' },
-    { hex: '#7c3aed', label: 'Tím' },
-    { hex: '#2563eb', label: 'Xanh dương' },
-    { hex: '#0891b2', label: 'Xanh lơ' },
-    { hex: '#0d9488', label: 'Xanh ngọc' },
-    { hex: '#16a34a', label: 'Xanh lá' },
-    { hex: '#d97706', label: 'Hổ phách' },
-    { hex: '#ea580c', label: 'Cam' },
-    { hex: '#e11d48', label: 'Hồng' },
-    { hex: '#475569', label: 'Xám' }
+    { hex: DEFAULT, label: _t('Mặc định devopags') },
+    { hex: '#7c3aed', label: _t('Tím') },
+    { hex: '#2563eb', label: _t('Xanh dương') },
+    { hex: '#0891b2', label: _t('Xanh lơ') },
+    { hex: '#0d9488', label: _t('Xanh ngọc') },
+    { hex: '#16a34a', label: _t('Xanh lá') },
+    { hex: '#d97706', label: _t('Hổ phách') },
+    { hex: '#ea580c', label: _t('Cam') },
+    { hex: '#e11d48', label: _t('Hồng') },
+    { hex: '#475569', label: _t('Xám') }
   ];
 
   function toLinear(c) {

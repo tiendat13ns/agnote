@@ -1,0 +1,262 @@
+// English
+I18N_DICT.en = {
+  // Giao diện, màu
+  'Mặc định devopags': 'Devopags default', 'Tím': 'Purple', 'Xanh dương': 'Blue', 'Xanh lơ': 'Cyan', 'Xanh ngọc': 'Teal', 'Xanh lá': 'Green',
+  'Hổ phách': 'Amber', 'Cam': 'Orange', 'Hồng': 'Pink', 'Xám': 'Gray', 'Đỏ': 'Red', 'Vàng': 'Yellow', 'Mặc định': 'Default', 'Không tô': 'No fill',
+  // Soạn thảo
+  'Chèn liên kết': 'Insert link', 'Địa chỉ': 'Address', 'Không tiêu đề': 'Untitled', 'Văn bản': 'Text', 'Đoạn văn thường': 'Plain paragraph',
+  'Tiêu đề 1': 'Heading 1', 'Tiêu đề lớn': 'Large heading', 'Tiêu đề 2': 'Heading 2', 'Tiêu đề vừa': 'Medium heading', 'Tiêu đề 3': 'Heading 3', 'Tiêu đề nhỏ': 'Small heading',
+  'Danh sách gạch đầu dòng': 'Bulleted list', 'Gõ tắt: - và dấu cách': 'Shortcut: - then space', 'Danh sách số': 'Numbered list', 'Gõ tắt: 1. và dấu cách': 'Shortcut: 1. then space',
+  'Checklist': 'Checklist', 'Gõ tắt: [] và dấu cách': 'Shortcut: [] then space', 'Bảng': 'Table', 'Bảng 3 × 3': '3 × 3 table', 'Ảnh': 'Image', 'Chọn ảnh từ máy': 'Pick an image from your PC',
+  'Trang con': 'Subpage', 'Tạo trang ghi chú nằm trong trang này': 'Create a note page inside this page', 'Trang vẽ con': 'Board subpage', 'Tạo bảng vẽ nằm trong trang này': 'Create a board inside this page',
+  'Khối code': 'Code block', 'Gõ tắt: ``` rồi Enter': 'Shortcut: ``` then Enter', 'Trích dẫn': 'Quote', 'Gõ tắt: > và dấu cách': 'Shortcut: > then space',
+  'Đường kẻ ngang': 'Divider', 'Ngăn cách các phần': 'Separate sections', 'Không tìm thấy lệnh': 'No matching command',
+  'Bắt đầu viết, hoặc gõ / để chèn tiêu đề, bảng, checklist…': 'Start writing, or type / to insert headings, tables, checklists…', 'Gõ / để chèn…': 'Type / to insert…',
+  'Tiêu đề': 'Title', 'Trang đã bị xóa': 'Page was deleted',
+  // Bảng vẽ
+  'Mực (theo giao diện)': 'Ink (follows theme)', 'Chữ nhật': 'Rectangle', 'Bo góc': 'Rounded', 'Tròn': 'Ellipse', 'Tam giác': 'Triangle', 'Thoi': 'Diamond',
+  'Chọn (V)': 'Select (V)', 'Kéo bảng (H, hoặc giữ Space)': 'Pan (H, or hold Space)', 'Bút (P)': 'Pen (P)', 'Bút dạ quang (M)': 'Highlighter (M)', 'Tẩy nét vẽ (E)': 'Stroke eraser (E)',
+  'Hình khối (R)': 'Shapes (R)', 'Mũi tên nối (L)': 'Connector arrow (L)', 'Giấy note (N)': 'Sticky note (N)', 'Chữ (T)': 'Text (T)', 'Ảnh (I)': 'Image (I)',
+  'Hoàn tác (Ctrl+Z)': 'Undo (Ctrl+Z)', 'Làm lại (Ctrl+Y)': 'Redo (Ctrl+Y)',
+  'Chọn công cụ ở thanh bên dưới để bắt đầu. Nhấp đúp vào chỗ trống để gõ chữ.': 'Pick a tool in the bar below to start. Double-click an empty spot to type.',
+  'Giữ <b>Space</b> rồi kéo (hoặc lăn chuột) để di chuyển, <b>Ctrl + lăn chuột</b> để phóng to.': 'Hold <b>Space</b> and drag (or scroll) to move around, <b>Ctrl + scroll</b> to zoom.',
+  'Thu nhỏ (Ctrl+-)': 'Zoom out (Ctrl+-)', 'Vừa màn hình (Ctrl+0)': 'Fit to screen (Ctrl+0)', 'Phóng to (Ctrl+=)': 'Zoom in (Ctrl+=)', 'Không đọc được ảnh này': 'Could not read this image',
+  'Giấy {c}': '{c} note', 'Tô nhạt': 'Light fill', 'Tô đặc': 'Solid fill', 'Cỡ nét nhỏ': 'Thin stroke', 'Cỡ nét vừa': 'Medium stroke', 'Cỡ nét lớn': 'Thick stroke', 'Cỡ nét rất lớn': 'Extra thick stroke',
+  'Không mũi tên': 'No arrowhead', 'Mũi tên một đầu': 'One-way arrow', 'Mũi tên hai đầu': 'Two-way arrow', 'Nét đứt': 'Dashed', 'Cỡ chữ': 'Font size',
+  'Đưa lên trên cùng (Ctrl+])': 'Bring to front (Ctrl+])', 'Đưa xuống dưới cùng (Ctrl+[)': 'Send to back (Ctrl+[)', 'Nhân bản (Ctrl+D)': 'Duplicate (Ctrl+D)', 'Xóa (Delete)': 'Delete (Delete)',
+  // Lịch âm
+  'Giao thừa': 'Lunar New Year\'s Eve', '{d}/{m}{leap} năm {y}': 'month {m}{leap}, day {d} · year of the {y}', '{m}{leap}': '{m}{leap}', ' (nhuận)': ' (leap)',
+  'Tết Nguyên Đán': 'Lunar New Year', 'Mùng 2 Tết': 'Tet, 2nd day', 'Mùng 3 Tết': 'Tet, 3rd day', 'Rằm tháng Giêng': 'Lantern Festival', 'Giỗ Tổ Hùng Vương': 'Hung Kings\' Day',
+  'Lễ Phật Đản': 'Buddha\'s Birthday', 'Tết Đoan Ngọ': 'Dragon Boat Festival', 'Lễ Vu Lan': 'Vu Lan Festival', 'Tết Trung Thu': 'Mid-Autumn Festival', 'Ông Công Ông Táo': 'Kitchen Gods\' Day',
+  'Tết Dương lịch': 'New Year\'s Day', 'Lễ Tình nhân': 'Valentine\'s Day', 'Quốc tế Phụ nữ': 'International Women\'s Day', 'Giải phóng miền Nam': 'Reunification Day',
+  'Quốc tế Lao động': 'Labour Day', 'Quốc khánh': 'National Day (Vietnam)', 'Phụ nữ Việt Nam': 'Vietnamese Women\'s Day', 'Nhà giáo Việt Nam': 'Teachers\' Day (Vietnam)',
+  'Đêm Giáng sinh': 'Christmas Eve', 'Giáng sinh': 'Christmas',
+  // Việc cần làm
+  'Màu nhấn': 'Accent color', 'Tháng trước': 'Previous month', 'Tháng sau': 'Next month', 'Ẩn / hiện ngày âm lịch': 'Show / hide lunar dates', 'Lịch âm': 'Lunar calendar',
+  'Trước (←)': 'Previous (←)', 'Về hôm nay (T)': 'Go to today (T)', 'Hôm nay': 'Today', 'Sau (→)': 'Next (→)', 'Ngày': 'Day', 'Tuần': 'Week', 'Tháng': 'Month',
+  'Không lưu được việc cần làm: {e}': 'Could not save tasks: {e}', 'hôm nay': 'today', 'ngày mai': 'tomorrow', 'hôm qua': 'yesterday',
+  '{a}/{b} việc đã xong': '{a}/{b} done', 'Âm lịch {x}': 'Lunar: {x}', 'Tuần này': 'This week', 'Tuần sau': 'Next week', 'Tuần trước': 'Last week', 'Tuần {a} – {b}': 'Week {a} – {b}',
+  'Chưa có việc nào': 'No tasks yet', 'Âm lịch: tháng {m}, năm {y}': 'Lunar: month {m}, year of the {y}', '{a} việc chưa xong / {b}': '{a} of {b} not done',
+  'Hôm nay còn <b>{n}</b> việc': '<b>{n}</b> left today', 'Ngày mai có <b>{n}</b> việc': '<b>{n}</b> due tomorrow', 'Tuần này xong <b>{n}</b> việc': '<b>{n}</b> done this week',
+  'Thêm việc cho {d}…  (vd: 14:00 Họp nhóm · 9h-11h Học AWS · !Việc gấp)': 'Add a task for {d}…  (e.g. 2pm Team meeting · 9:00-11:00 Study AWS · !Urgent)',
+  '{x} ÂL': 'L {x}', 'Trống': 'Empty', 'Tháng này chưa có việc nào.': 'No tasks this month yet.', 'Chưa có việc nào cho {d}.': 'No tasks for {d}.',
+  'Gõ vào ô phía trên rồi nhấn Enter để thêm.': 'Type in the box above and press Enter to add one.', 'Bỏ đánh dấu xong': 'Mark as not done', 'Đánh dấu đã xong': 'Mark as done',
+  'Quan trọng': 'Important', 'Tên việc': 'Task name', 'Từ': 'From', 'Đến': 'To', 'Đánh dấu quan trọng': 'Mark as important', 'Xóa việc này (Delete)': 'Delete this task (Delete)',
+  'Xóa': 'Delete', 'Xong': 'Done', 'Đã xóa việc — Ctrl+Z để hoàn tác': 'Task deleted — Ctrl+Z to undo', 'Đã chuyển sang {d}': 'Moved to {d}', 'Không tên': 'Untitled',
+  // Ứng dụng
+  'Hủy': 'Cancel', 'Đồng ý': 'OK', 'Hôm nay còn {n} việc': '{n} tasks left today', 'Việc cần làm': 'To-do', 'Đang lưu…': 'Saving…', 'Đã lưu': 'Saved',
+  'Lỗi khi lưu!': 'Save failed!', 'Không lưu được: {e}': 'Could not save: {e}', '{n} từ': '{n} words', 'Không mở được trang': 'Could not open the page',
+  '… và {n} trang khác': '… and {n} more pages', 'Xóa "{t}"?': 'Delete "{t}"?', 'Xóa {n} trang?': 'Delete {n} pages?', 'Kèm theo {n} trang con bên trong.': 'This includes {n} subpages inside.',
+  'Các file sẽ được chuyển vào Thùng rác của Windows nên vẫn khôi phục được.': 'The files go to the Windows Recycle Bin, so you can still restore them.',
+  'Xóa {n} trang': 'Delete {n} pages', 'Đã chuyển {n} trang vào Thùng rác': 'Moved {n} pages to the Recycle Bin', 'Đã chuyển vào Thùng rác': 'Moved to the Recycle Bin',
+  'Đã chọn {n} trang': '{n} pages selected', 'Tùy chọn': 'Options', 'Thêm trang con': 'Add subpage', 'Kết quả tìm kiếm': 'Search results', 'Không có trang nào khớp': 'No matching pages',
+  'Đã ghim': 'Pinned', 'Trang': 'Pages', 'Chưa có trang nào': 'No pages yet', 'Mở': 'Open', 'Thêm trang vẽ con': 'Add board subpage', 'Bỏ ghim': 'Unpin', 'Ghim lên đầu': 'Pin to top',
+  'Xuất file…': 'Export…', 'Xóa trang': 'Delete page', 'Xóa {n} trang đã chọn': 'Delete {n} selected pages', 'Bỏ chọn': 'Clear selection', 'ảnh': 'image',
+  'Xuất bảng vẽ ra file': 'Export board to a file', 'PNG là ảnh thường, mở được ở mọi nơi. SVG là ảnh vector, phóng to không bị vỡ.': 'PNG is a regular image that opens anywhere. SVG is a vector image that stays sharp when zoomed.',
+  'Ảnh PNG': 'PNG image', 'Ảnh vector SVG': 'SVG vector image', 'Đã xuất: {p}': 'Exported: {p}', 'Xuất file lỗi: {e}': 'Export failed: {e}', 'Xuất trang ra file': 'Export page to a file',
+  'Chọn định dạng. File được lưu vào nơi bạn chọn, mặc định là thư mục Documents.': 'Pick a format. The file is saved where you choose, Documents by default.',
+  'Văn bản .txt': 'Plain text .txt', 'Trang web': 'Web page', 'Chế độ': 'Mode', 'Theo Windows': 'Follow Windows', 'Sáng': 'Light', 'Tối': 'Dark', 'Dịu mắt': 'Soft',
+  'Nền bớt chói, chữ bớt gắt': 'Less glare, gentler text', 'Chọn màu bất kỳ': 'Pick any color', 'Ngôn ngữ': 'Language', 'Hướng dẫn sử dụng agnote': 'agnote user guide', 'Đóng': 'Close',
+  'Đã sao chép ảnh bảng vẽ, dán vào đâu cũng được': 'Board copied as an image, paste it anywhere', 'Không sao chép được: {e}': 'Could not copy: {e}', 'Mở thư mục dữ liệu': 'Open data folder',
+  // index.html
+  'Trang mới': 'New page', 'Trang vẽ': 'Board', 'Hướng dẫn sử dụng': 'User guide', 'Giao diện': 'Appearance', 'Chưa có trang nào được mở': 'No page open',
+  'Tạo một trang mới để bắt đầu ghi chép, hoặc chọn một trang ở thanh bên.': 'Create a new page to start writing, or pick one in the sidebar.',
+  'Hàng': 'Row', 'Cột': 'Column', 'Hàng tiêu đề': 'Header row', 'Xóa hàng': 'Delete row', 'Xóa cột': 'Delete column', 'Nhỏ': 'Small', 'Vừa': 'Medium', 'Rộng': 'Wide', 'Gốc': 'Original',
+  'Ẩn thanh bên (Ctrl+\\)': 'Hide sidebar (Ctrl+\\)', 'Tìm trang… (Ctrl+P)': 'Find a page… (Ctrl+P)', 'Trang ghi chú mới (Ctrl+N)': 'New note page (Ctrl+N)', 'Trang vẽ mới (Ctrl+Shift+D)': 'New board (Ctrl+Shift+D)',
+  'Việc cần làm (Ctrl+T)': 'To-do (Ctrl+T)', 'Xóa các trang đã chọn (Delete)': 'Delete selected pages (Delete)', 'Bỏ chọn (Esc)': 'Clear selection (Esc)', 'Hướng dẫn sử dụng (F1)': 'User guide (F1)',
+  'Mở thư mục chứa dữ liệu': 'Open the data folder', 'Kéo để đổi độ rộng': 'Drag to resize', 'Hiện thanh bên (Ctrl+\\)': 'Show sidebar (Ctrl+\\)', 'Ghim trang': 'Pin page',
+  'Sao chép bảng vẽ thành ảnh': 'Copy board as image', 'Xuất file (Ctrl+Shift+E)': 'Export (Ctrl+Shift+E)', 'Tùy chọn khác': 'More options', 'Kiểu đoạn': 'Paragraph style',
+  'In đậm (Ctrl+B)': 'Bold (Ctrl+B)', 'In nghiêng (Ctrl+I)': 'Italic (Ctrl+I)', 'Gạch chân (Ctrl+U)': 'Underline (Ctrl+U)', 'Gạch ngang': 'Strikethrough', 'Màu chữ': 'Text color', 'Tô nền chữ': 'Highlight',
+  'Danh sách gạch đầu dòng (gõ - rồi dấu cách)': 'Bulleted list (type - then space)', 'Danh sách số (gõ 1. rồi dấu cách)': 'Numbered list (type 1. then space)', 'Checklist (gõ [] rồi dấu cách)': 'Checklist (type [] then space)',
+  'Lùi ra (Shift+Tab)': 'Outdent (Shift+Tab)', 'Thụt vào (Tab)': 'Indent (Tab)', 'Căn trái (Ctrl+L)': 'Align left (Ctrl+L)', 'Căn giữa (Ctrl+E)': 'Center (Ctrl+E)', 'Căn phải (Ctrl+R)': 'Align right (Ctrl+R)',
+  'Căn đều hai bên (Ctrl+J)': 'Justify (Ctrl+J)', 'Liên kết (Ctrl+K)': 'Link (Ctrl+K)', 'Chèn ảnh (hoặc dán Ctrl+V)': 'Insert image (or paste with Ctrl+V)', 'Chèn bảng': 'Insert table', 'Tạo trang con': 'Create subpage',
+  'Xóa định dạng': 'Clear formatting', 'Bảng vẽ không tên': 'Untitled board', 'Bật/tắt hàng tiêu đề': 'Toggle header row', 'Xóa hàng đang chọn': 'Delete current row', 'Xóa cột đang chọn': 'Delete current column',
+  'Xóa cả bảng': 'Delete table', 'Xóa ảnh': 'Delete image'
+};
+
+I18N_WELCOME.en = { title: 'Welcome to agnote', html: `<p>This is your own place to write things down. Everything is saved automatically to the <code>data</code> folder next to the app.</p>
+<h2>Word-style lists</h2>
+<ul><li>Type <code>-</code> then a space to start a list<ul><li>Press <b>Tab</b> to indent one level<ul><li>Every level uses a dash</li></ul></li><li>Press <b>Shift+Tab</b> to outdent</li></ul></li><li>Press <b>Enter</b> twice to leave the list</li><li>Select several lines and press Tab to indent them together</li></ul>
+<ol><li>Type <code>1.</code> then a space to number</li><li>Sub-levels switch to a, b, c<ol><li>like this</li></ol></li></ol>
+<h2>Type / to insert</h2>
+<p>Type <code>/</code> at the start of a line or after a space to insert a heading, table, checklist, image, code block or a <b>subpage</b>.</p>
+<ul class="todo"><li class="done">Open agnote for the first time</li><li>Create your first page</li><li>Drag pages in the sidebar to reorder or nest them</li></ul>
+<h2>Shortcuts</h2>
+<table><tbody><tr><th>Keys</th><th>Action</th></tr><tr><td>Ctrl+N</td><td>New page (Ctrl+Shift+N: subpage)</td></tr><tr><td>Ctrl+P</td><td>Find a page</td></tr><tr><td>Ctrl+K</td><td>Insert link</td></tr><tr><td>Ctrl+Shift+8 / 7 / 9</td><td>Bulleted / numbered list / checklist</td></tr><tr><td>Ctrl+Alt+1, 2, 3</td><td>Heading 1, 2, 3 (Ctrl+Alt+0: text)</td></tr><tr><td>Ctrl+L / E / R / J</td><td>Align left / center / right / justify</td></tr><tr><td>Ctrl+Shift+E</td><td>Export to PDF, HTML, Markdown, TXT</td></tr><tr><td>Ctrl+T</td><td>Open To-do (day / week / month calendar)</td></tr><tr><td>Ctrl+\\</td><td>Hide or show the sidebar</td></tr></tbody></table>
+<p>Change the accent color, light/dark mode, soft mode and language with the <b>Appearance</b> button at the bottom left.</p>` };
+
+I18N_HELP.en = [
+  {
+    id: 'start', t: 'Getting started', html: `
+<p>agnote has 3 parts, all in the left sidebar:</p>
+<ul>
+  <li><b>Note pages</b>: Word-style editing with headings, lists, tables and images. Create one with <b>New page</b> or <kbd>Ctrl</kbd>+<kbd>N</kbd>.</li>
+  <li><b>Boards</b>: an endless canvas for sketching, diagrams and sticky notes. Create one with <b>Board</b> or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>.</li>
+  <li><b>To-do</b>: tasks by day, week and month with a calendar (lunar dates included). Open it with <kbd>Ctrl</kbd>+<kbd>T</kbd>.</li>
+</ul>
+<h4>Saving</h4>
+<ul>
+  <li>Everything <b>saves automatically</b> as you type or draw. The top corner shows "Saved".</li>
+  <li>Your data lives in the <code>data</code> folder next to the app. Click the folder icon at the bottom of the sidebar to open it; copying that folder is a full backup.</li>
+  <li>Deleted pages go to the Windows <b>Recycle Bin</b>, so you can still restore them.</li>
+</ul>
+<h4>Appearance</h4>
+<p>The <b>Appearance</b> button at the bottom of the sidebar: pick Light / Dark / Follow Windows, turn on <b>Soft</b> to reduce glare, and change the <b>accent color</b> (pick a swatch or enter a color code).</p>
+<h4>Language</h4>
+<p>Also under <b>Appearance</b>, in <b>Language</b>: choose Tiếng Việt, English, Español or 日本語. The app reloads after the change; your notes stay as they are.</p>` },
+  {
+    id: 'note', t: 'Notes', html: `
+<h4>Type / to insert</h4>
+<p>Type <kbd>/</kbd> at the start of a line (or after a space) to open the insert menu: headings, lists, checklist, table, image, subpage, board subpage, code block, quote, divider. Keep typing to filter, <kbd>Enter</kbd> to pick.</p>
+<h4>Line-start shortcuts</h4>
+<table>
+  <tr><td><code>-</code> or <code>*</code> then space</td><td>Bulleted list</td></tr>
+  <tr><td><code>1.</code> then space</td><td>Numbered list</td></tr>
+  <tr><td><code>[]</code> then space</td><td>Checklist (click the box to tick it)</td></tr>
+  <tr><td><code>#</code> / <code>##</code> / <code>###</code> then space</td><td>Heading 1 / 2 / 3</td></tr>
+  <tr><td><code>&gt;</code> then space</td><td>Quote</td></tr>
+  <tr><td><code>\`\`\`</code> then <kbd>Enter</kbd></td><td>Code block</td></tr>
+</table>
+<h4>Word-style lists</h4>
+<ul>
+  <li><kbd>Tab</kbd> indents one level, <kbd>Shift</kbd>+<kbd>Tab</kbd> outdents. Select several lines and press Tab to indent them together.</li>
+  <li>Press <kbd>Enter</kbd> twice to leave the list.</li>
+  <li><kbd>Backspace</kbd> at the start of a line removes the bullet.</li>
+</ul>
+<h4>Formatting</h4>
+<ul>
+  <li>Bold / italic / underline: <kbd>Ctrl</kbd>+<kbd>B</kbd> / <kbd>I</kbd> / <kbd>U</kbd>. Text color and highlight are in the toolbar.</li>
+  <li>Alignment like Word: <kbd>Ctrl</kbd>+<kbd>L</kbd> left, <kbd>E</kbd> center, <kbd>R</kbd> right, <kbd>J</kbd> justify. Press again to go back to left.</li>
+  <li>Links: select text, then <kbd>Ctrl</kbd>+<kbd>K</kbd>. Hold <kbd>Ctrl</kbd> and click a link to open it.</li>
+  <li>Pasting from Word or a web page: agnote strips extra formatting and keeps headings, lists, tables and alignment.</li>
+</ul>
+<h4>Tables</h4>
+<ul>
+  <li>Insert with <kbd>/</kbd> → Table, or the table button in the toolbar.</li>
+  <li><kbd>Tab</kbd> moves to the next cell (adds a row at the last cell), <kbd>Shift</kbd>+<kbd>Tab</kbd> goes back.</li>
+  <li>With the cursor in a table, a small bar appears: add row, add column, header row, delete row, delete column, delete table.</li>
+</ul>
+<h4>Images</h4>
+<ul>
+  <li>Paste with <kbd>Ctrl</kbd>+<kbd>V</kbd>, drag an image file in, or use the image button.</li>
+  <li>Click an image and <b>drag its corners</b> to resize freely. The small bar has Small / Medium / Wide / Original presets.</li>
+</ul>
+<h4>Export</h4>
+<p>The download button at the top, or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>: export to PDF, HTML, Markdown or TXT.</p>` },
+  {
+    id: 'board', t: 'Boards', html: `
+<h4>Tools (bottom bar)</h4>
+<table>
+  <tr><td><kbd>V</kbd></td><td>Select: click to select, drag to move, drag the small squares to resize. Drag on an empty spot to select several things.</td></tr>
+  <tr><td><kbd>H</kbd></td><td>Hand: drag to move the board</td></tr>
+  <tr><td><kbd>P</kbd> / <kbd>M</kbd> / <kbd>E</kbd></td><td>Pen / highlighter / eraser (erases whole strokes it touches, not shapes or text)</td></tr>
+  <tr><td><kbd>R</kbd></td><td>Shapes: rectangle, rounded, ellipse, triangle, diamond</td></tr>
+  <tr><td><kbd>L</kbd></td><td>Connector arrow: drag from one shape to another; it sticks and follows when shapes move</td></tr>
+  <tr><td><kbd>N</kbd></td><td>Sticky note</td></tr>
+  <tr><td><kbd>T</kbd></td><td>Text box</td></tr>
+  <tr><td><kbd>I</kbd></td><td>Insert image (or paste with <kbd>Ctrl</kbd>+<kbd>V</kbd> / drag an image onto the board)</td></tr>
+</table>
+<h4>Writing text</h4>
+<ul>
+  <li><b>Double-click</b> a shape or sticky note to type inside it. Double-click an empty spot to make a new text box.</li>
+  <li>Select something and press <kbd>Enter</kbd> to edit its text too. <kbd>Esc</kbd> when done.</li>
+</ul>
+<h4>Editing</h4>
+<ul>
+  <li>Selecting something shows an edit bar above it: color, fill, stroke width, arrowheads, dashed line, font size, bring forward / send back, duplicate, delete.</li>
+  <li>Hold <kbd>Shift</kbd> while dragging a corner to keep the proportions.</li>
+  <li>Arrow keys nudge a little; hold <kbd>Shift</kbd> to nudge faster.</li>
+  <li><kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>V</kbd> copy and paste, <kbd>Ctrl</kbd>+<kbd>D</kbd> duplicate, <kbd>Delete</kbd> delete, <kbd>Ctrl</kbd>+<kbd>A</kbd> select all.</li>
+  <li><kbd>Ctrl</kbd>+<kbd>]</kbd> bring to front, <kbd>Ctrl</kbd>+<kbd>[</kbd> send to back.</li>
+</ul>
+<h4>Moving and zooming</h4>
+<ul>
+  <li>Hold <kbd>Space</kbd> and drag, drag with the middle mouse button, or scroll to move the board.</li>
+  <li><kbd>Ctrl</kbd> + scroll to zoom. <kbd>Ctrl</kbd>+<kbd>0</kbd> fits everything, <kbd>Ctrl</kbd>+<kbd>1</kbd> goes back to 100%.</li>
+</ul>
+<h4>Exporting a board</h4>
+<p>The download button at the top exports PNG or SVG. The copy button next to it copies the whole board as an image to paste elsewhere.</p>` },
+  {
+    id: 'tasks', t: 'To-do', html: `
+<p>Open it from <b>To-do</b> in the sidebar or with <kbd>Ctrl</kbd>+<kbd>T</kbd>. The number next to it is how many of today's tasks are still open.</p>
+<h4>Adding tasks</h4>
+<p>Type in the top box and press <kbd>Enter</kbd>. The task goes on the selected day. Times are picked up automatically:</p>
+<table>
+  <tr><td><code>2pm Team meeting</code></td><td>task at 14:00</td></tr>
+  <tr><td><code>9:00-11:30 Study AWS</code></td><td>from 9:00 to 11:30</td></tr>
+  <tr><td><code>Call mom at 6pm</code></td><td>the time can go at the end too</td></tr>
+  <tr><td><code>!Send CV</code></td><td>mark as important (red !)</td></tr>
+</table>
+<h4>Working with the list</h4>
+<ul>
+  <li>Click the <b>circle</b> to mark a task done.</li>
+  <li>Click a task to open its editor: name, date, time, color, important, delete.</li>
+  <li><b>Drag</b> a task onto another day in the calendar (or in the list) to move it.</li>
+  <li>Unfinished tasks stay on their day until you delete or move them.</li>
+  <li>Deleted by mistake? <kbd>Ctrl</kbd>+<kbd>Z</kbd> brings it back.</li>
+</ul>
+<h4>Calendar</h4>
+<ul>
+  <li>Switch between <b>Day / Week / Month</b> at the top. Click a day in the calendar to view it, double-click to open just that day.</li>
+  <li>A colored dot under a day means it has tasks; a faded dot means a finished task.</li>
+  <li>The <b>Lunar calendar</b> switch shows / hides lunar dates. The 1st and 15th are tinted, holidays are underlined with dots, public holidays have red numbers. Hover a day for details.</li>
+  <li>Shortcuts: <kbd>←</kbd> <kbd>→</kbd> back / forward, <kbd>T</kbd> today, <kbd>N</kbd> new task.</li>
+</ul>` },
+  {
+    id: 'pages', t: 'Pages & search', html: `
+<h4>Organizing pages</h4>
+<ul>
+  <li><b>Drag and drop</b> pages in the sidebar: drop on the top / bottom edge to reorder, drop on the middle of a page to make it a subpage.</li>
+  <li>The <b>+</b> button next to a page adds a subpage. The <b>…</b> button or a right-click opens the menu: pin, export, delete…</li>
+  <li><b>Pin</b> pages you use often so they stay in "Pinned" at the top.</li>
+  <li>The path at the top shows which page the current one is inside; click it to go back to the parent.</li>
+</ul>
+<h4>Selecting and deleting several pages</h4>
+<ul>
+  <li><kbd>Ctrl</kbd> + click picks pages one by one, <kbd>Shift</kbd> + click picks a range.</li>
+  <li>Then press <kbd>Delete</kbd>, click <b>Delete</b> on the "selected" bar, or right-click → Delete. <kbd>Esc</kbd> clears the selection.</li>
+</ul>
+<h4>Search</h4>
+<p><kbd>Ctrl</kbd>+<kbd>P</kbd> searches page titles and content. Accents don't matter. <kbd>Enter</kbd> opens the first result.</p>
+<h4>Sidebar</h4>
+<p><kbd>Ctrl</kbd>+<kbd>\\</kbd> hides / shows the sidebar. Drag its right edge to resize it.</p>` },
+  {
+    id: 'keys', t: 'Shortcuts', html: `
+<h4>General</h4>
+<table>
+  <tr><td><kbd>F1</kbd></td><td>Open this guide</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>N</kbd></td><td>New note page (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>: subpage of the open page)</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></td><td>New board</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>T</kbd></td><td>To-do</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>Find a page</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Save now (it already saves automatically)</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd></td><td>Export</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>\\</kbd></td><td>Hide / show the sidebar</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>Undo / redo</td></tr>
+</table>
+<h4>Notes</h4>
+<table>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>B</kbd> / <kbd>I</kbd> / <kbd>U</kbd></td><td>Bold / italic / underline</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>L</kbd> / <kbd>E</kbd> / <kbd>R</kbd> / <kbd>J</kbd></td><td>Align left / center / right / justify</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd></td><td>Heading 1 / 2 / 3 (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>0</kbd>: plain text)</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>8</kbd> / <kbd>7</kbd> / <kbd>9</kbd></td><td>Bulleted / numbered list / checklist</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>Insert link</td></tr>
+  <tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>Indent / outdent (in a table: next / previous cell)</td></tr>
+</table>
+<h4>Boards</h4>
+<table>
+  <tr><td><kbd>V</kbd> <kbd>H</kbd> <kbd>P</kbd> <kbd>M</kbd> <kbd>E</kbd></td><td>Select, hand, pen, highlighter, eraser</td></tr>
+  <tr><td><kbd>R</kbd> <kbd>L</kbd> <kbd>N</kbd> <kbd>T</kbd> <kbd>I</kbd></td><td>Shapes, arrow, sticky note, text, image</td></tr>
+  <tr><td><kbd>Space</kbd> + drag</td><td>Move the board</td></tr>
+  <tr><td><kbd>Ctrl</kbd> + scroll</td><td>Zoom in / out (<kbd>Ctrl</kbd>+<kbd>0</kbd> fit all, <kbd>Ctrl</kbd>+<kbd>1</kbd> 100%)</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>D</kbd></td><td>Duplicate</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>]</kbd> / <kbd>[</kbd></td><td>Bring to front / send to back</td></tr>
+</table>
+<h4>To-do</h4>
+<table>
+  <tr><td><kbd>←</kbd> / <kbd>→</kbd></td><td>Previous / next day, week or month</td></tr>
+  <tr><td><kbd>T</kbd></td><td>Go to today</td></tr>
+  <tr><td><kbd>N</kbd></td><td>Type a new task</td></tr>
+  <tr><td><kbd>Delete</kbd></td><td>Delete the open task</td></tr>
+</table>` }
+];

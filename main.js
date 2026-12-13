@@ -145,10 +145,10 @@ const FILTERS = {
   svg: [{ name: 'Ảnh vector SVG', extensions: ['svg'] }]
 };
 
-ipcMain.handle('export', async (e, { name, ext, data }) => {
+ipcMain.handle('export', async (e, { name, ext, data, label }) => {
   const r = await dialog.showSaveDialog(win, {
     defaultPath: path.join(app.getPath('documents'), cleanName(name) + '.' + ext),
-    filters: FILTERS[ext]
+    filters: label ? [{ name: label, extensions: [ext] }] : FILTERS[ext]
   });
   if (r.canceled || !r.filePath) return false;
   if (ext === 'pdf') {
@@ -177,3 +177,5 @@ ipcMain.handle('copyImage', (e, dataUrl) => {
 });
 
 ipcMain.handle('openDir', () => shell.openPath(PAGES));
+// Tải lại cửa sổ (dùng khi đổi ngôn ngữ; will-navigate đang chặn location.reload)
+ipcMain.handle('reload', e => e.sender.reload());

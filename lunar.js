@@ -76,7 +76,19 @@ const Lunar = (() => {
 
   const CAN = ['Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ', 'Canh', 'Tân', 'Nhâm', 'Quý'];
   const CHI = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
-  const yearName = y => `${CAN[(y + 6) % 10]} ${CHI[(y + 8) % 12]}`;
+  // Tên năm can chi theo ngôn ngữ (Mão = Mèo, Sửu = Trâu theo lịch Việt Nam)
+  const EL = { en: ['Wood', 'Fire', 'Earth', 'Metal', 'Water'], es: ['Madera', 'Fuego', 'Tierra', 'Metal', 'Agua'] };
+  const AN = { en: ['Rat', 'Buffalo', 'Tiger', 'Cat', 'Dragon', 'Snake', 'Horse', 'Goat', 'Monkey', 'Rooster', 'Dog', 'Pig'],
+    es: ['Rata', 'Búfalo', 'Tigre', 'Gato', 'Dragón', 'Serpiente', 'Caballo', 'Cabra', 'Mono', 'Gallo', 'Perro', 'Cerdo'] };
+  const KAN = '甲乙丙丁戊己庚辛壬癸', SHI = '子丑寅卯辰巳午未申酉戌亥';
+  function yearName(y) {
+    const c = (y + 6) % 10, z = (y + 8) % 12, L = I18N.lang;
+    if (L === 'en') return `${EL.en[c >> 1]} ${AN.en[z]}`;
+    if (L === 'es') return `${AN.es[z]} de ${EL.es[c >> 1]}`;
+    if (L === 'ja') return KAN[c] + SHI[z];
+    return `${CAN[c]} ${CHI[z]}`;
+  }
+  const LEAP = { vi: 'N', en: 'L', es: 'B', ja: '閏' };
 
   // Ngày lễ: âm lịch (tháng-ngày) và dương lịch
   const LUNAR_DAYS = { '1-1': 'Tết Nguyên Đán', '1-2': 'Mùng 2 Tết', '1-3': 'Mùng 3 Tết', '1-15': 'Rằm tháng Giêng', '3-10': 'Giỗ Tổ Hùng Vương',
@@ -91,13 +103,14 @@ const Lunar = (() => {
     const l = fromSolar(dd, mm, yy);
     const names = [];
     let off = false;
-    if (!l.leap && LUNAR_DAYS[`${l.m}-${l.d}`]) { names.push(LUNAR_DAYS[`${l.m}-${l.d}`]); off = off || OFF.has(`L${l.m}-${l.d}`); }
+    if (!l.leap && LUNAR_DAYS[`${l.m}-${l.d}`]) { names.push(_t(LUNAR_DAYS[`${l.m}-${l.d}`])); off = off || OFF.has(`L${l.m}-${l.d}`); }
     if (l.m === 12 && !l.leap) {
       const t = new Date(yy, mm - 1, dd + 1), n = fromSolar(t.getDate(), t.getMonth() + 1, t.getFullYear());
-      if (n.m === 1 && n.d === 1) names.push('Giao thừa');
+      if (n.m === 1 && n.d === 1) names.push(_t('Giao thừa'));
     }
-    if (SOLAR_DAYS[`${mm}-${dd}`]) { names.push(SOLAR_DAYS[`${mm}-${dd}`]); off = off || OFF.has(`S${mm}-${dd}`); }
-    return { ...l, label: l.d === 1 ? `${l.d}/${l.m}${l.leap ? 'N' : ''}` : String(l.d), full: `${l.d}/${l.m}${l.leap ? ' (nhuận)' : ''} năm ${yearName(l.y)}`, holiday: names.join(' · '), off };
+    if (SOLAR_DAYS[`${mm}-${dd}`]) { names.push(_t(SOLAR_DAYS[`${mm}-${dd}`])); off = off || OFF.has(`S${mm}-${dd}`); }
+    return { ...l, label: l.d === 1 ? `${l.d}/${l.m}${l.leap ? LEAP[I18N.lang] : ''}` : String(l.d), short: `${l.d}/${l.m}${l.leap ? LEAP[I18N.lang] : ''}`,
+      full: _t('{d}/{m}{leap} năm {y}', { d: l.d, m: l.m, leap: l.leap ? _t(' (nhuận)') : '', y: yearName(l.y) }), holiday: names.join(' · '), off };
   }
 
   return { fromSolar, info, yearName };

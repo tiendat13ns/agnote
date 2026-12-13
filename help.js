@@ -1,5 +1,5 @@
 // Nội dung "Hướng dẫn sử dụng" (mở bằng nút ở thanh bên hoặc phím F1)
-const HELP = [
+I18N_HELP.vi = [
   {
     id: 'start', t: 'Bắt đầu', html: `
 <p>agnote có 3 phần, đều nằm ở thanh bên trái:</p>
@@ -15,7 +15,9 @@ const HELP = [
   <li>Trang bị xóa được chuyển vào <b>Thùng rác</b> của Windows nên vẫn khôi phục được.</li>
 </ul>
 <h4>Giao diện</h4>
-<p>Nút <b>Giao diện</b> ở góc dưới thanh bên: chọn Sáng / Tối / Theo Windows, bật <b>Dịu mắt</b> cho đỡ chói, đổi <b>màu nhấn</b> (chọn ô màu có sẵn hoặc nhập mã màu).</p>` },
+<p>Nút <b>Giao diện</b> ở góc dưới thanh bên: chọn Sáng / Tối / Theo Windows, bật <b>Dịu mắt</b> cho đỡ chói, đổi <b>màu nhấn</b> (chọn ô màu có sẵn hoặc nhập mã màu).</p>
+<h4>Ngôn ngữ</h4>
+<p>Cũng trong nút <b>Giao diện</b>, mục <b>Ngôn ngữ</b>: chọn Tiếng Việt, English, Español hoặc 日本語. App tự tải lại sau khi đổi, ghi chú của bạn giữ nguyên.</p>` },
   {
     id: 'note', t: 'Ghi chú', html: `
 <h4>Gõ / để chèn</h4>

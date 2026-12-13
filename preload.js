@@ -13,6 +13,7 @@ contextBridge.exposeInMainWorld('store', {
   exportFile: opts => ipcRenderer.invoke('export', opts),
   copyImage: dataUrl => ipcRenderer.invoke('copyImage', dataUrl),
   openDir: () => ipcRenderer.invoke('openDir'),
+  reload: () => ipcRenderer.invoke('reload'),
   onFlush: cb => ipcRenderer.on('flush', async () => {
     try { await cb(); } catch {}
     ipcRenderer.send('flushed');

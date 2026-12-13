@@ -1,0 +1,262 @@
+// Español
+I18N_DICT.es = {
+  // Apariencia, colores
+  'Mặc định devopags': 'Devopags predeterminado', 'Tím': 'Morado', 'Xanh dương': 'Azul', 'Xanh lơ': 'Cian', 'Xanh ngọc': 'Turquesa', 'Xanh lá': 'Verde',
+  'Hổ phách': 'Ámbar', 'Cam': 'Naranja', 'Hồng': 'Rosa', 'Xám': 'Gris', 'Đỏ': 'Rojo', 'Vàng': 'Amarillo', 'Mặc định': 'Predeterminado', 'Không tô': 'Sin relleno',
+  // Editor
+  'Chèn liên kết': 'Insertar enlace', 'Địa chỉ': 'Dirección', 'Không tiêu đề': 'Sin título', 'Văn bản': 'Texto', 'Đoạn văn thường': 'Párrafo normal',
+  'Tiêu đề 1': 'Título 1', 'Tiêu đề lớn': 'Título grande', 'Tiêu đề 2': 'Título 2', 'Tiêu đề vừa': 'Título mediano', 'Tiêu đề 3': 'Título 3', 'Tiêu đề nhỏ': 'Título pequeño',
+  'Danh sách gạch đầu dòng': 'Lista con viñetas', 'Gõ tắt: - và dấu cách': 'Atajo: - y espacio', 'Danh sách số': 'Lista numerada', 'Gõ tắt: 1. và dấu cách': 'Atajo: 1. y espacio',
+  'Checklist': 'Lista de tareas', 'Gõ tắt: [] và dấu cách': 'Atajo: [] y espacio', 'Bảng': 'Tabla', 'Bảng 3 × 3': 'Tabla de 3 × 3', 'Ảnh': 'Imagen', 'Chọn ảnh từ máy': 'Elegir una imagen del equipo',
+  'Trang con': 'Subpágina', 'Tạo trang ghi chú nằm trong trang này': 'Crear una página de notas dentro de esta', 'Trang vẽ con': 'Subpágina de pizarra', 'Tạo bảng vẽ nằm trong trang này': 'Crear una pizarra dentro de esta página',
+  'Khối code': 'Bloque de código', 'Gõ tắt: ``` rồi Enter': 'Atajo: ``` y Enter', 'Trích dẫn': 'Cita', 'Gõ tắt: > và dấu cách': 'Atajo: > y espacio',
+  'Đường kẻ ngang': 'Separador', 'Ngăn cách các phần': 'Separa las secciones', 'Không tìm thấy lệnh': 'No hay comandos que coincidan',
+  'Bắt đầu viết, hoặc gõ / để chèn tiêu đề, bảng, checklist…': 'Empieza a escribir o pulsa / para insertar títulos, tablas, listas…', 'Gõ / để chèn…': 'Pulsa / para insertar…',
+  'Tiêu đề': 'Título', 'Trang đã bị xóa': 'La página fue eliminada',
+  // Pizarra
+  'Mực (theo giao diện)': 'Tinta (según el tema)', 'Chữ nhật': 'Rectángulo', 'Bo góc': 'Redondeado', 'Tròn': 'Elipse', 'Tam giác': 'Triángulo', 'Thoi': 'Rombo',
+  'Chọn (V)': 'Seleccionar (V)', 'Kéo bảng (H, hoặc giữ Space)': 'Desplazar (H, o mantén Espacio)', 'Bút (P)': 'Lápiz (P)', 'Bút dạ quang (M)': 'Rotulador (M)', 'Tẩy nét vẽ (E)': 'Borrar trazos (E)',
+  'Hình khối (R)': 'Formas (R)', 'Mũi tên nối (L)': 'Flecha conectora (L)', 'Giấy note (N)': 'Nota adhesiva (N)', 'Chữ (T)': 'Texto (T)', 'Ảnh (I)': 'Imagen (I)',
+  'Hoàn tác (Ctrl+Z)': 'Deshacer (Ctrl+Z)', 'Làm lại (Ctrl+Y)': 'Rehacer (Ctrl+Y)',
+  'Chọn công cụ ở thanh bên dưới để bắt đầu. Nhấp đúp vào chỗ trống để gõ chữ.': 'Elige una herramienta en la barra inferior para empezar. Haz doble clic en un espacio vacío para escribir.',
+  'Giữ <b>Space</b> rồi kéo (hoặc lăn chuột) để di chuyển, <b>Ctrl + lăn chuột</b> để phóng to.': 'Mantén <b>Espacio</b> y arrastra (o usa la rueda) para moverte, <b>Ctrl + rueda</b> para hacer zoom.',
+  'Thu nhỏ (Ctrl+-)': 'Alejar (Ctrl+-)', 'Vừa màn hình (Ctrl+0)': 'Ajustar a la pantalla (Ctrl+0)', 'Phóng to (Ctrl+=)': 'Acercar (Ctrl+=)', 'Không đọc được ảnh này': 'No se pudo leer esta imagen',
+  'Giấy {c}': 'Nota {c}', 'Tô nhạt': 'Relleno suave', 'Tô đặc': 'Relleno sólido', 'Cỡ nét nhỏ': 'Trazo fino', 'Cỡ nét vừa': 'Trazo medio', 'Cỡ nét lớn': 'Trazo grueso', 'Cỡ nét rất lớn': 'Trazo muy grueso',
+  'Không mũi tên': 'Sin punta', 'Mũi tên một đầu': 'Flecha de un sentido', 'Mũi tên hai đầu': 'Flecha de dos sentidos', 'Nét đứt': 'Discontinuo', 'Cỡ chữ': 'Tamaño de letra',
+  'Đưa lên trên cùng (Ctrl+])': 'Traer al frente (Ctrl+])', 'Đưa xuống dưới cùng (Ctrl+[)': 'Enviar al fondo (Ctrl+[)', 'Nhân bản (Ctrl+D)': 'Duplicar (Ctrl+D)', 'Xóa (Delete)': 'Eliminar (Supr)',
+  // Calendario lunar
+  'Giao thừa': 'Nochevieja lunar', '{d}/{m}{leap} năm {y}': 'día {d} del mes {m}{leap} · año {y}', '{m}{leap}': '{m}{leap}', ' (nhuận)': ' (intercalar)',
+  'Tết Nguyên Đán': 'Año Nuevo Lunar', 'Mùng 2 Tết': 'Tet, 2.º día', 'Mùng 3 Tết': 'Tet, 3.er día', 'Rằm tháng Giêng': 'Festival de los Faroles', 'Giỗ Tổ Hùng Vương': 'Día de los Reyes Hùng',
+  'Lễ Phật Đản': 'Nacimiento de Buda', 'Tết Đoan Ngọ': 'Festival del Bote del Dragón', 'Lễ Vu Lan': 'Festival Vu Lan', 'Tết Trung Thu': 'Festival de Medio Otoño', 'Ông Công Ông Táo': 'Día de los Dioses de la Cocina',
+  'Tết Dương lịch': 'Año Nuevo', 'Lễ Tình nhân': 'San Valentín', 'Quốc tế Phụ nữ': 'Día Internacional de la Mujer', 'Giải phóng miền Nam': 'Día de la Reunificación',
+  'Quốc tế Lao động': 'Día del Trabajo', 'Quốc khánh': 'Día Nacional (Vietnam)', 'Phụ nữ Việt Nam': 'Día de la Mujer Vietnamita', 'Nhà giáo Việt Nam': 'Día del Maestro (Vietnam)',
+  'Đêm Giáng sinh': 'Nochebuena', 'Giáng sinh': 'Navidad',
+  // Tareas
+  'Màu nhấn': 'Color de acento', 'Tháng trước': 'Mes anterior', 'Tháng sau': 'Mes siguiente', 'Ẩn / hiện ngày âm lịch': 'Mostrar / ocultar fechas lunares', 'Lịch âm': 'Calendario lunar',
+  'Trước (←)': 'Anterior (←)', 'Về hôm nay (T)': 'Ir a hoy (T)', 'Hôm nay': 'Hoy', 'Sau (→)': 'Siguiente (→)', 'Ngày': 'Día', 'Tuần': 'Semana', 'Tháng': 'Mes',
+  'Không lưu được việc cần làm: {e}': 'No se pudieron guardar las tareas: {e}', 'hôm nay': 'hoy', 'ngày mai': 'mañana', 'hôm qua': 'ayer',
+  '{a}/{b} việc đã xong': '{a}/{b} hechas', 'Âm lịch {x}': 'Lunar: {x}', 'Tuần này': 'Esta semana', 'Tuần sau': 'La semana que viene', 'Tuần trước': 'La semana pasada', 'Tuần {a} – {b}': 'Semana {a} – {b}',
+  'Chưa có việc nào': 'Aún no hay tareas', 'Âm lịch: tháng {m}, năm {y}': 'Lunar: mes {m}, año {y}', '{a} việc chưa xong / {b}': '{a} de {b} pendientes',
+  'Hôm nay còn <b>{n}</b> việc': 'Hoy quedan <b>{n}</b>', 'Ngày mai có <b>{n}</b> việc': 'Mañana hay <b>{n}</b>', 'Tuần này xong <b>{n}</b> việc': 'Esta semana: <b>{n}</b> hechas',
+  'Thêm việc cho {d}…  (vd: 14:00 Họp nhóm · 9h-11h Học AWS · !Việc gấp)': 'Añadir tarea para {d}…  (ej.: 14:00 Reunión · 9:00-11:00 Estudiar AWS · !Urgente)',
+  '{x} ÂL': 'L {x}', 'Trống': 'Vacío', 'Tháng này chưa có việc nào.': 'Aún no hay tareas este mes.', 'Chưa có việc nào cho {d}.': 'No hay tareas para {d}.',
+  'Gõ vào ô phía trên rồi nhấn Enter để thêm.': 'Escribe en el cuadro de arriba y pulsa Enter para añadir.', 'Bỏ đánh dấu xong': 'Marcar como pendiente', 'Đánh dấu đã xong': 'Marcar como hecha',
+  'Quan trọng': 'Importante', 'Tên việc': 'Nombre de la tarea', 'Từ': 'Desde', 'Đến': 'Hasta', 'Đánh dấu quan trọng': 'Marcar como importante', 'Xóa việc này (Delete)': 'Eliminar esta tarea (Supr)',
+  'Xóa': 'Eliminar', 'Xong': 'Listo', 'Đã xóa việc — Ctrl+Z để hoàn tác': 'Tarea eliminada — Ctrl+Z para deshacer', 'Đã chuyển sang {d}': 'Movida a {d}', 'Không tên': 'Sin nombre',
+  // Aplicación
+  'Hủy': 'Cancelar', 'Đồng ý': 'Aceptar', 'Hôm nay còn {n} việc': 'Hoy quedan {n} tareas', 'Việc cần làm': 'Tareas', 'Đang lưu…': 'Guardando…', 'Đã lưu': 'Guardado',
+  'Lỗi khi lưu!': '¡Error al guardar!', 'Không lưu được: {e}': 'No se pudo guardar: {e}', '{n} từ': '{n} palabras', 'Không mở được trang': 'No se pudo abrir la página',
+  '… và {n} trang khác': '… y {n} páginas más', 'Xóa "{t}"?': '¿Eliminar "{t}"?', 'Xóa {n} trang?': '¿Eliminar {n} páginas?', 'Kèm theo {n} trang con bên trong.': 'Incluye {n} subpáginas.',
+  'Các file sẽ được chuyển vào Thùng rác của Windows nên vẫn khôi phục được.': 'Los archivos van a la Papelera de reciclaje de Windows, así que puedes recuperarlos.',
+  'Xóa {n} trang': 'Eliminar {n} páginas', 'Đã chuyển {n} trang vào Thùng rác': '{n} páginas movidas a la Papelera', 'Đã chuyển vào Thùng rác': 'Movida a la Papelera',
+  'Đã chọn {n} trang': '{n} páginas seleccionadas', 'Tùy chọn': 'Opciones', 'Thêm trang con': 'Añadir subpágina', 'Kết quả tìm kiếm': 'Resultados de búsqueda', 'Không có trang nào khớp': 'Ninguna página coincide',
+  'Đã ghim': 'Fijadas', 'Trang': 'Páginas', 'Chưa có trang nào': 'Aún no hay páginas', 'Mở': 'Abrir', 'Thêm trang vẽ con': 'Añadir pizarra hija', 'Bỏ ghim': 'Desfijar', 'Ghim lên đầu': 'Fijar arriba',
+  'Xuất file…': 'Exportar…', 'Xóa trang': 'Eliminar página', 'Xóa {n} trang đã chọn': 'Eliminar {n} páginas seleccionadas', 'Bỏ chọn': 'Quitar selección', 'ảnh': 'imagen',
+  'Xuất bảng vẽ ra file': 'Exportar la pizarra a un archivo', 'PNG là ảnh thường, mở được ở mọi nơi. SVG là ảnh vector, phóng to không bị vỡ.': 'PNG es una imagen normal que se abre en cualquier sitio. SVG es una imagen vectorial que no se pixela al ampliarla.',
+  'Ảnh PNG': 'Imagen PNG', 'Ảnh vector SVG': 'Imagen vectorial SVG', 'Đã xuất: {p}': 'Exportado: {p}', 'Xuất file lỗi: {e}': 'Error al exportar: {e}', 'Xuất trang ra file': 'Exportar la página a un archivo',
+  'Chọn định dạng. File được lưu vào nơi bạn chọn, mặc định là thư mục Documents.': 'Elige un formato. El archivo se guarda donde elijas; por defecto, en Documentos.',
+  'Văn bản .txt': 'Texto .txt', 'Trang web': 'Página web', 'Chế độ': 'Modo', 'Theo Windows': 'Según Windows', 'Sáng': 'Claro', 'Tối': 'Oscuro', 'Dịu mắt': 'Suave',
+  'Nền bớt chói, chữ bớt gắt': 'Menos brillo, texto más suave', 'Chọn màu bất kỳ': 'Elegir cualquier color', 'Ngôn ngữ': 'Idioma', 'Hướng dẫn sử dụng agnote': 'Guía de uso de agnote', 'Đóng': 'Cerrar',
+  'Đã sao chép ảnh bảng vẽ, dán vào đâu cũng được': 'Pizarra copiada como imagen, pégala donde quieras', 'Không sao chép được: {e}': 'No se pudo copiar: {e}', 'Mở thư mục dữ liệu': 'Abrir carpeta de datos',
+  // index.html
+  'Trang mới': 'Nueva página', 'Trang vẽ': 'Pizarra', 'Hướng dẫn sử dụng': 'Guía de uso', 'Giao diện': 'Apariencia', 'Chưa có trang nào được mở': 'No hay ninguna página abierta',
+  'Tạo một trang mới để bắt đầu ghi chép, hoặc chọn một trang ở thanh bên.': 'Crea una página nueva para empezar a escribir o elige una en la barra lateral.',
+  'Hàng': 'Fila', 'Cột': 'Columna', 'Hàng tiêu đề': 'Fila de encabezado', 'Xóa hàng': 'Eliminar fila', 'Xóa cột': 'Eliminar columna', 'Nhỏ': 'Pequeña', 'Vừa': 'Mediana', 'Rộng': 'Ancha', 'Gốc': 'Original',
+  'Ẩn thanh bên (Ctrl+\\)': 'Ocultar barra lateral (Ctrl+\\)', 'Tìm trang… (Ctrl+P)': 'Buscar página… (Ctrl+P)', 'Trang ghi chú mới (Ctrl+N)': 'Nueva página de notas (Ctrl+N)', 'Trang vẽ mới (Ctrl+Shift+D)': 'Nueva pizarra (Ctrl+Shift+D)',
+  'Việc cần làm (Ctrl+T)': 'Tareas (Ctrl+T)', 'Xóa các trang đã chọn (Delete)': 'Eliminar páginas seleccionadas (Supr)', 'Bỏ chọn (Esc)': 'Quitar selección (Esc)', 'Hướng dẫn sử dụng (F1)': 'Guía de uso (F1)',
+  'Mở thư mục chứa dữ liệu': 'Abrir la carpeta de datos', 'Kéo để đổi độ rộng': 'Arrastra para cambiar el ancho', 'Hiện thanh bên (Ctrl+\\)': 'Mostrar barra lateral (Ctrl+\\)', 'Ghim trang': 'Fijar página',
+  'Sao chép bảng vẽ thành ảnh': 'Copiar la pizarra como imagen', 'Xuất file (Ctrl+Shift+E)': 'Exportar (Ctrl+Shift+E)', 'Tùy chọn khác': 'Más opciones', 'Kiểu đoạn': 'Estilo de párrafo',
+  'In đậm (Ctrl+B)': 'Negrita (Ctrl+B)', 'In nghiêng (Ctrl+I)': 'Cursiva (Ctrl+I)', 'Gạch chân (Ctrl+U)': 'Subrayado (Ctrl+U)', 'Gạch ngang': 'Tachado', 'Màu chữ': 'Color del texto', 'Tô nền chữ': 'Resaltado',
+  'Danh sách gạch đầu dòng (gõ - rồi dấu cách)': 'Lista con viñetas (escribe - y espacio)', 'Danh sách số (gõ 1. rồi dấu cách)': 'Lista numerada (escribe 1. y espacio)', 'Checklist (gõ [] rồi dấu cách)': 'Lista de tareas (escribe [] y espacio)',
+  'Lùi ra (Shift+Tab)': 'Reducir sangría (Shift+Tab)', 'Thụt vào (Tab)': 'Aumentar sangría (Tab)', 'Căn trái (Ctrl+L)': 'Alinear a la izquierda (Ctrl+L)', 'Căn giữa (Ctrl+E)': 'Centrar (Ctrl+E)', 'Căn phải (Ctrl+R)': 'Alinear a la derecha (Ctrl+R)',
+  'Căn đều hai bên (Ctrl+J)': 'Justificar (Ctrl+J)', 'Liên kết (Ctrl+K)': 'Enlace (Ctrl+K)', 'Chèn ảnh (hoặc dán Ctrl+V)': 'Insertar imagen (o pegar con Ctrl+V)', 'Chèn bảng': 'Insertar tabla', 'Tạo trang con': 'Crear subpágina',
+  'Xóa định dạng': 'Quitar formato', 'Bảng vẽ không tên': 'Pizarra sin título', 'Bật/tắt hàng tiêu đề': 'Activar/desactivar fila de encabezado', 'Xóa hàng đang chọn': 'Eliminar la fila actual', 'Xóa cột đang chọn': 'Eliminar la columna actual',
+  'Xóa cả bảng': 'Eliminar la tabla', 'Xóa ảnh': 'Eliminar imagen'
+};
+
+I18N_WELCOME.es = { title: 'Bienvenido a agnote', html: `<p>Este es tu propio espacio para tomar notas. Todo se guarda automáticamente en la carpeta <code>data</code>, junto a la aplicación.</p>
+<h2>Listas como en Word</h2>
+<ul><li>Escribe <code>-</code> y un espacio para empezar una lista<ul><li>Pulsa <b>Tab</b> para aumentar un nivel<ul><li>Cada nivel usa un guion</li></ul></li><li>Pulsa <b>Shift+Tab</b> para reducirlo</li></ul></li><li>Pulsa <b>Enter</b> dos veces para salir de la lista</li><li>Selecciona varias líneas y pulsa Tab para moverlas juntas</li></ul>
+<ol><li>Escribe <code>1.</code> y un espacio para numerar</li><li>Los subniveles pasan a a, b, c<ol><li>así</li></ol></li></ol>
+<h2>Pulsa / para insertar</h2>
+<p>Escribe <code>/</code> al inicio de una línea o tras un espacio para insertar un título, una tabla, una lista de tareas, una imagen, un bloque de código o una <b>subpágina</b>.</p>
+<ul class="todo"><li class="done">Abrir agnote por primera vez</li><li>Crear tu primera página</li><li>Arrastrar páginas en la barra lateral para ordenarlas o anidarlas</li></ul>
+<h2>Atajos</h2>
+<table><tbody><tr><th>Teclas</th><th>Acción</th></tr><tr><td>Ctrl+N</td><td>Nueva página (Ctrl+Shift+N: subpágina)</td></tr><tr><td>Ctrl+P</td><td>Buscar una página</td></tr><tr><td>Ctrl+K</td><td>Insertar enlace</td></tr><tr><td>Ctrl+Shift+8 / 7 / 9</td><td>Lista con viñetas / numerada / de tareas</td></tr><tr><td>Ctrl+Alt+1, 2, 3</td><td>Título 1, 2, 3 (Ctrl+Alt+0: texto)</td></tr><tr><td>Ctrl+L / E / R / J</td><td>Alinear izquierda / centro / derecha / justificar</td></tr><tr><td>Ctrl+Shift+E</td><td>Exportar a PDF, HTML, Markdown, TXT</td></tr><tr><td>Ctrl+T</td><td>Abrir Tareas (calendario día / semana / mes)</td></tr><tr><td>Ctrl+\\</td><td>Ocultar o mostrar la barra lateral</td></tr></tbody></table>
+<p>Cambia el color de acento, el modo claro/oscuro, el modo suave y el idioma con el botón <b>Apariencia</b> abajo a la izquierda.</p>` };
+
+I18N_HELP.es = [
+  {
+    id: 'start', t: 'Primeros pasos', html: `
+<p>agnote tiene 3 partes, todas en la barra lateral izquierda:</p>
+<ul>
+  <li><b>Páginas de notas</b>: edición como en Word, con títulos, listas, tablas e imágenes. Crea una con <b>Nueva página</b> o <kbd>Ctrl</kbd>+<kbd>N</kbd>.</li>
+  <li><b>Pizarras</b>: un lienzo infinito para dibujar, hacer diagramas y pegar notas. Crea una con <b>Pizarra</b> o <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>.</li>
+  <li><b>Tareas</b>: tareas por día, semana y mes con calendario (incluye fechas lunares). Ábrelas con <kbd>Ctrl</kbd>+<kbd>T</kbd>.</li>
+</ul>
+<h4>Guardado</h4>
+<ul>
+  <li>Todo se <b>guarda solo</b> mientras escribes o dibujas. Arriba aparece "Guardado".</li>
+  <li>Tus datos están en la carpeta <code>data</code>, junto a la aplicación. Pulsa el icono de carpeta abajo en la barra lateral para abrirla; copiar esa carpeta es una copia de seguridad completa.</li>
+  <li>Las páginas eliminadas van a la <b>Papelera de reciclaje</b> de Windows, así que puedes recuperarlas.</li>
+</ul>
+<h4>Apariencia</h4>
+<p>El botón <b>Apariencia</b>, abajo en la barra lateral: elige Claro / Oscuro / Según Windows, activa <b>Suave</b> para reducir el brillo y cambia el <b>color de acento</b> (elige una muestra o escribe un código de color).</p>
+<h4>Idioma</h4>
+<p>También en <b>Apariencia</b>, apartado <b>Idioma</b>: elige Tiếng Việt, English, Español o 日本語. La aplicación se recarga tras el cambio; tus notas no cambian.</p>` },
+  {
+    id: 'note', t: 'Notas', html: `
+<h4>Pulsa / para insertar</h4>
+<p>Escribe <kbd>/</kbd> al inicio de una línea (o tras un espacio) para abrir el menú de inserción: títulos, listas, lista de tareas, tabla, imagen, subpágina, pizarra hija, bloque de código, cita, separador. Sigue escribiendo para filtrar y pulsa <kbd>Enter</kbd> para elegir.</p>
+<h4>Atajos al inicio de línea</h4>
+<table>
+  <tr><td><code>-</code> o <code>*</code> y espacio</td><td>Lista con viñetas</td></tr>
+  <tr><td><code>1.</code> y espacio</td><td>Lista numerada</td></tr>
+  <tr><td><code>[]</code> y espacio</td><td>Lista de tareas (pulsa la casilla para marcarla)</td></tr>
+  <tr><td><code>#</code> / <code>##</code> / <code>###</code> y espacio</td><td>Título 1 / 2 / 3</td></tr>
+  <tr><td><code>&gt;</code> y espacio</td><td>Cita</td></tr>
+  <tr><td><code>\`\`\`</code> y <kbd>Enter</kbd></td><td>Bloque de código</td></tr>
+</table>
+<h4>Listas como en Word</h4>
+<ul>
+  <li><kbd>Tab</kbd> aumenta un nivel, <kbd>Shift</kbd>+<kbd>Tab</kbd> lo reduce. Selecciona varias líneas y pulsa Tab para moverlas juntas.</li>
+  <li>Pulsa <kbd>Enter</kbd> dos veces para salir de la lista.</li>
+  <li><kbd>Retroceso</kbd> al inicio de una línea quita la viñeta.</li>
+</ul>
+<h4>Formato</h4>
+<ul>
+  <li>Negrita / cursiva / subrayado: <kbd>Ctrl</kbd>+<kbd>B</kbd> / <kbd>I</kbd> / <kbd>U</kbd>. El color del texto y el resaltado están en la barra de herramientas.</li>
+  <li>Alineación como en Word: <kbd>Ctrl</kbd>+<kbd>L</kbd> izquierda, <kbd>E</kbd> centro, <kbd>R</kbd> derecha, <kbd>J</kbd> justificar. Pulsa otra vez para volver a la izquierda.</li>
+  <li>Enlaces: selecciona el texto y pulsa <kbd>Ctrl</kbd>+<kbd>K</kbd>. Mantén <kbd>Ctrl</kbd> y haz clic en un enlace para abrirlo.</li>
+  <li>Al pegar desde Word o una web, agnote limpia el formato sobrante y conserva títulos, listas, tablas y alineación.</li>
+</ul>
+<h4>Tablas</h4>
+<ul>
+  <li>Inserta con <kbd>/</kbd> → Tabla, o con el botón de tabla de la barra de herramientas.</li>
+  <li><kbd>Tab</kbd> pasa a la celda siguiente (en la última añade una fila), <kbd>Shift</kbd>+<kbd>Tab</kbd> vuelve a la anterior.</li>
+  <li>Con el cursor en una tabla aparece una barra pequeña: añadir fila, añadir columna, fila de encabezado, eliminar fila, eliminar columna, eliminar tabla.</li>
+</ul>
+<h4>Imágenes</h4>
+<ul>
+  <li>Pega con <kbd>Ctrl</kbd>+<kbd>V</kbd>, arrastra un archivo de imagen o usa el botón de imagen.</li>
+  <li>Haz clic en una imagen y <b>arrastra sus esquinas</b> para cambiar el tamaño. La barra pequeña tiene los tamaños Pequeña / Mediana / Ancha / Original.</li>
+</ul>
+<h4>Exportar</h4>
+<p>El botón de descarga de arriba, o <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>: exporta a PDF, HTML, Markdown o TXT.</p>` },
+  {
+    id: 'board', t: 'Pizarras', html: `
+<h4>Herramientas (barra inferior)</h4>
+<table>
+  <tr><td><kbd>V</kbd></td><td>Seleccionar: haz clic para seleccionar, arrastra para mover, arrastra los cuadraditos para cambiar el tamaño. Arrastra sobre un espacio vacío para seleccionar varias cosas.</td></tr>
+  <tr><td><kbd>H</kbd></td><td>Mano: arrastra para mover la pizarra</td></tr>
+  <tr><td><kbd>P</kbd> / <kbd>M</kbd> / <kbd>E</kbd></td><td>Lápiz / rotulador / goma (borra trazos enteros que toca, no formas ni texto)</td></tr>
+  <tr><td><kbd>R</kbd></td><td>Formas: rectángulo, redondeado, elipse, triángulo, rombo</td></tr>
+  <tr><td><kbd>L</kbd></td><td>Flecha conectora: arrastra de una forma a otra; se queda pegada y las sigue al moverlas</td></tr>
+  <tr><td><kbd>N</kbd></td><td>Nota adhesiva</td></tr>
+  <tr><td><kbd>T</kbd></td><td>Cuadro de texto</td></tr>
+  <tr><td><kbd>I</kbd></td><td>Insertar imagen (o pegar con <kbd>Ctrl</kbd>+<kbd>V</kbd> / arrastrar una imagen a la pizarra)</td></tr>
+</table>
+<h4>Escribir texto</h4>
+<ul>
+  <li><b>Doble clic</b> en una forma o nota adhesiva para escribir dentro. Doble clic en un espacio vacío para crear un cuadro de texto.</li>
+  <li>Selecciona algo y pulsa <kbd>Enter</kbd> para editar su texto. <kbd>Esc</kbd> para terminar.</li>
+</ul>
+<h4>Edición</h4>
+<ul>
+  <li>Al seleccionar algo aparece una barra encima: color, relleno, grosor del trazo, puntas de flecha, línea discontinua, tamaño de letra, traer al frente / enviar al fondo, duplicar, eliminar.</li>
+  <li>Mantén <kbd>Shift</kbd> al arrastrar una esquina para conservar las proporciones.</li>
+  <li>Las flechas del teclado mueven poco a poco; con <kbd>Shift</kbd>, más rápido.</li>
+  <li><kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>V</kbd> copiar y pegar, <kbd>Ctrl</kbd>+<kbd>D</kbd> duplicar, <kbd>Supr</kbd> eliminar, <kbd>Ctrl</kbd>+<kbd>A</kbd> seleccionar todo.</li>
+  <li><kbd>Ctrl</kbd>+<kbd>]</kbd> traer al frente, <kbd>Ctrl</kbd>+<kbd>[</kbd> enviar al fondo.</li>
+</ul>
+<h4>Moverse y hacer zoom</h4>
+<ul>
+  <li>Mantén <kbd>Espacio</kbd> y arrastra, arrastra con el botón central o usa la rueda para mover la pizarra.</li>
+  <li><kbd>Ctrl</kbd> + rueda para acercar o alejar. <kbd>Ctrl</kbd>+<kbd>0</kbd> muestra todo, <kbd>Ctrl</kbd>+<kbd>1</kbd> vuelve al 100%.</li>
+</ul>
+<h4>Exportar una pizarra</h4>
+<p>El botón de descarga de arriba exporta PNG o SVG. El botón de copiar, a su lado, copia toda la pizarra como imagen para pegarla en otro sitio.</p>` },
+  {
+    id: 'tasks', t: 'Tareas', html: `
+<p>Ábrelas desde <b>Tareas</b> en la barra lateral o con <kbd>Ctrl</kbd>+<kbd>T</kbd>. El número de al lado indica cuántas tareas de hoy quedan.</p>
+<h4>Añadir tareas</h4>
+<p>Escribe en el cuadro superior y pulsa <kbd>Enter</kbd>. La tarea se añade al día seleccionado. La hora se reconoce sola:</p>
+<table>
+  <tr><td><code>14:00 Reunión</code></td><td>tarea a las 14:00</td></tr>
+  <tr><td><code>9:00-11:30 Estudiar AWS</code></td><td>de 9:00 a 11:30</td></tr>
+  <tr><td><code>Llamar a mamá a las 18:00</code></td><td>la hora también puede ir al final</td></tr>
+  <tr><td><code>!Enviar CV</code></td><td>marcar como importante (! rojo)</td></tr>
+</table>
+<h4>Trabajar con la lista</h4>
+<ul>
+  <li>Pulsa el <b>círculo</b> para marcar una tarea como hecha.</li>
+  <li>Pulsa una tarea para abrir su editor: nombre, fecha, hora, color, importante, eliminar.</li>
+  <li><b>Arrastra</b> una tarea a otro día del calendario (o de la lista) para moverla.</li>
+  <li>Las tareas sin terminar se quedan en su día hasta que las elimines o las muevas.</li>
+  <li>¿La borraste sin querer? <kbd>Ctrl</kbd>+<kbd>Z</kbd> la recupera.</li>
+</ul>
+<h4>Calendario</h4>
+<ul>
+  <li>Cambia entre <b>Día / Semana / Mes</b> arriba. Pulsa un día del calendario para verlo, doble clic para abrir solo ese día.</li>
+  <li>Un punto de color bajo un día indica que tiene tareas; un punto tenue, una tarea hecha.</li>
+  <li>El interruptor <b>Calendario lunar</b> muestra / oculta las fechas lunares. Los días 1 y 15 se colorean, las fiestas llevan un subrayado de puntos y los festivos tienen el número en rojo. Pasa el ratón sobre un día para ver los detalles.</li>
+  <li>Atajos: <kbd>←</kbd> <kbd>→</kbd> atrás / adelante, <kbd>T</kbd> hoy, <kbd>N</kbd> nueva tarea.</li>
+</ul>` },
+  {
+    id: 'pages', t: 'Páginas y búsqueda', html: `
+<h4>Ordenar páginas</h4>
+<ul>
+  <li><b>Arrastra y suelta</b> páginas en la barra lateral: suéltalas en el borde superior / inferior para reordenar, o en el centro de una página para convertirlas en subpágina.</li>
+  <li>El botón <b>+</b> junto a una página añade una subpágina. El botón <b>…</b> o el clic derecho abren el menú: fijar, exportar, eliminar…</li>
+  <li><b>Fija</b> las páginas que más usas para que estén siempre en "Fijadas", arriba.</li>
+  <li>La ruta de arriba muestra dentro de qué página está la actual; púlsala para volver a la página padre.</li>
+</ul>
+<h4>Seleccionar y eliminar varias páginas</h4>
+<ul>
+  <li><kbd>Ctrl</kbd> + clic elige páginas una a una, <kbd>Shift</kbd> + clic elige un rango.</li>
+  <li>Luego pulsa <kbd>Supr</kbd>, el botón <b>Eliminar</b> de la barra de selección o clic derecho → Eliminar. <kbd>Esc</kbd> quita la selección.</li>
+</ul>
+<h4>Búsqueda</h4>
+<p><kbd>Ctrl</kbd>+<kbd>P</kbd> busca en títulos y contenido. No importan las tildes. <kbd>Enter</kbd> abre el primer resultado.</p>
+<h4>Barra lateral</h4>
+<p><kbd>Ctrl</kbd>+<kbd>\\</kbd> oculta / muestra la barra lateral. Arrastra su borde derecho para cambiar el ancho.</p>` },
+  {
+    id: 'keys', t: 'Atajos', html: `
+<h4>Generales</h4>
+<table>
+  <tr><td><kbd>F1</kbd></td><td>Abrir esta guía</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>N</kbd></td><td>Nueva página de notas (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>: subpágina de la página abierta)</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></td><td>Nueva pizarra</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>T</kbd></td><td>Tareas</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>Buscar una página</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Guardar ya (se guarda solo de todos modos)</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd></td><td>Exportar</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>\\</kbd></td><td>Ocultar / mostrar la barra lateral</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>Deshacer / rehacer</td></tr>
+</table>
+<h4>Notas</h4>
+<table>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>B</kbd> / <kbd>I</kbd> / <kbd>U</kbd></td><td>Negrita / cursiva / subrayado</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>L</kbd> / <kbd>E</kbd> / <kbd>R</kbd> / <kbd>J</kbd></td><td>Alinear izquierda / centro / derecha / justificar</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd></td><td>Título 1 / 2 / 3 (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>0</kbd>: texto normal)</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>8</kbd> / <kbd>7</kbd> / <kbd>9</kbd></td><td>Lista con viñetas / numerada / de tareas</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>Insertar enlace</td></tr>
+  <tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>Aumentar / reducir sangría (en una tabla: celda siguiente / anterior)</td></tr>
+</table>
+<h4>Pizarras</h4>
+<table>
+  <tr><td><kbd>V</kbd> <kbd>H</kbd> <kbd>P</kbd> <kbd>M</kbd> <kbd>E</kbd></td><td>Seleccionar, mano, lápiz, rotulador, goma</td></tr>
+  <tr><td><kbd>R</kbd> <kbd>L</kbd> <kbd>N</kbd> <kbd>T</kbd> <kbd>I</kbd></td><td>Formas, flecha, nota adhesiva, texto, imagen</td></tr>
+  <tr><td><kbd>Espacio</kbd> + arrastrar</td><td>Mover la pizarra</td></tr>
+  <tr><td><kbd>Ctrl</kbd> + rueda</td><td>Acercar / alejar (<kbd>Ctrl</kbd>+<kbd>0</kbd> ver todo, <kbd>Ctrl</kbd>+<kbd>1</kbd> 100%)</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>D</kbd></td><td>Duplicar</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>]</kbd> / <kbd>[</kbd></td><td>Traer al frente / enviar al fondo</td></tr>
+</table>
+<h4>Tareas</h4>
+<table>
+  <tr><td><kbd>←</kbd> / <kbd>→</kbd></td><td>Día, semana o mes anterior / siguiente</td></tr>
+  <tr><td><kbd>T</kbd></td><td>Ir a hoy</td></tr>
+  <tr><td><kbd>N</kbd></td><td>Escribir una tarea nueva</td></tr>
+  <tr><td><kbd>Supr</kbd></td><td>Eliminar la tarea abierta</td></tr>
+</table>` }
+];

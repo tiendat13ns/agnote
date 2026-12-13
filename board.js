@@ -3,10 +3,10 @@
 function createBoard(host, hooks) {
   const NS = 'http://www.w3.org/2000/svg';
   const INK = 'ink';
-  const COLORS = [[INK, 'Mực (theo giao diện)'], ['#8b8d98', 'Xám'], ['#e5484d', 'Đỏ'], ['#f76b15', 'Cam'], ['#f5b301', 'Vàng'], ['#2f9e5b', 'Xanh lá'], ['#12a594', 'Xanh ngọc'], ['#0b84e0', 'Xanh dương'], ['#6e56cf', 'Tím'], ['#d6409f', 'Hồng']];
-  const STICKY = [['#ffe58a', 'Vàng'], ['#ffc4d6', 'Hồng'], ['#c3f0c8', 'Xanh lá'], ['#bfe1ff', 'Xanh dương'], ['#e0ccff', 'Tím'], ['#ffd2a8', 'Cam']];
+  const COLORS = [[INK, _t('Mực (theo giao diện)')], ['#8b8d98', _t('Xám')], ['#e5484d', _t('Đỏ')], ['#f76b15', 'Cam'], ['#f5b301', _t('Vàng')], ['#2f9e5b', _t('Xanh lá')], ['#12a594', _t('Xanh ngọc')], ['#0b84e0', _t('Xanh dương')], ['#6e56cf', _t('Tím')], ['#d6409f', _t('Hồng')]];
+  const STICKY = [['#ffe58a', _t('Vàng')], ['#ffc4d6', _t('Hồng')], ['#c3f0c8', _t('Xanh lá')], ['#bfe1ff', _t('Xanh dương')], ['#e0ccff', _t('Tím')], ['#ffd2a8', 'Cam']];
   const PEN_W = [2, 4, 8, 14], HL_W = [14, 22, 34, 50], LINE_W = [1.5, 3, 5, 8], FS = [14, 18, 26, 38];
-  const SHAPES = [['rect', 'square', 'Chữ nhật'], ['round', 'roundsq', 'Bo góc'], ['ellipse', 'circle', 'Tròn'], ['tri', 'tri', 'Tam giác'], ['diamond', 'diamond', 'Thoi']];
+  const SHAPES = [['rect', 'square', _t('Chữ nhật')], ['round', 'roundsq', _t('Bo góc')], ['ellipse', 'circle', _t('Tròn')], ['tri', 'tri', _t('Tam giác')], ['diamond', 'diamond', _t('Thoi')]];
   const KEYS = { v: 'select', h: 'hand', p: 'pen', m: 'hl', e: 'eraser', r: 'shape', l: 'line', a: 'line', n: 'sticky', t: 'text', i: 'image' };
   const col = (c, exp) => (c === INK ? (exp ? '#1f1a2b' : 'var(--strong)') : c);
   const bid = () => Math.random().toString(36).slice(2, 10);
@@ -24,16 +24,16 @@ function createBoard(host, hooks) {
   let hist = [], hi = -1;
   const nodes = new Map();
 
-  const TOOLS = [['select', 'cursor', 'Chọn (V)'], ['hand', 'hand', 'Kéo bảng (H, hoặc giữ Space)'], '|',
-    ['pen', 'pen', 'Bút (P)'], ['hl', 'marker', 'Bút dạ quang (M)'], ['eraser', 'eraser', 'Tẩy nét vẽ (E)'], '|',
-    ['shape', 'square', 'Hình khối (R)'], ['line', 'arrow', 'Mũi tên nối (L)'], ['sticky', 'sticky', 'Giấy note (N)'], ['text', 'text', 'Chữ (T)'], ['image', 'image', 'Ảnh (I)'], '|',
-    ['undo', 'undo', 'Hoàn tác (Ctrl+Z)'], ['redo', 'redo', 'Làm lại (Ctrl+Y)']];
+  const TOOLS = [['select', 'cursor', _t('Chọn (V)')], ['hand', 'hand', _t('Kéo bảng (H, hoặc giữ Space)')], '|',
+    ['pen', 'pen', _t('Bút (P)')], ['hl', 'marker', _t('Bút dạ quang (M)')], ['eraser', 'eraser', _t('Tẩy nét vẽ (E)')], '|',
+    ['shape', 'square', _t('Hình khối (R)')], ['line', 'arrow', _t('Mũi tên nối (L)')], ['sticky', 'sticky', _t('Giấy note (N)')], ['text', 'text', _t('Chữ (T)')], ['image', 'image', _t('Ảnh (I)')], '|',
+    ['undo', 'undo', _t('Hoàn tác (Ctrl+Z)')], ['redo', 'redo', _t('Làm lại (Ctrl+Y)')]];
   host.classList.add('board');
   host.innerHTML = `<svg class="bd-svg"><defs><filter id="bdShadow" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity=".2"/></filter></defs><g class="bd-world"><g class="bd-items"></g><g class="bd-ui"></g></g></svg>
-    <div class="bd-hint">Chọn công cụ ở thanh bên dưới để bắt đầu. Nhấp đúp vào chỗ trống để gõ chữ.<br>Giữ <b>Space</b> rồi kéo (hoặc lăn chuột) để di chuyển, <b>Ctrl + lăn chuột</b> để phóng to.</div>
+    <div class="bd-hint">${_t('Chọn công cụ ở thanh bên dưới để bắt đầu. Nhấp đúp vào chỗ trống để gõ chữ.')}<br>${_t('Giữ <b>Space</b> rồi kéo (hoặc lăn chuột) để di chuyển, <b>Ctrl + lăn chuột</b> để phóng to.')}</div>
     <div class="bd-insp" hidden></div>
     <div class="bd-tools">${TOOLS.map(t => (t === '|' ? '<span class="sep"></span>' : `<button data-tool="${t[0]}" title="${t[2]}">${icon(t[1])}</button>`)).join('')}</div>
-    <div class="bd-zoom"><button data-z="out" title="Thu nhỏ (Ctrl+-)">${icon('minus')}</button><button data-z="fit" class="bd-zv" title="Vừa màn hình (Ctrl+0)">100%</button><button data-z="in" title="Phóng to (Ctrl+=)">${icon('plus')}</button></div>`;
+    <div class="bd-zoom"><button data-z="out" title="${_t('Thu nhỏ (Ctrl+-)')}">${icon('minus')}</button><button data-z="fit" class="bd-zv" title="${_t('Vừa màn hình (Ctrl+0)')}">100%</button><button data-z="in" title="${_t('Phóng to (Ctrl+=)')}">${icon('plus')}</button></div>`;
   const svg = host.querySelector('.bd-svg'), world = host.querySelector('.bd-world');
   const layer = host.querySelector('.bd-items'), ui = host.querySelector('.bd-ui');
   const insp = host.querySelector('.bd-insp'), toolsEl = host.querySelector('.bd-tools'), zv = host.querySelector('.bd-zv'), hint = host.querySelector('.bd-hint');
@@ -429,7 +429,7 @@ function createBoard(host, hooks) {
   async function addImage(file, at) {
     if (!file) return;
     let r;
-    try { r = await fileToData(file); } catch { hooks.toast('Không đọc được ảnh này'); return; }
+    try { r = await fileToData(file); } catch { hooks.toast(_t('Không đọc được ảnh này')); return; }
     const key = 'a' + bid();
     assets[key] = r.data;
     const s = Math.min(1, 560 / view.z / r.w, 420 / view.z / r.h);
@@ -549,12 +549,12 @@ function createBoard(host, hooks) {
     const groups = [];
     if (on.kind) groups.push(SHAPES.map(([k, ic, t]) => `<button data-a="kind" data-v="${k}" class="${cur.kind === k ? 'on' : ''}" title="${t}">${icon(ic)}</button>`).join(''));
     if (on.color) groups.push(COLORS.map(([c, t]) => `<button data-a="color" data-v="${c}" class="bd-sw${cur.c === c ? ' on' : ''}" title="${t}"><i style="background:${c === INK ? 'var(--strong)' : c}"></i></button>`).join(''));
-    if (on.sticky) groups.push(STICKY.map(([c, t]) => `<button data-a="sticky" data-v="${c}" class="bd-sw sq${cur.sticky === c ? ' on' : ''}" title="Giấy ${t}"><i style="background:${c}"></i></button>`).join(''));
-    if (on.fill) groups.push([['none', 'Không tô'], ['tint', 'Tô nhạt'], ['solid', 'Tô đặc']].map(([v, t]) => `<button data-a="fill" data-v="${v}" class="bd-fill ${v}${cur.fill === v ? ' on' : ''}" title="${t}"><i></i></button>`).join(''));
-    if (on.width) groups.push([0, 1, 2, 3].map(i => `<button data-a="width" data-v="${i}" class="bd-w${wi === i ? ' on' : ''}" title="Cỡ nét ${['nhỏ', 'vừa', 'lớn', 'rất lớn'][i]}"><i style="height:${[2, 3.5, 6, 9][i]}px"></i></button>`).join(''));
-    if (on.arrow) groups.push([['none', 'ahNone', 'Không mũi tên'], ['end', 'ahEnd', 'Mũi tên một đầu'], ['both', 'ahBoth', 'Mũi tên hai đầu']].map(([v, ic, t]) => `<button data-a="arrow" data-v="${v}" class="${cur.ah === v ? 'on' : ''}" title="${t}">${icon(ic)}</button>`).join('') + `<button data-a="dash" class="${cur.dash ? 'on' : ''}" title="Nét đứt">${icon('dash')}</button>`);
-    if (on.font) groups.push(['S', 'M', 'L', 'XL'].map((t, i) => `<button data-a="font" data-v="${i}" class="bd-fs${fi === i ? ' on' : ''}" title="Cỡ chữ">${t}</button>`).join(''));
-    if (on.acts) groups.push(`<button data-a="front" title="Đưa lên trên cùng (Ctrl+])">${icon('front')}</button><button data-a="back" title="Đưa xuống dưới cùng (Ctrl+[)">${icon('back')}</button><button data-a="dup" title="Nhân bản (Ctrl+D)">${icon('copy')}</button><button data-a="del" class="dz" title="Xóa (Delete)">${icon('trash')}</button>`);
+    if (on.sticky) groups.push(STICKY.map(([c, t]) => `<button data-a="sticky" data-v="${c}" class="bd-sw sq${cur.sticky === c ? ' on' : ''}" title="${_t('Giấy {c}', { c: t })}"><i style="background:${c}"></i></button>`).join(''));
+    if (on.fill) groups.push([['none', _t('Không tô')], ['tint', _t('Tô nhạt')], ['solid', _t('Tô đặc')]].map(([v, t]) => `<button data-a="fill" data-v="${v}" class="bd-fill ${v}${cur.fill === v ? ' on' : ''}" title="${t}"><i></i></button>`).join(''));
+    if (on.width) groups.push([0, 1, 2, 3].map(i => `<button data-a="width" data-v="${i}" class="bd-w${wi === i ? ' on' : ''}" title="${_t(['Cỡ nét nhỏ', 'Cỡ nét vừa', 'Cỡ nét lớn', 'Cỡ nét rất lớn'][i])}"><i style="height:${[2, 3.5, 6, 9][i]}px"></i></button>`).join(''));
+    if (on.arrow) groups.push([['none', 'ahNone', _t('Không mũi tên')], ['end', 'ahEnd', _t('Mũi tên một đầu')], ['both', 'ahBoth', _t('Mũi tên hai đầu')]].map(([v, ic, t]) => `<button data-a="arrow" data-v="${v}" class="${cur.ah === v ? 'on' : ''}" title="${t}">${icon(ic)}</button>`).join('') + `<button data-a="dash" class="${cur.dash ? 'on' : ''}" title="${_t('Nét đứt')}">${icon('dash')}</button>`);
+    if (on.font) groups.push(['S', 'M', 'L', 'XL'].map((t, i) => `<button data-a="font" data-v="${i}" class="bd-fs${fi === i ? ' on' : ''}" title="${_t('Cỡ chữ')}">${t}</button>`).join(''));
+    if (on.acts) groups.push(`<button data-a="front" title="${_t('Đưa lên trên cùng (Ctrl+])')}">${icon('front')}</button><button data-a="back" title="${_t('Đưa xuống dưới cùng (Ctrl+[)')}">${icon('back')}</button><button data-a="dup" title="${_t('Nhân bản (Ctrl+D)')}">${icon('copy')}</button><button data-a="del" class="dz" title="${_t('Xóa (Delete)')}">${icon('trash')}</button>`);
     insp.innerHTML = groups.map(g => `<div class="bd-g">${g}</div>`).join('<span class="sep"></span>');
     insp.hidden = !groups.length;
   }
