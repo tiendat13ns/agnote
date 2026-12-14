@@ -44,6 +44,8 @@ I18N_HELP.vi = [
   <li>Liên kết: bôi đen chữ rồi <kbd>Ctrl</kbd>+<kbd>K</kbd>. Giữ <kbd>Ctrl</kbd> và bấm vào liên kết để mở.</li>
   <li>Dán từ Word hay trang web: agnote tự dọn định dạng thừa, giữ lại tiêu đề, danh sách, bảng, căn lề.</li>
 </ul>
+<h4>Mục lục</h4>
+<p>Trang có từ 2 tiêu đề trở lên sẽ hiện <b>Mục lục</b> ở bên phải. Bấm vào một tiêu đề để nhảy tới đó; tiêu đề đang đọc được tô màu. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> (hoặc nút danh sách ở góc trên) để chuyển giữa khung ghim cố định và các vạch nhỏ ở mép phải, rê chuột vào mới mở ra.</p>
 <h4>Bảng</h4>
 <ul>
   <li>Chèn bằng <kbd>/</kbd> → Bảng, hoặc nút bảng trên thanh công cụ.</li>
@@ -155,6 +157,7 @@ I18N_HELP.vi = [
   <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd></td><td>Tiêu đề 1 / 2 / 3 (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>0</kbd>: văn bản thường)</td></tr>
   <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>8</kbd> / <kbd>7</kbd> / <kbd>9</kbd></td><td>Danh sách gạch / số / checklist</td></tr>
   <tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>Chèn liên kết</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd></td><td>Ghim / thu gọn mục lục bên phải</td></tr>
   <tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>Thụt vào / lùi ra (trong bảng: sang ô kế / ô trước)</td></tr>
 </table>
 <h4>Bảng vẽ</h4>

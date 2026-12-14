@@ -71,6 +71,7 @@ I18N_DICT.ja = {
   'Lùi ra (Shift+Tab)': 'インデントを戻す (Shift+Tab)', 'Thụt vào (Tab)': 'インデント (Tab)', 'Căn trái (Ctrl+L)': '左揃え (Ctrl+L)', 'Căn giữa (Ctrl+E)': '中央揃え (Ctrl+E)', 'Căn phải (Ctrl+R)': '右揃え (Ctrl+R)',
   'Căn đều hai bên (Ctrl+J)': '両端揃え (Ctrl+J)', 'Liên kết (Ctrl+K)': 'リンク (Ctrl+K)', 'Chèn ảnh (hoặc dán Ctrl+V)': '画像を挿入（Ctrl+V で貼り付けも可）', 'Chèn bảng': '表を挿入', 'Tạo trang con': 'サブページを作成',
   'Xóa định dạng': '書式をクリア', 'Bảng vẽ không tên': '無題のボード', 'Bật/tắt hàng tiêu đề': '見出し行の切り替え', 'Xóa hàng đang chọn': '選択中の行を削除', 'Xóa cột đang chọn': '選択中の列を削除',
+  'Mục lục': '目次', 'Thu gọn mục lục': '目次をたたむ', 'Ghim mục lục bên phải': '目次を右側に固定', 'Mục lục bên phải (Ctrl+Shift+L)': '右側の目次 (Ctrl+Shift+L)',
   'Xóa cả bảng': '表全体を削除', 'Xóa ảnh': '画像を削除'
 };
 
@@ -130,6 +131,8 @@ I18N_HELP.ja = [
   <li>リンク: 文字を選んで <kbd>Ctrl</kbd>+<kbd>K</kbd>。<kbd>Ctrl</kbd> を押しながらリンクをクリックすると開きます。</li>
   <li>Word や Web ページから貼り付けると、余計な書式を取り除き、見出し・リスト・表・配置を残します。</li>
 </ul>
+<h4>目次</h4>
+<p>見出しが 2 つ以上あるページでは、右側に<b>目次</b>が表示されます。見出しをクリックするとその位置へ移動し、読んでいる見出しが強調されます。<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>（または上部のリストボタン）で、固定パネルと右端の小さな線（マウスを乗せると開く）を切り替えます。</p>
 <h4>表</h4>
 <ul>
   <li><kbd>/</kbd> → 表、またはツールバーの表ボタンで挿入します。</li>
@@ -241,6 +244,7 @@ I18N_HELP.ja = [
   <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd></td><td>見出し 1 / 2 / 3（<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>0</kbd>: 普通のテキスト）</td></tr>
   <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>8</kbd> / <kbd>7</kbd> / <kbd>9</kbd></td><td>箇条書き / 番号付き / チェックリスト</td></tr>
   <tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>リンクを挿入</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd></td><td>右側の目次を固定 / たたむ</td></tr>
   <tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>インデント / 戻す（表の中: 次 / 前のセル）</td></tr>
 </table>
 <h4>ボード</h4>

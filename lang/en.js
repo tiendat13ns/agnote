@@ -71,6 +71,7 @@ I18N_DICT.en = {
   'Lùi ra (Shift+Tab)': 'Outdent (Shift+Tab)', 'Thụt vào (Tab)': 'Indent (Tab)', 'Căn trái (Ctrl+L)': 'Align left (Ctrl+L)', 'Căn giữa (Ctrl+E)': 'Center (Ctrl+E)', 'Căn phải (Ctrl+R)': 'Align right (Ctrl+R)',
   'Căn đều hai bên (Ctrl+J)': 'Justify (Ctrl+J)', 'Liên kết (Ctrl+K)': 'Link (Ctrl+K)', 'Chèn ảnh (hoặc dán Ctrl+V)': 'Insert image (or paste with Ctrl+V)', 'Chèn bảng': 'Insert table', 'Tạo trang con': 'Create subpage',
   'Xóa định dạng': 'Clear formatting', 'Bảng vẽ không tên': 'Untitled board', 'Bật/tắt hàng tiêu đề': 'Toggle header row', 'Xóa hàng đang chọn': 'Delete current row', 'Xóa cột đang chọn': 'Delete current column',
+  'Mục lục': 'Contents', 'Thu gọn mục lục': 'Collapse contents', 'Ghim mục lục bên phải': 'Pin contents on the right', 'Mục lục bên phải (Ctrl+Shift+L)': 'Contents on the right (Ctrl+Shift+L)',
   'Xóa cả bảng': 'Delete table', 'Xóa ảnh': 'Delete image'
 };
 
@@ -130,6 +131,8 @@ I18N_HELP.en = [
   <li>Links: select text, then <kbd>Ctrl</kbd>+<kbd>K</kbd>. Hold <kbd>Ctrl</kbd> and click a link to open it.</li>
   <li>Pasting from Word or a web page: agnote strips extra formatting and keeps headings, lists, tables and alignment.</li>
 </ul>
+<h4>Contents</h4>
+<p>When a page has 2 or more headings, a <b>Contents</b> list appears on the right. Click a heading to jump to it; the heading you are reading is highlighted. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> (or the list button at the top) switches between a pinned panel and small marks at the right edge, which open when you hover over them.</p>
 <h4>Tables</h4>
 <ul>
   <li>Insert with <kbd>/</kbd> → Table, or the table button in the toolbar.</li>
@@ -241,6 +244,7 @@ I18N_HELP.en = [
   <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd></td><td>Heading 1 / 2 / 3 (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>0</kbd>: plain text)</td></tr>
   <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>8</kbd> / <kbd>7</kbd> / <kbd>9</kbd></td><td>Bulleted / numbered list / checklist</td></tr>
   <tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>Insert link</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd></td><td>Pin / collapse the contents on the right</td></tr>
   <tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>Indent / outdent (in a table: next / previous cell)</td></tr>
 </table>
 <h4>Boards</h4>

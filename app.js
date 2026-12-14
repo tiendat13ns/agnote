@@ -16,6 +16,7 @@ const ICONS = {
   search: 'M11 4a7 7 0 1 0 .01 0 M20 20l-4-4',
   sidebar: 'M4 4h16v16H4z M9 4v16',
   pin: 'M12 17v5 M9 10.8V4h6v6.8l2.5 3.7h-11z',
+  toc: 'M4 6h16 M8 12h12 M8 18h12 M4 12h.01 M4 18h.01',
   download: 'M12 3v12 M7 10l5 5 5-5 M5 21h14',
   trash: 'M3 6h18 M8 6V4h8v2 M19 6l-1 14H6L5 6 M10 11v5 M14 11v5',
   folder: 'M3 6.5V18a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V8.5a1 1 0 0 0-1-1h-8l-2-2H4a1 1 0 0 0-1 1z',
@@ -211,7 +212,7 @@ function changed() {
   clearTimeout(saveT);
   saveT = setTimeout(saveNow, 700);
   clearTimeout(changed.w);
-  changed.w = setTimeout(updateWords, 300);
+  changed.w = setTimeout(() => { updateWords(); renderToc(); }, 300);
   requestAnimationFrame(refreshImg);
 }
 async function saveNow() {
@@ -233,6 +234,65 @@ function updateWords() {
   const n = cur ? (ed.text().match(/[\p{L}\p{N}]+/gu) || []).length : 0;
   $('#words').textContent = n ? _t('{n} từ', { n }) : '';
 }
+
+// ---------- Mục lục: các tiêu đề H1–H3 của trang, ở bên phải ----------
+// dock: khung ghim cố định (khi đủ chỗ); mini: cột vạch nhỏ ở mép phải, rê chuột vào mới bung ra.
+const toc = $('#toc'), tocBtn = $('#tocBtn');
+let tocHeads = [], tocOn = -1;
+const tocDock = () => ls.get('toc', true);
+function renderToc() {
+  tocHeads = cur && !isBoard() ? [...$('#editor').querySelectorAll('h1,h2,h3')].filter(h => h.textContent.trim()) : [];
+  const show = tocHeads.length >= 2;
+  toc.hidden = tocBtn.hidden = !show;
+  if (!show) { scroller.classList.remove('withtoc'); return; }
+  const min = Math.min(...tocHeads.map(h => +h.tagName[1]));
+  const lv = h => +h.tagName[1] - min + 1;
+  toc.innerHTML = `<div class="dashes">${tocHeads.map((h, i) => `<i data-k="${i}" style="width:${[16, 11, 7][lv(h) - 1]}px"></i>`).join('')}</div>` +
+    `<div class="panel"><div class="hd"><span>${_t('Mục lục')}</span><button class="pinb"></button></div>` +
+    `<div class="items">${tocHeads.map((h, i) => `<a data-k="${i}" class="l${lv(h)}" title="${esc(h.textContent.trim())}">${esc(h.textContent.trim())}</a>`).join('')}</div></div>`;
+  tocOn = -1;
+  layoutToc();
+  trackToc();
+}
+function layoutToc() {
+  if (toc.hidden) return;
+  const want = tocDock(), dock = want && scroller.offsetWidth >= 940;
+  toc.className = dock ? 'dock' : 'mini';
+  scroller.classList.toggle('withtoc', dock);
+  tocBtn.classList.toggle('on', want);
+  const b = toc.querySelector('.pinb');
+  b.innerHTML = icon(want ? 'chevR' : 'pin');
+  b.title = want ? _t('Thu gọn mục lục') : _t('Ghim mục lục bên phải');
+  const r = scroller.getBoundingClientRect();
+  toc.style.top = r.top + 22 + 'px';
+  toc.querySelector('.items').style.maxHeight = Math.max(120, innerHeight - r.top - 90) + 'px';
+}
+function trackToc() {
+  if (toc.hidden) return;
+  const line = scroller.getBoundingClientRect().top + 90;
+  let a = -1;
+  tocHeads.forEach((h, i) => { if (h.getBoundingClientRect().top <= line) a = i; });
+  if (a === -1 && tocHeads.length && scroller.scrollTop < 40) a = 0;
+  if (a === tocOn) return;
+  tocOn = a;
+  toc.querySelectorAll('[data-k]').forEach(x => x.classList.toggle('on', +x.dataset.k === a));
+  const it = toc.querySelector('.items a.on');
+  if (it) { const box = it.parentElement; if (it.offsetTop < box.scrollTop || it.offsetTop + it.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = it.offsetTop - box.clientHeight / 2; }
+}
+function jumpToc(i) {
+  const h = tocHeads[i];
+  if (!h || !h.isConnected) return;
+  scroller.scrollTo({ top: scroller.scrollTop + h.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 28, behavior: 'smooth' });
+}
+const toggleToc = () => { ls.set('toc', !tocDock()); layoutToc(); };
+toc.addEventListener('click', e => {
+  if (e.target.closest('.pinb')) return toggleToc();
+  const k = e.target.closest('[data-k]');
+  if (k) jumpToc(+k.dataset.k);
+});
+tocBtn.onclick = toggleToc;
+scroller.addEventListener('scroll', () => { if (!trackToc.f) trackToc.f = requestAnimationFrame(() => { trackToc.f = 0; trackToc(); }); });
+new ResizeObserver(() => layoutToc()).observe(scroller, { box: 'border-box' });
 
 async function newPage(parent = null, { go = true, type = 'text' } = {}) {
   await saveNow();
@@ -270,6 +330,7 @@ async function open(id, o = {}) {
   setStatus('');
   updateWords();
   scroller.scrollTop = 0;
+  renderToc();
   hideBars();
   ls.set('last', id);
   if (board) { if (o.focusTitle || !cur.title) { bTitle.focus(); bTitle.select(); } }
@@ -814,6 +875,7 @@ document.addEventListener('keydown', e => {
   else if (k === 'p' || (k === 'f' && document.activeElement !== $('#editor'))) { e.preventDefault(); setCollapsed(false); $('#q').focus(); $('#q').select(); }
   else if (k === 's') { e.preventDefault(); if (cur) { dirty = true; saveNow().then(() => toast(_t('Đã lưu'))); } }
   else if (k === 'e' && e.shiftKey) { e.preventDefault(); exportDialog(); }
+  else if (k === 'l' && e.shiftKey) { e.preventDefault(); if (!tocBtn.hidden) toggleToc(); }
   else if (k === '\\') { e.preventDefault(); setCollapsed(!$('#app').classList.contains('collapsed')); }
 });
 db.onFlush(async () => { await saveNow(); await tk.flush(); });

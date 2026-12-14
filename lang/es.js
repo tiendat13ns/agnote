@@ -71,6 +71,7 @@ I18N_DICT.es = {
   'Lùi ra (Shift+Tab)': 'Reducir sangría (Shift+Tab)', 'Thụt vào (Tab)': 'Aumentar sangría (Tab)', 'Căn trái (Ctrl+L)': 'Alinear a la izquierda (Ctrl+L)', 'Căn giữa (Ctrl+E)': 'Centrar (Ctrl+E)', 'Căn phải (Ctrl+R)': 'Alinear a la derecha (Ctrl+R)',
   'Căn đều hai bên (Ctrl+J)': 'Justificar (Ctrl+J)', 'Liên kết (Ctrl+K)': 'Enlace (Ctrl+K)', 'Chèn ảnh (hoặc dán Ctrl+V)': 'Insertar imagen (o pegar con Ctrl+V)', 'Chèn bảng': 'Insertar tabla', 'Tạo trang con': 'Crear subpágina',
   'Xóa định dạng': 'Quitar formato', 'Bảng vẽ không tên': 'Pizarra sin título', 'Bật/tắt hàng tiêu đề': 'Activar/desactivar fila de encabezado', 'Xóa hàng đang chọn': 'Eliminar la fila actual', 'Xóa cột đang chọn': 'Eliminar la columna actual',
+  'Mục lục': 'Índice', 'Thu gọn mục lục': 'Contraer el índice', 'Ghim mục lục bên phải': 'Fijar el índice a la derecha', 'Mục lục bên phải (Ctrl+Shift+L)': 'Índice a la derecha (Ctrl+Shift+L)',
   'Xóa cả bảng': 'Eliminar la tabla', 'Xóa ảnh': 'Eliminar imagen'
 };
 
@@ -130,6 +131,8 @@ I18N_HELP.es = [
   <li>Enlaces: selecciona el texto y pulsa <kbd>Ctrl</kbd>+<kbd>K</kbd>. Mantén <kbd>Ctrl</kbd> y haz clic en un enlace para abrirlo.</li>
   <li>Al pegar desde Word o una web, agnote limpia el formato sobrante y conserva títulos, listas, tablas y alineación.</li>
 </ul>
+<h4>Índice</h4>
+<p>Cuando una página tiene 2 o más títulos, aparece un <b>Índice</b> a la derecha. Haz clic en un título para saltar a él; el título que estás leyendo se resalta. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> (o el botón de lista de arriba) cambia entre un panel fijo y unas marcas pequeñas en el borde derecho, que se abren al pasar el ratón.</p>
 <h4>Tablas</h4>
 <ul>
   <li>Inserta con <kbd>/</kbd> → Tabla, o con el botón de tabla de la barra de herramientas.</li>
@@ -241,6 +244,7 @@ I18N_HELP.es = [
   <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd></td><td>Título 1 / 2 / 3 (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>0</kbd>: texto normal)</td></tr>
   <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>8</kbd> / <kbd>7</kbd> / <kbd>9</kbd></td><td>Lista con viñetas / numerada / de tareas</td></tr>
   <tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>Insertar enlace</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd></td><td>Fijar / contraer el índice de la derecha</td></tr>
   <tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>Aumentar / reducir sangría (en una tabla: celda siguiente / anterior)</td></tr>
 </table>
 <h4>Pizarras</h4>
