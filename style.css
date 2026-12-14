@@ -33,10 +33,10 @@ svg.i{width:18px;height:18px;flex:none}
 #app.anim{transition:grid-template-columns .34s cubic-bezier(.2,.8,.2,1)}
 #app.anim #side{transition:opacity .22s .06s,visibility 0s}
 #app.anim.collapsed #side{opacity:0;transition:opacity .18s,visibility 0s .34s}
-#app.anim #side > *{min-width:calc(var(--sw) - 16px)}
+#app.anim #side > :not(#resizer){min-width:calc(var(--sw) - 16px)}
 
 /* ---------- Thanh bên ---------- */
-#side{position:relative;background:var(--bg);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px;padding:0 8px 6px;min-height:0;overflow:hidden}
+#side{position:relative;background:linear-gradient(180deg,color-mix(in oklab,var(--acc) 7%,var(--bg)) 0,var(--bg) 260px);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px;padding:0 8px 6px;min-height:0;overflow:hidden}
 .sidetop{height:44px;display:flex;align-items:center;gap:9px;padding:0 2px 0 6px;flex:none}
 .sidetop b{flex:1;font-size:15px;color:var(--strong)}
 .logo{width:26px;height:26px;flex:none;display:block}
@@ -46,11 +46,11 @@ svg.i{width:18px;height:18px;flex:none}
 .search svg.i{width:16px;height:16px}
 .search:focus-within{border-color:var(--ring)}
 #q{flex:1;border:0;background:none;outline:none;height:100%;color:var(--ink);user-select:text}
-.newpage{justify-content:flex-start;color:var(--mut);font-weight:500;flex:none}
-.newpage svg.i{width:16px;height:16px}
-.newpage:hover{color:var(--ink)}
+.newpage{justify-content:flex-start;color:var(--ink);font-weight:500;flex:none;height:34px;background:var(--page);box-shadow:inset 0 0 0 1px var(--line),0 1px 2px rgba(0,0,0,.04)}
+.newpage svg.i{width:16px;height:16px;color:var(--acc)}
+.newpage:hover{background:var(--page);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--acc) 45%,var(--line)),0 2px 8px color-mix(in oklab,var(--acc) 12%,transparent)}
 #nav{flex:1;overflow:auto;margin:0 -4px;padding:0 4px 10px}
-.sec{font-size:12px;font-weight:600;color:var(--mut);padding:12px 8px 4px}
+.sec{font-size:11px;font-weight:700;color:var(--mut);padding:14px 8px 5px;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
 #nav .none{color:var(--mut);font-size:13px;padding:6px 10px;margin:0}
 .row{display:flex;align-items:center;gap:2px;height:30px;border-radius:7px;padding-left:calc(2px + var(--d,0) * 16px);padding-right:2px;cursor:pointer;color:var(--ink);position:relative}
 .row{transition:background-color .12s}
@@ -285,7 +285,7 @@ body:has(#imgbox.drag){cursor:nwse-resize}
 @media (max-width:900px){.docwrap{padding:32px 28px 45vh}}
 
 /* ---------- Trang vẽ (bảng trắng vô hạn) ---------- */
-.newrow{display:grid;grid-template-columns:1fr 1fr;gap:2px;flex:none}
+.newrow{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:none}
 #boardWrap{flex:1;position:relative;min-height:0;border-top:1px solid var(--line)}
 #bTitle{position:absolute;z-index:6;top:12px;left:14px;max-width:min(360px,40%);height:36px;border:1px solid transparent;border-radius:9px;background:color-mix(in oklab,var(--page) 88%,transparent);backdrop-filter:blur(6px);padding:0 10px;font:600 15px var(--font);color:var(--strong);outline:none;user-select:text}
 #bTitle:hover{border-color:var(--line)}
@@ -332,7 +332,7 @@ body:has(#imgbox.drag){cursor:nwse-resize}
 
 /* ---------- Việc cần làm ---------- */
 #tasksBtn{justify-content:flex-start;color:var(--mut);font-weight:500;flex:none;height:32px}
-#tasksBtn svg.i{width:16px;height:16px}
+#tasksBtn svg.i{width:16px;height:16px;color:var(--acc)}
 #tasksBtn .nm{flex:1;text-align:left}
 #tasksBtn:hover{color:var(--ink)}
 #tasksBtn.on{background:var(--accs);color:var(--strong);font-weight:600}
@@ -472,6 +472,38 @@ body:has(#imgbox.drag){cursor:nwse-resize}
 .hbody td:first-child{white-space:nowrap;width:1%;padding-left:0}
 .hbody kbd{display:inline-block;min-width:20px;text-align:center;padding:0 5px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;background:var(--surface);font:12px/1.6 var(--font);color:var(--strong)}
 .hbody code{font:.9em var(--mono);background:var(--hov);border-radius:4px;padding:1px 5px;color:var(--strong)}
+
+/* ---------- Thẻ "Hôm nay" ở thanh bên ---------- */
+.today{flex:none;display:flex;flex-direction:column;align-items:stretch;gap:2px;height:auto;padding:11px 12px 12px;margin:2px 0 4px;border-radius:12px;text-align:left;white-space:normal;color:var(--ink);
+  background:linear-gradient(135deg,color-mix(in oklab,var(--acc) 15%,var(--page)),color-mix(in oklab,var(--acc) 5%,var(--page)));
+  box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--acc) 20%,var(--line)),0 1px 3px rgba(0,0,0,.05)}
+.today:hover{background:linear-gradient(135deg,color-mix(in oklab,var(--acc) 20%,var(--page)),color-mix(in oklab,var(--acc) 8%,var(--page)));box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--acc) 35%,var(--line)),0 4px 14px color-mix(in oklab,var(--acc) 14%,transparent)}
+.today:active{scale:.98}
+.td-hi{font-size:15px;font-weight:700;color:var(--strong);letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.td-date{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--mut)}
+.td-lu{font-size:11px;font-weight:600;color:var(--acc);background:color-mix(in oklab,var(--acc) 12%,transparent);border-radius:5px;padding:0 6px;line-height:18px}
+.td-hol{font-size:11.5px;color:#e5484d;font-weight:600}
+.td-next{display:flex;align-items:center;gap:7px;margin-top:8px;padding:7px 9px;border-radius:8px;background:color-mix(in oklab,var(--page) 75%,transparent);font-size:13px;min-width:0}
+.td-next i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none;box-shadow:0 0 0 3px color-mix(in oklab,var(--c) 22%,transparent)}
+.td-next b{font-size:12px;color:var(--c);font-variant-numeric:tabular-nums;flex:none}
+.td-next span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.td-next em{font-style:normal;font-weight:800;color:#e5484d}
+.td-next svg.i{width:15px;height:15px;color:var(--acc);flex:none}
+.td-none,.td-ok{color:var(--mut)}
+.td-prog{display:flex;align-items:center;gap:8px;margin-top:8px}
+.td-bar{flex:1;height:5px;border-radius:3px;background:color-mix(in oklab,var(--acc) 14%,var(--line));overflow:hidden}
+.td-bar i{display:block;height:100%;border-radius:3px;background:var(--acc);transition:width .4s cubic-bezier(.2,.8,.2,1)}
+.td-prog small{font-size:11px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* Chưa có trang nào */
+.nav-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:18px 12px 10px}
+.ne-art{width:112px;height:auto;margin-bottom:4px}
+.nav-empty b{font-size:14px;color:var(--strong)}
+.nav-empty p{margin:0 0 8px;font-size:12.5px;line-height:1.5;color:var(--mut);max-width:200px}
+.nav-empty button{width:100%;max-width:200px;height:34px}
+.nav-empty button svg.i{width:16px;height:16px}
+.nav-empty .ne-alt{color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);background:var(--page)}
+.nav-empty .ne-alt svg.i{color:var(--acc)}
 
 /* ---------- Ảnh đại diện ---------- */
 .avatar{display:inline-grid;place-items:center;flex:none;border-radius:50%;object-fit:cover;color:#fff;font-weight:700;letter-spacing:.02em;

@@ -50,7 +50,7 @@ I18N_DICT.ja = {
   'Các file sẽ được chuyển vào Thùng rác của Windows nên vẫn khôi phục được.': 'ファイルは Windows のごみ箱に移動されるので、あとから元に戻せます。',
   'Xóa {n} trang': '{n} ページを削除', 'Đã chuyển {n} trang vào Thùng rác': '{n} ページをごみ箱に移動しました', 'Đã chuyển vào Thùng rác': 'ごみ箱に移動しました',
   'Đã chọn {n} trang': '{n} ページを選択中', 'Tùy chọn': 'オプション', 'Thêm trang con': 'サブページを追加', 'Kết quả tìm kiếm': '検索結果', 'Không có trang nào khớp': '一致するページがありません',
-  'Đã ghim': 'ピン留め', 'Trang': 'ページ', 'Chưa có trang nào': 'ページはまだありません', 'Mở': '開く', 'Thêm trang vẽ con': 'サブボードを追加', 'Bỏ ghim': 'ピン留めを外す', 'Ghim lên đầu': '先頭にピン留め',
+  'Đã ghim': 'ピン留め', 'Trang': 'ページ', 'Mở': '開く', 'Thêm trang vẽ con': 'サブボードを追加', 'Bỏ ghim': 'ピン留めを外す', 'Ghim lên đầu': '先頭にピン留め',
   'Xuất file…': 'エクスポート…', 'Xóa trang': 'ページを削除', 'Xóa {n} trang đã chọn': '選択した {n} ページを削除', 'Bỏ chọn': '選択を解除', 'ảnh': '画像',
   'Xuất bảng vẽ ra file': 'ボードをファイルにエクスポート', 'PNG là ảnh thường, mở được ở mọi nơi. SVG là ảnh vector, phóng to không bị vỡ.': 'PNG は普通の画像で、どこでも開けます。SVG はベクター画像で、拡大しても粗くなりません。',
   'Ảnh PNG': 'PNG 画像', 'Ảnh vector SVG': 'SVG ベクター画像', 'Đã xuất: {p}': 'エクスポートしました: {p}', 'Xuất file lỗi: {e}': 'エクスポートに失敗しました: {e}', 'Xuất trang ra file': 'ページをファイルにエクスポート',
@@ -74,6 +74,7 @@ I18N_DICT.ja = {
   'Mục lục': '目次', 'Thu gọn mục lục': '目次をたたむ', 'Ghim mục lục bên phải': '目次を右側に固定', 'Mục lục bên phải (Ctrl+Shift+L)': '右側の目次 (Ctrl+Shift+L)',
   'Xóa mục lục': '目次を削除', 'Chưa có tiêu đề nào. Gõ / → Tiêu đề để thêm, mục lục sẽ tự cập nhật.': '見出しはまだありません。/ → 見出し で追加すると、目次が自動で更新されます。', 'Danh sách các tiêu đề trong trang': 'このページの見出しの一覧',
   // Hồ sơ, màn hình chào, cài đặt
+  "Xong hết việc hôm nay rồi!": "今日のタスクはすべて完了!", "Hôm nay chưa có việc nào": "今日の予定はありません", "Bắt đầu ghi chép": "書きはじめよう", "Tạo trang đầu tiên để lưu ý tưởng, ghi chú hay bản vẽ.": "最初のページを作って、アイデアやメモ、スケッチを残しましょう。", "Trang ghi chú": "ノートページ",
   "Bạn tên là gì?": "お名前は?", "Bạn": "あなた", "Bảng vẽ": "ボード", "Bắt đầu": "はじめる", "Chào buổi chiều": "こんにちは", "Chào buổi sáng": "おはようございます", "Chào buổi trưa": "こんにちは", "Chào buổi tối": "こんばんは", "Chào mừng đến agnote": "agnote へようこそ", "Chọn giao diện bạn thích. Đổi lại sau ở nút Giao diện.": "好きな外観を選んでください。あとから外観ボタンで変更できます。", "Chọn ảnh đại diện": "プロフィール画像を選ぶ", "Cài đặt (Ctrl+,)": "設定 (Ctrl+,)", "Cài đặt": "設定", "Ghi chú": "ノート", "Ghi chú, bảng vẽ và việc cần làm — gọn trong một chỗ, lưu ngay trên máy bạn.": "ノート、ボード、タスクをひとつに。データはあなたの PC に保存されます。", "Lịch ngày, tuần, tháng": "日・週・月のカレンダー", "Nhập tên của bạn": "名前を入力", "Quay lại": "戻る", "Rất vui được gặp bạn!": "よろしくお願いします!", "Rất vui được gặp bạn, {n}!": "{n} さん、よろしくお願いします!", "Soạn thảo kiểu Word, gõ / để chèn": "Word のような編集、/ で挿入", "Tiếp tục": "次へ", "Tên hiển thị": "表示名", "Tên và ảnh đại diện hiện ở góc thanh bên. Bạn đổi lại được bất cứ lúc nào trong Cài đặt.": "名前と画像はサイドバーの隅に表示されます。設定からいつでも変更できます。", "Vào agnote": "agnote をはじめる", "Vẽ tay, sơ đồ, giấy note": "手書き、図、付箋", "Xem lại màn hình chào": "ようこそ画面をもう一度見る", "Đổi ảnh đại diện": "プロフィール画像を変更",
   'Xóa cả bảng': '表全体を削除', 'Xóa ảnh': '画像を削除'
 };

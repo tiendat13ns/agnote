@@ -24,6 +24,7 @@ const ICONS = {
   list: 'M10 6h11 M10 12h11 M10 18h11 M3.5 6h3 M3.5 12h3 M3.5 18h3',
   olist: 'M10 6h11 M10 12h11 M10 18h11 M4 4.5l1.5-1V9 M3.5 14.5c.3-1 2.8-1 2.8.5 0 1-2.8 2-2.8 3.5h3',
   check: 'M4 4h16v16H4z M8 12l3 3 5-6',
+  tick: 'M5 12.5l4.5 4.5L19 7.5',
   indent: 'M3 5h18 M11 10h10 M11 15h10 M3 20h18 M3 9l4 3.5-4 3.5',
   alignLeft: 'M3 6h18 M3 10.5h12 M3 15h18 M3 19.5h12',
   alignCenter: 'M3 6h18 M6 10.5h12 M3 15h18 M6 19.5h12',
@@ -205,8 +206,35 @@ const tk = createTasks(tasksWrap, {
   save: list => db.setTasks(list),
   active: () => !tasksWrap.hidden && modal.hidden,
   toast,
-  onCount: n => { const b = $('#tasksBadge'); b.hidden = !n; b.textContent = n; b.title = _t('Hôm nay còn {n} việc', { n }); }
+  onCount: n => { const b = $('#tasksBadge'); b.hidden = !n; b.textContent = n; b.title = _t('Hôm nay còn {n} việc', { n }); renderToday(); }
 });
+
+// ---------- Thẻ "Hôm nay" ở thanh bên: lời chào, ngày dương/âm, việc sắp tới, tiến độ ----------
+const todayEl = $('#today');
+function renderToday() {
+  if (!todayEl || typeof tk === 'undefined') return;
+  const d = new Date(), F = I18N.fmt;
+  const name = Profile.get().name?.trim();
+  const list = tk.today ? tk.today() : [];
+  const done = list.filter(t => t.done).length;
+  const now = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  const open = list.filter(t => !t.done).sort((a, b) => (a.start || '99') < (b.start || '99') ? -1 : 1);
+  // Việc tiếp theo: việc có giờ sắp tới > việc đang diễn ra/quá giờ > việc không có giờ
+  const next = open.find(t => t.start && (t.end || t.start) >= now) || open.find(t => t.start) || open[0];
+  const lu = Lunar.info(d);
+  let nx;
+  if (next) nx = `<span class="td-next" style="--c:${next.c}"><i></i>${next.start ? `<b>${next.start}</b>` : ''}<span>${esc(next.title)}</span>${next.imp ? '<em>!</em>' : ''}</span>`;
+  else if (list.length) nx = `<span class="td-next td-ok">${icon('tick')}<span>${_t('Xong hết việc hôm nay rồi!')}</span></span>`;
+  else nx = `<span class="td-next td-none">${icon('plus')}<span>${_t('Hôm nay chưa có việc nào')}</span></span>`;
+  todayEl.innerHTML =
+    `<span class="td-hi">${esc(name ? `${Profile.greeting()}, ${name}` : Profile.greeting())}</span>` +
+    `<span class="td-date">${esc(F.full(d))}${tk.lunar ? `<span class="td-lu">${esc(_t('{x} ÂL', { x: lu.short }))}</span>` : ''}</span>` +
+    (lu.holiday ? `<span class="td-hol">${esc(lu.holiday)}</span>` : '') + nx +
+    (list.length ? `<span class="td-prog"><span class="td-bar"><i style="width:${Math.round(done / list.length * 100)}%"></i></span><small>${_t('{a}/{b} việc đã xong', { a: done, b: list.length })}</small></span>` : '');
+  todayEl.hidden = false;
+}
+todayEl.onclick = () => { tk.goToday(); openTasks(); };
+setInterval(renderToday, 60000);
 async function openTasks() {
   await saveNow();
   bd.finishEdit();
@@ -471,10 +499,25 @@ function renderNav() {
   } else {
     const pins = Object.values(pages).filter(p => p.pinned).sort((a, b) => titleOf(a).localeCompare(titleOf(b), 'vi'));
     if (pins.length) h += `<div class="sec">${_t('Đã ghim')}</div>` + pins.map(p => row(p, 0, true)).join('');
-    h += `<div class="sec">${_t('Trang')}</div>` + (tree(null, 0) || `<p class="none">${_t('Chưa có trang nào')}</p>`);
+    h += `<div class="sec">${_t('Trang')}</div>` + (tree(null, 0) || emptyNav());
   }
   nav.innerHTML = h;
 }
+// Chưa có trang nào: hình minh họa nhỏ và nút tạo trang đầu tiên
+const emptyNav = () => `<div class="nav-empty">
+  <svg class="ne-art" viewBox="0 0 120 92" fill="none" aria-hidden="true">
+    <rect x="30" y="14" width="56" height="70" rx="9" transform="rotate(-9 58 49)" fill="var(--accs)" stroke="var(--line)"/>
+    <rect x="34" y="8" width="56" height="70" rx="9" fill="var(--page)" stroke="var(--line)"/>
+    <path d="M45 26h30M45 37h34M45 48h22" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M45 26h14" stroke="var(--acc)" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="92" cy="66" r="15" fill="var(--acc)"/><path d="M92 59v14M85 66h14" stroke="var(--acc-ink)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M22 22l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="var(--acc)" opacity=".55"/><circle cx="104" cy="20" r="3" fill="var(--acc)" opacity=".35"/>
+  </svg>
+  <b>${_t('Bắt đầu ghi chép')}</b>
+  <p>${_t('Tạo trang đầu tiên để lưu ý tưởng, ghi chú hay bản vẽ.')}</p>
+  <button class="primary" data-new="text">${icon('plus')}${_t('Trang ghi chú')}</button>
+  <button class="ne-alt" data-new="board">${icon('board')}${_t('Trang vẽ')}</button>
+</div>`;
 function renderCrumbs() {
   if (!cur) return;
   const list = [...ancestors(cur), cur];
@@ -495,6 +538,8 @@ function pageMenu(id, anchor) {
   ]);
 }
 nav.addEventListener('click', e => {
+  const nb = e.target.closest('[data-new]');
+  if (nb) return newPage(null, { type: nb.dataset.new });
   const r = e.target.closest('.row');
   if (!r) return;
   const id = r.dataset.id;

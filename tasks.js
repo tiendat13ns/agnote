@@ -391,6 +391,10 @@ function createTasks(host, hooks) {
       count();
     },
     show() { render(); addIn.focus(); },
+    // Cho thẻ "Hôm nay" ở thanh bên: việc của hôm nay (kèm màu), và nhảy về hôm nay
+    today: () => tasks.filter(t => t.date === key(new Date())).map(t => ({ ...t, c: colorOf(t.color) })),
+    goToday() { today = key(new Date()); sel = today; mview = parse(today.slice(0, 8) + '01'); },
+    get lunar() { return showLunar; },
     flush: () => (saveT ? flush() : Promise.resolve())
   };
 }

@@ -18,6 +18,7 @@ const Profile = (() => {
 
   // Vẽ lại ảnh + tên ở góc dưới thanh bên
   function paint() {
+    if (typeof renderToday === 'function') renderToday();
     const b = $('#meBtn');
     if (!b) return;
     b.querySelector('.av').innerHTML = avatarHtml(prof, 'sm');
@@ -175,5 +176,5 @@ const Profile = (() => {
     th.onclick = null;
   }
 
-  return { load, paint, onboard, openSettings, get: () => ({ ...prof }), initials };
+  return { load, paint, onboard, openSettings, get: () => ({ ...prof }), initials, greeting };
 })();
