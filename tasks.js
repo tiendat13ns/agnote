@@ -51,9 +51,8 @@ function createTasks(host, hooks) {
   // ---------- Dữ liệu ----------
   const byId = id => tasks.find(t => t.id === id);
   const onDay = k => tasks.filter(t => t.date === k).sort(order);
+  // Thứ tự cố định theo giờ / quan trọng / lúc tạo; tick xong vẫn nằm yên tại chỗ (không dồn xuống cuối)
   function order(a, b) {
-    if (a.done !== b.done) return a.done ? 1 : -1;
-    if (a.done) return (a.doneAt || 0) - (b.doneAt || 0);
     if (!!a.start !== !!b.start) return a.start ? 1 : -1;
     return (a.start || '').localeCompare(b.start || '') || (b.imp ? 1 : 0) - (a.imp ? 1 : 0) || a.created - b.created;
   }
