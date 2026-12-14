@@ -52,19 +52,17 @@ I18N_DICT.en = {
   'Đã chọn {n} trang': '{n} pages selected', 'Tùy chọn': 'Options', 'Thêm trang con': 'Add subpage', 'Kết quả tìm kiếm': 'Search results', 'Không có trang nào khớp': 'No matching pages',
   'Đã ghim': 'Pinned', 'Trang': 'Pages', 'Mở': 'Open', 'Thêm trang vẽ con': 'Add board subpage', 'Bỏ ghim': 'Unpin', 'Ghim lên đầu': 'Pin to top',
   'Xuất file…': 'Export…', 'Xóa trang': 'Delete page', 'Xóa {n} trang đã chọn': 'Delete {n} selected pages', 'Bỏ chọn': 'Clear selection', 'ảnh': 'image',
-  'Xuất bảng vẽ ra file': 'Export board to a file', 'PNG là ảnh thường, mở được ở mọi nơi. SVG là ảnh vector, phóng to không bị vỡ.': 'PNG is a regular image that opens anywhere. SVG is a vector image that stays sharp when zoomed.',
-  'Ảnh PNG': 'PNG image', 'Ảnh vector SVG': 'SVG vector image', 'Đã xuất: {p}': 'Exported: {p}', 'Xuất file lỗi: {e}': 'Export failed: {e}', 'Xuất trang ra file': 'Export page to a file',
+  'Xuất bảng vẽ ra file': 'Export board to a file',   'Ảnh PNG': 'PNG image', 'Ảnh vector SVG': 'SVG vector image', 'Đã xuất: {p}': 'Exported: {p}', 'Xuất file lỗi: {e}': 'Export failed: {e}', 'Xuất trang ra file': 'Export page to a file',
   'Chọn định dạng. File được lưu vào nơi bạn chọn, mặc định là thư mục Documents.': 'Pick a format. The file is saved where you choose, Documents by default.',
-  'Văn bản .txt': 'Plain text .txt', 'Trang web': 'Web page', 'Chế độ': 'Mode', 'Theo Windows': 'Follow Windows', 'Sáng': 'Light', 'Tối': 'Dark', 'Dịu mắt': 'Soft',
+  'Trang web': 'Web page', 'Chế độ': 'Mode', 'Theo Windows': 'Follow Windows', 'Sáng': 'Light', 'Tối': 'Dark', 'Dịu mắt': 'Soft',
   'Nền bớt chói, chữ bớt gắt': 'Less glare, gentler text', 'Chọn màu bất kỳ': 'Pick any color', 'Ngôn ngữ': 'Language', 'Hướng dẫn sử dụng agnote': 'agnote user guide', 'Đóng': 'Close',
-  'Đã sao chép ảnh bảng vẽ, dán vào đâu cũng được': 'Board copied as an image, paste it anywhere', 'Không sao chép được: {e}': 'Could not copy: {e}', 'Mở thư mục dữ liệu': 'Open data folder',
-  // index.html
+  'Đã sao chép ảnh bảng vẽ, dán vào đâu cũng được': 'Board copied as an image, paste it anywhere', 'Không sao chép được: {e}': 'Could not copy: {e}',   // index.html
   'Trang mới': 'New page', 'Trang vẽ': 'Board', 'Hướng dẫn sử dụng': 'User guide', 'Giao diện': 'Appearance', 'Chưa có trang nào được mở': 'No page open',
   'Tạo một trang mới để bắt đầu ghi chép, hoặc chọn một trang ở thanh bên.': 'Create a new page to start writing, or pick one in the sidebar.',
   'Hàng': 'Row', 'Cột': 'Column', 'Hàng tiêu đề': 'Header row', 'Xóa hàng': 'Delete row', 'Xóa cột': 'Delete column', 'Nhỏ': 'Small', 'Vừa': 'Medium', 'Rộng': 'Wide', 'Gốc': 'Original',
   'Ẩn thanh bên (Ctrl+\\)': 'Hide sidebar (Ctrl+\\)', 'Tìm trang… (Ctrl+P)': 'Find a page… (Ctrl+P)', 'Trang ghi chú mới (Ctrl+N)': 'New note page (Ctrl+N)', 'Trang vẽ mới (Ctrl+Shift+D)': 'New board (Ctrl+Shift+D)',
   'Việc cần làm (Ctrl+T)': 'To-do (Ctrl+T)', 'Xóa các trang đã chọn (Delete)': 'Delete selected pages (Delete)', 'Bỏ chọn (Esc)': 'Clear selection (Esc)', 'Hướng dẫn sử dụng (F1)': 'User guide (F1)',
-  'Mở thư mục chứa dữ liệu': 'Open the data folder', 'Kéo để đổi độ rộng': 'Drag to resize', 'Hiện thanh bên (Ctrl+\\)': 'Show sidebar (Ctrl+\\)', 'Ghim trang': 'Pin page',
+  'Kéo để đổi độ rộng': 'Drag to resize', 'Hiện thanh bên (Ctrl+\\)': 'Show sidebar (Ctrl+\\)', 'Ghim trang': 'Pin page',
   'Sao chép bảng vẽ thành ảnh': 'Copy board as image', 'Xuất file (Ctrl+Shift+E)': 'Export (Ctrl+Shift+E)', 'Tùy chọn khác': 'More options', 'Kiểu đoạn': 'Paragraph style',
   'In đậm (Ctrl+B)': 'Bold (Ctrl+B)', 'In nghiêng (Ctrl+I)': 'Italic (Ctrl+I)', 'Gạch chân (Ctrl+U)': 'Underline (Ctrl+U)', 'Gạch ngang': 'Strikethrough', 'Màu chữ': 'Text color', 'Tô nền chữ': 'Highlight',
   'Danh sách gạch đầu dòng (gõ - rồi dấu cách)': 'Bulleted list (type - then space)', 'Danh sách số (gõ 1. rồi dấu cách)': 'Numbered list (type 1. then space)', 'Checklist (gõ [] rồi dấu cách)': 'Checklist (type [] then space)',
@@ -76,6 +74,7 @@ I18N_DICT.en = {
   // Hồ sơ, màn hình chào, cài đặt
   "Xong hết việc hôm nay rồi!": "All done for today!", "Hôm nay chưa có việc nào": "Nothing planned for today", "Bắt đầu ghi chép": "Start writing", "Tạo trang đầu tiên để lưu ý tưởng, ghi chú hay bản vẽ.": "Create your first page for ideas, notes or sketches.", "Trang ghi chú": "Note page",
   "Có bản mới {v}": "Version {v} is available", "Cập nhật ngay": "Update now", "Để sau": "Later", "Đang tải bản cập nhật… {p}%": "Downloading update… {p}%", "Đã sẵn sàng bản {v}": "Version {v} is ready", "Khởi động lại để cập nhật": "Restart to update", "Không tải được bản cập nhật": "Could not download the update", "Thử lại": "Try again", "Đang cài bản mới…": "Installing the new version…", "Phiên bản {v}": "Version {v}", "Kiểm tra cập nhật": "Check for updates", "Đang kiểm tra…": "Checking…", "Bạn đang dùng bản mới nhất": "You're on the latest version", "Không kiểm tra được cập nhật, thử lại sau": "Couldn't check for updates, try again later", "Chỉ kiểm tra cập nhật được ở bản cài đặt": "Updates can only be checked in the installed app",
+  "Mở thư mục các trang": "Open the pages folder", "Sửa": "Edit", "Gỡ liên kết": "Remove link", "Ảnh thường, mở được ở mọi nơi": "A regular image that opens anywhere", "Ảnh vector, phóng to không bị vỡ": "Vector image, stays sharp when zoomed", "Để in hoặc gửi đi, giữ nguyên định dạng": "For printing or sharing, keeps the formatting", "Mở bằng trình duyệt web": "Opens in a web browser", "Dùng cho Notion, Obsidian, GitHub": "For Notion, Obsidian, GitHub", "Chỉ có chữ, không định dạng": "Text only, no formatting",
   "Bạn tên là gì?": "What's your name?", "Bạn": "You", "Bảng vẽ": "Boards", "Bắt đầu": "Get started", "Chào buổi chiều": "Good afternoon", "Chào buổi sáng": "Good morning", "Chào buổi trưa": "Good day", "Chào buổi tối": "Good evening", "Chào mừng đến agnote": "Welcome to agnote", "Chọn giao diện bạn thích. Đổi lại sau ở nút Giao diện.": "Pick the look you like. You can change it later with the Appearance button.", "Chọn ảnh đại diện": "Choose a profile picture", "Cài đặt (Ctrl+,)": "Settings (Ctrl+,)", "Cài đặt": "Settings", "Ghi chú": "Notes", "Ghi chú, bảng vẽ và việc cần làm — gọn trong một chỗ, lưu ngay trên máy bạn.": "Notes, boards and to-dos — all in one place, saved right on your PC.", "Lịch ngày, tuần, tháng": "Day, week and month calendar", "Nhập tên của bạn": "Enter your name", "Quay lại": "Back", "Rất vui được gặp bạn!": "Nice to meet you!", "Rất vui được gặp bạn, {n}!": "Nice to meet you, {n}!", "Soạn thảo kiểu Word, gõ / để chèn": "Word-style editing, type / to insert", "Tiếp tục": "Continue", "Tên hiển thị": "Display name", "Tên và ảnh đại diện hiện ở góc thanh bên. Bạn đổi lại được bất cứ lúc nào trong Cài đặt.": "Your name and picture show in the corner of the sidebar. You can change them anytime in Settings.", "Vào agnote": "Open agnote", "Vẽ tay, sơ đồ, giấy note": "Sketches, diagrams, sticky notes", "Xem lại màn hình chào": "Show the welcome screen again", "Đổi ảnh đại diện": "Change profile picture",
   'Xóa cả bảng': 'Delete table', 'Xóa ảnh': 'Delete image'
 };
@@ -103,7 +102,7 @@ I18N_HELP.en = [
 <h4>Saving</h4>
 <ul>
   <li>Everything <b>saves automatically</b> as you type or draw. The top corner shows "Saved".</li>
-  <li>Your data lives in <code>%APPDATA%\\agnote\\data</code> on your PC, so uninstalling or reinstalling the app keeps it. Click the folder icon at the bottom of the sidebar to open it; copying that folder is a full backup.</li>
+  <li>Your data lives in <code>%APPDATA%\\agnote\\data</code> on your PC, so uninstalling or reinstalling the app keeps it. Copying that folder is a full backup. The folder icon at the bottom of the sidebar opens the <code>pages</code> folder with your pages; images are in <code>assets</code>.</li>
   <li>Deleted pages go to the Windows <b>Recycle Bin</b>, so you can still restore them.</li>
 </ul>
 <h4>Profile and Settings</h4>
@@ -135,7 +134,7 @@ I18N_HELP.en = [
 <ul>
   <li>Bold / italic / underline: <kbd>Ctrl</kbd>+<kbd>B</kbd> / <kbd>I</kbd> / <kbd>U</kbd>. Text color and highlight are in the toolbar.</li>
   <li>Alignment like Word: <kbd>Ctrl</kbd>+<kbd>L</kbd> left, <kbd>E</kbd> center, <kbd>R</kbd> right, <kbd>J</kbd> justify. Press again to go back to left.</li>
-  <li>Links: select text, then <kbd>Ctrl</kbd>+<kbd>K</kbd>. Hold <kbd>Ctrl</kbd> and click a link to open it.</li>
+  <li>Links: select text, then <kbd>Ctrl</kbd>+<kbd>K</kbd>. Clicking a link shows a small bar to <b>Open</b>, <b>Edit</b> or <b>Remove link</b>; <kbd>Ctrl</kbd>+click opens it right away.</li>
   <li>Pasting from Word or a web page: agnote strips extra formatting and keeps headings, lists, tables and alignment.</li>
 </ul>
 <h4>Table of contents</h4>

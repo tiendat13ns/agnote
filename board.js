@@ -431,7 +431,7 @@ function createBoard(host, hooks) {
     let r;
     try { r = await fileToData(file); } catch { hooks.toast(_t('Không đọc được ảnh này')); return; }
     const key = 'a' + bid();
-    assets[key] = r.data;
+    assets[key] = hooks.saveAsset ? await hooks.saveAsset(r.data) : r.data;   // file riêng, bảng chỉ giữ đường dẫn
     const s = Math.min(1, 560 / view.z / r.w, 420 / view.z / r.h);
     const w = r.w * s, h = r.h * s;
     const it = { id: bid(), t: 'image', x: at.x - w / 2, y: at.y - h / 2, w, h, src: key };
@@ -856,7 +856,24 @@ function createBoard(host, hooks) {
   });
 
   // ---------- Xuất PNG / SVG ----------
-  function loadImg(src) { return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; }); }
+  function loadImg(src) { return new Promise((res, rej) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = rej; i.src = src; }); }
+  // agnote://asset/... → data URL (để file SVG xuất ra tự chứa ảnh, mang đi đâu cũng xem được)
+  async function toData(src) {
+    if (!/^agnote:/.test(src || '')) return src;
+    try { const b = await (await fetch(src)).blob(); return await new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(b); }); } catch { return src; }
+  }
+  // Bảng cũ còn ảnh base64 trong file → lưu thành file riêng, lưu lại bảng
+  async function externalize() {
+    if (!hooks.saveAsset) return;
+    const mine = assets;
+    let n = 0;
+    for (const [k, v] of Object.entries(mine)) {
+      if (!/^data:image\//.test(v || '')) continue;
+      const u = await hooks.saveAsset(v).catch(() => null);
+      if (u && mine === assets) { assets[k] = u; n++; }
+    }
+    if (n && mine === assets) hooks.onChange();
+  }
   function wrap(g, text, maxW) {
     const out = [];
     for (const para of String(text || '').split('\n')) {
@@ -938,11 +955,14 @@ function createBoard(host, hooks) {
     for (const it of items) { g.save(); await paint(g, it); g.restore(); }
     return c.toDataURL('image/png');
   }
-  function exportSVG() {
+  async function exportSVG() {
     if (editing) finishEdit();
     const b = bounds(), pad = 40;
     const vb = [b.x - pad, b.y - pad, b.w + pad * 2, b.h + pad * 2].map(f1);
-    return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}" width="${vb[2]}" height="${vb[3]}"><defs><filter id="bdShadow" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity=".2"/></filter></defs><rect x="${vb[0]}" y="${vb[1]}" width="${vb[2]}" height="${vb[3]}" fill="#ffffff"/>${items.map(it => svgOf(it, true)).join('')}</svg>`;
+    const real = assets;
+    assets = Object.fromEntries(await Promise.all(Object.entries(real).map(async ([k, v]) => [k, await toData(v)])));
+    try { return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}" width="${vb[2]}" height="${vb[3]}"><defs><filter id="bdShadow" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity=".2"/></filter></defs><rect x="${vb[0]}" y="${vb[1]}" width="${vb[2]}" height="${vb[3]}" fill="#ffffff"/>${items.map(it => svgOf(it, true)).join('')}</svg>`; }
+    finally { assets = real; }
   }
 
   setTool('select');
@@ -964,6 +984,7 @@ function createBoard(host, hooks) {
       renderAll();
       if (d.view && isFinite(d.view.z)) { view = { ...d.view }; applyView(); }
       else fit();
+      if (Object.values(assets).some(v => /^data:/.test(v || ''))) externalize();
     },
     serialize() {
       if (editing) { const g = nodes.get(editing), it = byId(editing), dv = g && g.querySelector('.bd-tx'); if (it && dv) it.text = dv.innerText.replace(/\n+$/, ''); }

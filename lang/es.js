@@ -52,19 +52,17 @@ I18N_DICT.es = {
   'Đã chọn {n} trang': '{n} páginas seleccionadas', 'Tùy chọn': 'Opciones', 'Thêm trang con': 'Añadir subpágina', 'Kết quả tìm kiếm': 'Resultados de búsqueda', 'Không có trang nào khớp': 'Ninguna página coincide',
   'Đã ghim': 'Fijadas', 'Trang': 'Páginas', 'Mở': 'Abrir', 'Thêm trang vẽ con': 'Añadir pizarra hija', 'Bỏ ghim': 'Desfijar', 'Ghim lên đầu': 'Fijar arriba',
   'Xuất file…': 'Exportar…', 'Xóa trang': 'Eliminar página', 'Xóa {n} trang đã chọn': 'Eliminar {n} páginas seleccionadas', 'Bỏ chọn': 'Quitar selección', 'ảnh': 'imagen',
-  'Xuất bảng vẽ ra file': 'Exportar la pizarra a un archivo', 'PNG là ảnh thường, mở được ở mọi nơi. SVG là ảnh vector, phóng to không bị vỡ.': 'PNG es una imagen normal que se abre en cualquier sitio. SVG es una imagen vectorial que no se pixela al ampliarla.',
-  'Ảnh PNG': 'Imagen PNG', 'Ảnh vector SVG': 'Imagen vectorial SVG', 'Đã xuất: {p}': 'Exportado: {p}', 'Xuất file lỗi: {e}': 'Error al exportar: {e}', 'Xuất trang ra file': 'Exportar la página a un archivo',
+  'Xuất bảng vẽ ra file': 'Exportar la pizarra a un archivo',   'Ảnh PNG': 'Imagen PNG', 'Ảnh vector SVG': 'Imagen vectorial SVG', 'Đã xuất: {p}': 'Exportado: {p}', 'Xuất file lỗi: {e}': 'Error al exportar: {e}', 'Xuất trang ra file': 'Exportar la página a un archivo',
   'Chọn định dạng. File được lưu vào nơi bạn chọn, mặc định là thư mục Documents.': 'Elige un formato. El archivo se guarda donde elijas; por defecto, en Documentos.',
-  'Văn bản .txt': 'Texto .txt', 'Trang web': 'Página web', 'Chế độ': 'Modo', 'Theo Windows': 'Según Windows', 'Sáng': 'Claro', 'Tối': 'Oscuro', 'Dịu mắt': 'Suave',
+  'Trang web': 'Página web', 'Chế độ': 'Modo', 'Theo Windows': 'Según Windows', 'Sáng': 'Claro', 'Tối': 'Oscuro', 'Dịu mắt': 'Suave',
   'Nền bớt chói, chữ bớt gắt': 'Menos brillo, texto más suave', 'Chọn màu bất kỳ': 'Elegir cualquier color', 'Ngôn ngữ': 'Idioma', 'Hướng dẫn sử dụng agnote': 'Guía de uso de agnote', 'Đóng': 'Cerrar',
-  'Đã sao chép ảnh bảng vẽ, dán vào đâu cũng được': 'Pizarra copiada como imagen, pégala donde quieras', 'Không sao chép được: {e}': 'No se pudo copiar: {e}', 'Mở thư mục dữ liệu': 'Abrir carpeta de datos',
-  // index.html
+  'Đã sao chép ảnh bảng vẽ, dán vào đâu cũng được': 'Pizarra copiada como imagen, pégala donde quieras', 'Không sao chép được: {e}': 'No se pudo copiar: {e}',   // index.html
   'Trang mới': 'Nueva página', 'Trang vẽ': 'Pizarra', 'Hướng dẫn sử dụng': 'Guía de uso', 'Giao diện': 'Apariencia', 'Chưa có trang nào được mở': 'No hay ninguna página abierta',
   'Tạo một trang mới để bắt đầu ghi chép, hoặc chọn một trang ở thanh bên.': 'Crea una página nueva para empezar a escribir o elige una en la barra lateral.',
   'Hàng': 'Fila', 'Cột': 'Columna', 'Hàng tiêu đề': 'Fila de encabezado', 'Xóa hàng': 'Eliminar fila', 'Xóa cột': 'Eliminar columna', 'Nhỏ': 'Pequeña', 'Vừa': 'Mediana', 'Rộng': 'Ancha', 'Gốc': 'Original',
   'Ẩn thanh bên (Ctrl+\\)': 'Ocultar barra lateral (Ctrl+\\)', 'Tìm trang… (Ctrl+P)': 'Buscar página… (Ctrl+P)', 'Trang ghi chú mới (Ctrl+N)': 'Nueva página de notas (Ctrl+N)', 'Trang vẽ mới (Ctrl+Shift+D)': 'Nueva pizarra (Ctrl+Shift+D)',
   'Việc cần làm (Ctrl+T)': 'Tareas (Ctrl+T)', 'Xóa các trang đã chọn (Delete)': 'Eliminar páginas seleccionadas (Supr)', 'Bỏ chọn (Esc)': 'Quitar selección (Esc)', 'Hướng dẫn sử dụng (F1)': 'Guía de uso (F1)',
-  'Mở thư mục chứa dữ liệu': 'Abrir la carpeta de datos', 'Kéo để đổi độ rộng': 'Arrastra para cambiar el ancho', 'Hiện thanh bên (Ctrl+\\)': 'Mostrar barra lateral (Ctrl+\\)', 'Ghim trang': 'Fijar página',
+  'Kéo để đổi độ rộng': 'Arrastra para cambiar el ancho', 'Hiện thanh bên (Ctrl+\\)': 'Mostrar barra lateral (Ctrl+\\)', 'Ghim trang': 'Fijar página',
   'Sao chép bảng vẽ thành ảnh': 'Copiar la pizarra como imagen', 'Xuất file (Ctrl+Shift+E)': 'Exportar (Ctrl+Shift+E)', 'Tùy chọn khác': 'Más opciones', 'Kiểu đoạn': 'Estilo de párrafo',
   'In đậm (Ctrl+B)': 'Negrita (Ctrl+B)', 'In nghiêng (Ctrl+I)': 'Cursiva (Ctrl+I)', 'Gạch chân (Ctrl+U)': 'Subrayado (Ctrl+U)', 'Gạch ngang': 'Tachado', 'Màu chữ': 'Color del texto', 'Tô nền chữ': 'Resaltado',
   'Danh sách gạch đầu dòng (gõ - rồi dấu cách)': 'Lista con viñetas (escribe - y espacio)', 'Danh sách số (gõ 1. rồi dấu cách)': 'Lista numerada (escribe 1. y espacio)', 'Checklist (gõ [] rồi dấu cách)': 'Lista de tareas (escribe [] y espacio)',
@@ -76,6 +74,7 @@ I18N_DICT.es = {
   // Hồ sơ, màn hình chào, cài đặt
   "Xong hết việc hôm nay rồi!": "¡Todo listo por hoy!", "Hôm nay chưa có việc nào": "Nada planeado para hoy", "Bắt đầu ghi chép": "Empieza a escribir", "Tạo trang đầu tiên để lưu ý tưởng, ghi chú hay bản vẽ.": "Crea tu primera página para ideas, notas o bocetos.", "Trang ghi chú": "Página de notas",
   "Có bản mới {v}": "Hay una versión nueva: {v}", "Cập nhật ngay": "Actualizar ahora", "Để sau": "Más tarde", "Đang tải bản cập nhật… {p}%": "Descargando actualización… {p}%", "Đã sẵn sàng bản {v}": "La versión {v} está lista", "Khởi động lại để cập nhật": "Reiniciar para actualizar", "Không tải được bản cập nhật": "No se pudo descargar la actualización", "Thử lại": "Reintentar", "Đang cài bản mới…": "Instalando la nueva versión…", "Phiên bản {v}": "Versión {v}", "Kiểm tra cập nhật": "Buscar actualizaciones", "Đang kiểm tra…": "Buscando…", "Bạn đang dùng bản mới nhất": "Ya tienes la versión más reciente", "Không kiểm tra được cập nhật, thử lại sau": "No se pudo buscar actualizaciones, inténtalo más tarde", "Chỉ kiểm tra cập nhật được ở bản cài đặt": "Solo se pueden buscar actualizaciones en la app instalada",
+  "Mở thư mục các trang": "Abrir la carpeta de páginas", "Sửa": "Editar", "Gỡ liên kết": "Quitar enlace", "Ảnh thường, mở được ở mọi nơi": "Imagen normal, se abre en cualquier sitio", "Ảnh vector, phóng to không bị vỡ": "Imagen vectorial, nítida al ampliar", "Để in hoặc gửi đi, giữ nguyên định dạng": "Para imprimir o enviar, conserva el formato", "Mở bằng trình duyệt web": "Se abre en un navegador web", "Dùng cho Notion, Obsidian, GitHub": "Para Notion, Obsidian, GitHub", "Chỉ có chữ, không định dạng": "Solo texto, sin formato",
   "Bạn tên là gì?": "¿Cómo te llamas?", "Bạn": "Tú", "Bảng vẽ": "Pizarras", "Bắt đầu": "Empezar", "Chào buổi chiều": "Buenas tardes", "Chào buổi sáng": "Buenos días", "Chào buổi trưa": "Buenas tardes", "Chào buổi tối": "Buenas noches", "Chào mừng đến agnote": "Bienvenido a agnote", "Chọn giao diện bạn thích. Đổi lại sau ở nút Giao diện.": "Elige el aspecto que te guste. Puedes cambiarlo luego con el botón Apariencia.", "Chọn ảnh đại diện": "Elegir foto de perfil", "Cài đặt (Ctrl+,)": "Ajustes (Ctrl+,)", "Cài đặt": "Ajustes", "Ghi chú": "Notas", "Ghi chú, bảng vẽ và việc cần làm — gọn trong một chỗ, lưu ngay trên máy bạn.": "Notas, pizarras y tareas — todo en un solo lugar, guardado en tu equipo.", "Lịch ngày, tuần, tháng": "Calendario por día, semana y mes", "Nhập tên của bạn": "Escribe tu nombre", "Quay lại": "Atrás", "Rất vui được gặp bạn!": "¡Encantado de conocerte!", "Rất vui được gặp bạn, {n}!": "¡Encantado de conocerte, {n}!", "Soạn thảo kiểu Word, gõ / để chèn": "Edición como en Word, pulsa / para insertar", "Tiếp tục": "Continuar", "Tên hiển thị": "Nombre visible", "Tên và ảnh đại diện hiện ở góc thanh bên. Bạn đổi lại được bất cứ lúc nào trong Cài đặt.": "Tu nombre y tu foto aparecen en la esquina de la barra lateral. Puedes cambiarlos cuando quieras en Ajustes.", "Vào agnote": "Entrar en agnote", "Vẽ tay, sơ đồ, giấy note": "Dibujos, diagramas, notas adhesivas", "Xem lại màn hình chào": "Ver otra vez la pantalla de bienvenida", "Đổi ảnh đại diện": "Cambiar foto de perfil",
   'Xóa cả bảng': 'Eliminar la tabla', 'Xóa ảnh': 'Eliminar imagen'
 };
@@ -103,7 +102,7 @@ I18N_HELP.es = [
 <h4>Guardado</h4>
 <ul>
   <li>Todo se <b>guarda solo</b> mientras escribes o dibujas. Arriba aparece "Guardado".</li>
-  <li>Tus datos están en <code>%APPDATA%\\agnote\\data</code> en tu equipo, así que desinstalar o reinstalar la aplicación no los borra. Pulsa el icono de carpeta abajo en la barra lateral para abrirla; copiar esa carpeta es una copia de seguridad completa.</li>
+  <li>Tus datos están en <code>%APPDATA%\\agnote\\data</code> en tu equipo, así que desinstalar o reinstalar la aplicación no los borra. Copiar esa carpeta es una copia de seguridad completa. El icono de carpeta abajo en la barra lateral abre la carpeta <code>pages</code> con tus páginas; las imágenes están en <code>assets</code>.</li>
   <li>Las páginas eliminadas van a la <b>Papelera de reciclaje</b> de Windows, así que puedes recuperarlas.</li>
 </ul>
 <h4>Perfil y Ajustes</h4>
@@ -135,7 +134,7 @@ I18N_HELP.es = [
 <ul>
   <li>Negrita / cursiva / subrayado: <kbd>Ctrl</kbd>+<kbd>B</kbd> / <kbd>I</kbd> / <kbd>U</kbd>. El color del texto y el resaltado están en la barra de herramientas.</li>
   <li>Alineación como en Word: <kbd>Ctrl</kbd>+<kbd>L</kbd> izquierda, <kbd>E</kbd> centro, <kbd>R</kbd> derecha, <kbd>J</kbd> justificar. Pulsa otra vez para volver a la izquierda.</li>
-  <li>Enlaces: selecciona el texto y pulsa <kbd>Ctrl</kbd>+<kbd>K</kbd>. Mantén <kbd>Ctrl</kbd> y haz clic en un enlace para abrirlo.</li>
+  <li>Enlaces: selecciona el texto y pulsa <kbd>Ctrl</kbd>+<kbd>K</kbd>. Al hacer clic en un enlace aparece una barra para <b>Abrir</b>, <b>Editar</b> o <b>Quitar enlace</b>; con <kbd>Ctrl</kbd>+clic se abre directamente.</li>
   <li>Al pegar desde Word o una web, agnote limpia el formato sobrante y conserva títulos, listas, tablas y alineación.</li>
 </ul>
 <h4>Índice</h4>

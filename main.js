@@ -1,6 +1,7 @@
-const { app, BrowserWindow, ipcMain, dialog, shell, clipboard, nativeImage, Menu } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, shell, clipboard, nativeImage, Menu, protocol } = require('electron');
 const path = require('path');
 const fs = require('fs');
+const crypto = require('crypto');
 
 // Dữ liệu ở %APPDATA%\agnote\data: pages/<id>.json (thông tin trang) + <id>.html (nội dung ghi chú),
 // tasks.json, settings.json. Nằm ngoài thư mục cài đặt nên gỡ / cài lại / cập nhật app không mất dữ liệu.
@@ -15,7 +16,13 @@ const SETTINGS = path.join(ROOT, 'settings.json');
 const BOUNDS = path.join(ROOT, 'window.json');
 const TASKS = path.join(ROOT, 'tasks.json');
 const CONTENT = { text: '.html', board: '.board.json' };
+// Ảnh trong ghi chú / bảng vẽ: mỗi ảnh một file trong data/assets (tên = mã băm nội dung, ảnh trùng chỉ lưu 1 lần).
+// Trang chỉ giữ đường dẫn ngắn agnote://asset/<tên> thay vì cả chuỗi base64 → file trang nhỏ, mở / lưu nhanh.
+const ASSETS = path.join(ROOT, 'assets');
+const MIME = { png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif' };
 fs.mkdirSync(PAGES, { recursive: true });
+fs.mkdirSync(ASSETS, { recursive: true });
+protocol.registerSchemesAsPrivileged([{ scheme: 'agnote', privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true } }]);
 
 const safe = id => (/^[a-z0-9-]+$/i.test(String(id)) ? String(id) : null);
 const file = (id, ext) => path.join(PAGES, id + ext);
@@ -83,6 +90,14 @@ app.on('second-instance', () => {
 });
 app.whenReady().then(() => {
   Menu.setApplicationMenu(null);
+  protocol.handle('agnote', req => {
+    const u = new URL(req.url), name = decodeURIComponent(u.pathname.replace(/^\//, ''));
+    const ext = (name.match(/^[a-f0-9]{8,64}\.(png|jpg|webp|gif)$/) || [])[1];
+    if (u.hostname !== 'asset' || !ext) return new Response('bad', { status: 400 });
+    try {
+      return new Response(fs.readFileSync(path.join(ASSETS, name)), { headers: { 'content-type': MIME[ext], 'access-control-allow-origin': '*', 'cache-control': 'max-age=31536000, immutable' } });
+    } catch { return new Response('missing', { status: 404 }); }
+  });
   createWindow();
   initUpdater();
 });
@@ -222,6 +237,16 @@ ipcMain.handle('copyImage', (e, dataUrl) => {
   return true;
 });
 
-ipcMain.handle('openDir', () => shell.openPath(ROOT));
+ipcMain.handle('openDir', () => shell.openPath(PAGES));
+// Nhận ảnh dạng data URL, lưu thành file, trả về đường dẫn agnote://asset/...
+ipcMain.handle('saveAsset', (e, dataUrl) => {
+  const m = /^data:image\/(png|jpeg|jpg|webp|gif);base64,(.+)$/s.exec(String(dataUrl));
+  if (!m) throw new Error('bad image');
+  const ext = m[1] === 'jpeg' ? 'jpg' : m[1], buf = Buffer.from(m[2], 'base64');
+  const name = crypto.createHash('sha256').update(buf).digest('hex').slice(0, 32) + '.' + ext;
+  const f = path.join(ASSETS, name);
+  if (!fs.existsSync(f)) writeAtomic(f, buf);
+  return 'agnote://asset/' + name;
+});
 // Tải lại cửa sổ (dùng khi đổi ngôn ngữ; will-navigate đang chặn location.reload)
 ipcMain.handle('reload', e => e.sender.reload());

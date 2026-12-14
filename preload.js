@@ -13,6 +13,7 @@ contextBridge.exposeInMainWorld('store', {
   exportFile: opts => ipcRenderer.invoke('export', opts),
   copyImage: dataUrl => ipcRenderer.invoke('copyImage', dataUrl),
   openDir: () => ipcRenderer.invoke('openDir'),
+  saveAsset: dataUrl => ipcRenderer.invoke('saveAsset', dataUrl),
   reload: () => ipcRenderer.invoke('reload'),
   appVersion: () => ipcRenderer.invoke('appVersion'),
   updateState: () => ipcRenderer.invoke('updateState'),

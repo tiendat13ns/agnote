@@ -52,19 +52,17 @@ I18N_DICT.ja = {
   'Đã chọn {n} trang': '{n} ページを選択中', 'Tùy chọn': 'オプション', 'Thêm trang con': 'サブページを追加', 'Kết quả tìm kiếm': '検索結果', 'Không có trang nào khớp': '一致するページがありません',
   'Đã ghim': 'ピン留め', 'Trang': 'ページ', 'Mở': '開く', 'Thêm trang vẽ con': 'サブボードを追加', 'Bỏ ghim': 'ピン留めを外す', 'Ghim lên đầu': '先頭にピン留め',
   'Xuất file…': 'エクスポート…', 'Xóa trang': 'ページを削除', 'Xóa {n} trang đã chọn': '選択した {n} ページを削除', 'Bỏ chọn': '選択を解除', 'ảnh': '画像',
-  'Xuất bảng vẽ ra file': 'ボードをファイルにエクスポート', 'PNG là ảnh thường, mở được ở mọi nơi. SVG là ảnh vector, phóng to không bị vỡ.': 'PNG は普通の画像で、どこでも開けます。SVG はベクター画像で、拡大しても粗くなりません。',
-  'Ảnh PNG': 'PNG 画像', 'Ảnh vector SVG': 'SVG ベクター画像', 'Đã xuất: {p}': 'エクスポートしました: {p}', 'Xuất file lỗi: {e}': 'エクスポートに失敗しました: {e}', 'Xuất trang ra file': 'ページをファイルにエクスポート',
+  'Xuất bảng vẽ ra file': 'ボードをファイルにエクスポート',   'Ảnh PNG': 'PNG 画像', 'Ảnh vector SVG': 'SVG ベクター画像', 'Đã xuất: {p}': 'エクスポートしました: {p}', 'Xuất file lỗi: {e}': 'エクスポートに失敗しました: {e}', 'Xuất trang ra file': 'ページをファイルにエクスポート',
   'Chọn định dạng. File được lưu vào nơi bạn chọn, mặc định là thư mục Documents.': '形式を選んでください。ファイルは指定した場所に保存されます（既定はドキュメント フォルダー）。',
-  'Văn bản .txt': 'テキスト .txt', 'Trang web': 'Web ページ', 'Chế độ': 'モード', 'Theo Windows': 'Windows に合わせる', 'Sáng': 'ライト', 'Tối': 'ダーク', 'Dịu mắt': 'やさしい表示',
+  'Trang web': 'Web ページ', 'Chế độ': 'モード', 'Theo Windows': 'Windows に合わせる', 'Sáng': 'ライト', 'Tối': 'ダーク', 'Dịu mắt': 'やさしい表示',
   'Nền bớt chói, chữ bớt gắt': 'まぶしさを抑えた背景と文字', 'Chọn màu bất kỳ': '好きな色を選ぶ', 'Ngôn ngữ': '言語', 'Hướng dẫn sử dụng agnote': 'agnote の使い方', 'Đóng': '閉じる',
-  'Đã sao chép ảnh bảng vẽ, dán vào đâu cũng được': 'ボードを画像としてコピーしました。どこにでも貼り付けられます', 'Không sao chép được: {e}': 'コピーできませんでした: {e}', 'Mở thư mục dữ liệu': 'データフォルダーを開く',
-  // index.html
+  'Đã sao chép ảnh bảng vẽ, dán vào đâu cũng được': 'ボードを画像としてコピーしました。どこにでも貼り付けられます', 'Không sao chép được: {e}': 'コピーできませんでした: {e}',   // index.html
   'Trang mới': '新しいページ', 'Trang vẽ': 'ボード', 'Hướng dẫn sử dụng': '使い方', 'Giao diện': '外観', 'Chưa có trang nào được mở': '開いているページはありません',
   'Tạo một trang mới để bắt đầu ghi chép, hoặc chọn một trang ở thanh bên.': '新しいページを作ってメモを始めるか、サイドバーからページを選んでください。',
   'Hàng': '行', 'Cột': '列', 'Hàng tiêu đề': '見出し行', 'Xóa hàng': '行を削除', 'Xóa cột': '列を削除', 'Nhỏ': '小', 'Vừa': '中', 'Rộng': '大', 'Gốc': '元のサイズ',
   'Ẩn thanh bên (Ctrl+\\)': 'サイドバーを隠す (Ctrl+\\)', 'Tìm trang… (Ctrl+P)': 'ページを検索… (Ctrl+P)', 'Trang ghi chú mới (Ctrl+N)': '新しいノート (Ctrl+N)', 'Trang vẽ mới (Ctrl+Shift+D)': '新しいボード (Ctrl+Shift+D)',
   'Việc cần làm (Ctrl+T)': 'タスク (Ctrl+T)', 'Xóa các trang đã chọn (Delete)': '選択したページを削除 (Delete)', 'Bỏ chọn (Esc)': '選択を解除 (Esc)', 'Hướng dẫn sử dụng (F1)': '使い方 (F1)',
-  'Mở thư mục chứa dữ liệu': 'データフォルダーを開く', 'Kéo để đổi độ rộng': 'ドラッグで幅を変更', 'Hiện thanh bên (Ctrl+\\)': 'サイドバーを表示 (Ctrl+\\)', 'Ghim trang': 'ページをピン留め',
+  'Kéo để đổi độ rộng': 'ドラッグで幅を変更', 'Hiện thanh bên (Ctrl+\\)': 'サイドバーを表示 (Ctrl+\\)', 'Ghim trang': 'ページをピン留め',
   'Sao chép bảng vẽ thành ảnh': 'ボードを画像としてコピー', 'Xuất file (Ctrl+Shift+E)': 'エクスポート (Ctrl+Shift+E)', 'Tùy chọn khác': 'その他のオプション', 'Kiểu đoạn': '段落スタイル',
   'In đậm (Ctrl+B)': '太字 (Ctrl+B)', 'In nghiêng (Ctrl+I)': '斜体 (Ctrl+I)', 'Gạch chân (Ctrl+U)': '下線 (Ctrl+U)', 'Gạch ngang': '取り消し線', 'Màu chữ': '文字の色', 'Tô nền chữ': 'マーカー',
   'Danh sách gạch đầu dòng (gõ - rồi dấu cách)': '箇条書き（- とスペース）', 'Danh sách số (gõ 1. rồi dấu cách)': '番号付きリスト（1. とスペース）', 'Checklist (gõ [] rồi dấu cách)': 'チェックリスト（[] とスペース）',
@@ -76,6 +74,7 @@ I18N_DICT.ja = {
   // Hồ sơ, màn hình chào, cài đặt
   "Xong hết việc hôm nay rồi!": "今日のタスクはすべて完了!", "Hôm nay chưa có việc nào": "今日の予定はありません", "Bắt đầu ghi chép": "書きはじめよう", "Tạo trang đầu tiên để lưu ý tưởng, ghi chú hay bản vẽ.": "最初のページを作って、アイデアやメモ、スケッチを残しましょう。", "Trang ghi chú": "ノートページ",
   "Có bản mới {v}": "新しいバージョン {v} があります", "Cập nhật ngay": "今すぐアップデート", "Để sau": "あとで", "Đang tải bản cập nhật… {p}%": "アップデートをダウンロード中… {p}%", "Đã sẵn sàng bản {v}": "バージョン {v} の準備ができました", "Khởi động lại để cập nhật": "再起動してアップデート", "Không tải được bản cập nhật": "アップデートをダウンロードできませんでした", "Thử lại": "再試行", "Đang cài bản mới…": "新しいバージョンをインストール中…", "Phiên bản {v}": "バージョン {v}", "Kiểm tra cập nhật": "アップデートを確認", "Đang kiểm tra…": "確認中…", "Bạn đang dùng bản mới nhất": "最新バージョンです", "Không kiểm tra được cập nhật, thử lại sau": "アップデートを確認できませんでした。あとでもう一度お試しください", "Chỉ kiểm tra cập nhật được ở bản cài đặt": "アップデートの確認はインストール版でのみできます",
+  "Mở thư mục các trang": "ページのフォルダーを開く", "Sửa": "編集", "Gỡ liên kết": "リンクを解除", "Ảnh thường, mở được ở mọi nơi": "どこでも開ける普通の画像", "Ảnh vector, phóng to không bị vỡ": "拡大してもぼやけないベクター画像", "Để in hoặc gửi đi, giữ nguyên định dạng": "印刷や共有に。書式をそのまま保持", "Mở bằng trình duyệt web": "ウェブブラウザーで開けます", "Dùng cho Notion, Obsidian, GitHub": "Notion、Obsidian、GitHub 向け", "Chỉ có chữ, không định dạng": "テキストのみ、書式なし",
   "Bạn tên là gì?": "お名前は?", "Bạn": "あなた", "Bảng vẽ": "ボード", "Bắt đầu": "はじめる", "Chào buổi chiều": "こんにちは", "Chào buổi sáng": "おはようございます", "Chào buổi trưa": "こんにちは", "Chào buổi tối": "こんばんは", "Chào mừng đến agnote": "agnote へようこそ", "Chọn giao diện bạn thích. Đổi lại sau ở nút Giao diện.": "好きな外観を選んでください。あとから外観ボタンで変更できます。", "Chọn ảnh đại diện": "プロフィール画像を選ぶ", "Cài đặt (Ctrl+,)": "設定 (Ctrl+,)", "Cài đặt": "設定", "Ghi chú": "ノート", "Ghi chú, bảng vẽ và việc cần làm — gọn trong một chỗ, lưu ngay trên máy bạn.": "ノート、ボード、タスクをひとつに。データはあなたの PC に保存されます。", "Lịch ngày, tuần, tháng": "日・週・月のカレンダー", "Nhập tên của bạn": "名前を入力", "Quay lại": "戻る", "Rất vui được gặp bạn!": "よろしくお願いします!", "Rất vui được gặp bạn, {n}!": "{n} さん、よろしくお願いします!", "Soạn thảo kiểu Word, gõ / để chèn": "Word のような編集、/ で挿入", "Tiếp tục": "次へ", "Tên hiển thị": "表示名", "Tên và ảnh đại diện hiện ở góc thanh bên. Bạn đổi lại được bất cứ lúc nào trong Cài đặt.": "名前と画像はサイドバーの隅に表示されます。設定からいつでも変更できます。", "Vào agnote": "agnote をはじめる", "Vẽ tay, sơ đồ, giấy note": "手書き、図、付箋", "Xem lại màn hình chào": "ようこそ画面をもう一度見る", "Đổi ảnh đại diện": "プロフィール画像を変更",
   'Xóa cả bảng': '表全体を削除', 'Xóa ảnh': '画像を削除'
 };
@@ -103,7 +102,7 @@ I18N_HELP.ja = [
 <h4>保存</h4>
 <ul>
   <li>入力や描画のたびに<b>自動保存</b>されるので、保存ボタンは不要です。上部に「保存済み」と表示されます。</li>
-  <li>データは PC の <code>%APPDATA%\\agnote\\data</code> にあり、アプリをアンインストール・再インストールしても消えません。サイドバー下のフォルダーアイコンで開けます。このフォルダーをコピーすればバックアップになります。</li>
+  <li>データは PC の <code>%APPDATA%\\agnote\\data</code> にあり、アプリをアンインストール・再インストールしても消えません。このフォルダーをコピーすればバックアップになります。サイドバー下のフォルダーアイコンはページが入った <code>pages</code> フォルダーを開きます。画像は <code>assets</code> にあります。</li>
   <li>削除したページは Windows の<b>ごみ箱</b>に移動するので、元に戻せます。</li>
 </ul>
 <h4>プロフィールと設定</h4>
@@ -135,7 +134,7 @@ I18N_HELP.ja = [
 <ul>
   <li>太字 / 斜体 / 下線: <kbd>Ctrl</kbd>+<kbd>B</kbd> / <kbd>I</kbd> / <kbd>U</kbd>。文字の色とマーカーはツールバーにあります。</li>
   <li>Word と同じ配置: <kbd>Ctrl</kbd>+<kbd>L</kbd> 左、<kbd>E</kbd> 中央、<kbd>R</kbd> 右、<kbd>J</kbd> 両端。もう一度押すと左揃えに戻ります。</li>
-  <li>リンク: 文字を選んで <kbd>Ctrl</kbd>+<kbd>K</kbd>。<kbd>Ctrl</kbd> を押しながらリンクをクリックすると開きます。</li>
+  <li>リンク: 文字を選んで <kbd>Ctrl</kbd>+<kbd>K</kbd>。リンクをクリックすると<b>開く</b>・<b>編集</b>・<b>リンクを解除</b>の小さなバーが出ます。<kbd>Ctrl</kbd>+クリックですぐに開きます。</li>
   <li>Word や Web ページから貼り付けると、余計な書式を取り除き、見出し・リスト・表・配置を残します。</li>
 </ul>
 <h4>目次</h4>

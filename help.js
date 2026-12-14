@@ -11,7 +11,7 @@ I18N_HELP.vi = [
 <h4>Lưu dữ liệu</h4>
 <ul>
   <li>Mọi thứ <b>tự lưu</b> khi bạn gõ hay vẽ, không cần bấm lưu. Góc trên hiện chữ "Đã lưu".</li>
-  <li>Dữ liệu nằm trong thư mục <code>%APPDATA%\\agnote\\data</code> trên máy bạn, gỡ hay cài lại app cũng không mất. Bấm biểu tượng thư mục ở góc dưới thanh bên để mở nó, chép thư mục này đi là sao lưu được.</li>
+  <li>Dữ liệu nằm trong thư mục <code>%APPDATA%\\agnote\\data</code> trên máy bạn, gỡ hay cài lại app cũng không mất. Muốn sao lưu thì chép cả thư mục này đi. Biểu tượng thư mục ở góc dưới thanh bên mở thẳng thư mục <code>pages</code> chứa các trang, ảnh nằm trong <code>assets</code>.</li>
   <li>Trang bị xóa được chuyển vào <b>Thùng rác</b> của Windows nên vẫn khôi phục được.</li>
 </ul>
 <h4>Hồ sơ và Cài đặt</h4>
@@ -43,7 +43,7 @@ I18N_HELP.vi = [
 <ul>
   <li>In đậm / nghiêng / gạch chân: <kbd>Ctrl</kbd>+<kbd>B</kbd> / <kbd>I</kbd> / <kbd>U</kbd>. Màu chữ và tô nền chữ ở thanh công cụ.</li>
   <li>Căn lề như Word: <kbd>Ctrl</kbd>+<kbd>L</kbd> trái, <kbd>E</kbd> giữa, <kbd>R</kbd> phải, <kbd>J</kbd> đều hai bên. Bấm lại lần nữa để về căn trái.</li>
-  <li>Liên kết: bôi đen chữ rồi <kbd>Ctrl</kbd>+<kbd>K</kbd>. Giữ <kbd>Ctrl</kbd> và bấm vào liên kết để mở.</li>
+  <li>Liên kết: bôi đen chữ rồi <kbd>Ctrl</kbd>+<kbd>K</kbd>. Bấm vào liên kết sẽ hiện thanh nhỏ để <b>Mở</b>, <b>Sửa</b> hoặc <b>Gỡ liên kết</b>; giữ <kbd>Ctrl</kbd> rồi bấm là mở luôn.</li>
   <li>Dán từ Word hay trang web: agnote tự dọn định dạng thừa, giữ lại tiêu đề, danh sách, bảng, căn lề.</li>
 </ul>
 <h4>Mục lục</h4>

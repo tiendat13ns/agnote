@@ -325,9 +325,10 @@ function createEditor(root, hooks) {
   async function insertImageFile(file) {
     if (!file) return;
     const data = await fileToDataUrl(file);
+    const src = hooks.saveAsset ? await hooks.saveAsset(data) : data;   // lưu thành file riêng, trang chỉ giữ đường dẫn
     restoreRange();
     flushRec();
-    document.execCommand('insertImage', false, data);
+    document.execCommand('insertImage', false, src);
     record(true);
     changed();
   }
@@ -352,6 +353,43 @@ function createEditor(root, hooks) {
     record(true);
     changed();
   }
+  // ---------- Bấm vào liên kết: thanh nhỏ Mở / Sửa / Gỡ (Ctrl+bấm vẫn mở thẳng) ----------
+  const lbar = document.createElement('div');
+  lbar.className = 'floatbar linkbar';
+  lbar.hidden = true;
+  document.body.append(lbar);
+  let lbA = null;
+  function showLinkBar(a) {
+    lbA = a;
+    const href = a.getAttribute('href') || '';
+    lbar.innerHTML = `<span class="lb-url" title="${esc(href)}">${esc(href.replace(/^(https?:\/\/|mailto:)/i, '').replace(/\/$/, ''))}</span><span class="sep"></span>` +
+      `<button data-l="open" title="Ctrl+Click">${icon('open')}${_t('Mở')}</button><button data-l="edit">${_t('Sửa')}</button><button data-l="unlink">${_t('Gỡ liên kết')}</button>`;
+    lbar.hidden = false;
+    const r = a.getBoundingClientRect(), w = lbar.offsetWidth, h = lbar.offsetHeight;
+    let top = r.bottom + 6;
+    if (top + h > innerHeight - 8) top = r.top - h - 6;
+    lbar.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + 'px';
+    lbar.style.top = top + 'px';
+  }
+  function hideLinkBar() { if (!lbar.hidden) { lbA = null; lbar.hidden = true; } }
+  lbar.addEventListener('mousedown', e => e.preventDefault());
+  lbar.addEventListener('click', e => {
+    const b = e.target.closest('[data-l]'), a = lbA;
+    if (!b || !a || !a.isConnected) return hideLinkBar();
+    hideLinkBar();
+    if (b.dataset.l === 'open') { window.open(a.href); return; }
+    const r = document.createRange();
+    r.selectNodeContents(a);
+    root.focus();
+    sel().removeAllRanges(); sel().addRange(r);
+    if (b.dataset.l === 'edit') { lastRange = r.cloneRange(); insertLink(); return; }
+    flushRec();
+    document.execCommand('unlink');
+    record(true);
+    changed();
+  });
+  document.addEventListener('scroll', hideLinkBar, true);
+  document.addEventListener('selectionchange', () => { if (lbA && !(sel().anchorNode && lbA.contains(sel().anchorNode))) hideLinkBar(); });
   async function insertSubpage(type = 'text') {
     const keep = sel().rangeCount ? sel().getRangeAt(0).cloneRange() : lastRange;
     const pg = await hooks.newSubpage(type);
@@ -445,7 +483,7 @@ function createEditor(root, hooks) {
         if (!tag || !KEEP.has(tag)) { walk(c, dst); continue; }
         const n = document.createElement(tag);
         if (tag === 'A') { const h = c.getAttribute('href') || ''; if (/^(https?:|mailto:)/i.test(h)) n.setAttribute('href', h); else { walk(c, dst); continue; } }
-        if (tag === 'IMG') { const s = c.getAttribute('src') || ''; if (!s.startsWith('data:image/')) continue; n.setAttribute('src', s); }
+        if (tag === 'IMG') { const s = c.getAttribute('src') || ''; if (!s.startsWith('data:image/') && !s.startsWith('agnote://asset/')) continue; n.setAttribute('src', s); }
         if ((tag === 'TD' || tag === 'TH')) ['colspan', 'rowspan'].forEach(a => c.hasAttribute(a) && n.setAttribute(a, c.getAttribute(a)));
         if (/^(P|H1|H2|H3|LI|TD|TH)$/.test(tag)) {
           const a = ((c.style && c.style.textAlign) || c.getAttribute('align') || '').toLowerCase();
@@ -723,8 +761,9 @@ function createEditor(root, hooks) {
     if (tl) { e.preventDefault(); const h = headsOf()[+tl.dataset.h]; if (h) (hooks.jumpTo ? hooks.jumpTo(h) : h.scrollIntoView({ behavior: 'smooth' })); return; }
     const pl = e.target.closest('.pagelink');
     if (pl) { e.preventDefault(); if (!pl.classList.contains('dead')) hooks.openPage(pl.dataset.page); return; }
-    const a = e.target.closest('a[href]');
-    if (a && (e.ctrlKey || e.metaKey)) { e.preventDefault(); window.open(a.href); return; }
+    const a = e.target.closest('a[href]:not(.pagelink)');
+    if (a && (e.ctrlKey || e.metaKey)) { e.preventDefault(); hideLinkBar(); window.open(a.href); return; }
+    if (a) showLinkBar(a); else hideLinkBar();
     const li = e.target.closest('ul.todo > li');
     if (li && e.target === li && e.clientX < li.getBoundingClientRect().left + 28) {
       op(() => li.classList.toggle('done'));
@@ -760,7 +799,28 @@ function createEditor(root, hooks) {
   });
   root.addEventListener('blur', () => { setTimeout(updatePh); closeSlash(); });
 
-  function changed() { refreshToc(); updatePh(); hooks.onChange(); }
+  function changed() { refreshToc(); updatePh(); hooks.onChange(); if (root.querySelector('img[src^="data:"]')) externalizeSoon(); }
+  // Ảnh còn nhúng base64 (trang cũ, ảnh dán vào, hoàn tác) → lưu thành file rồi thay bằng đường dẫn ngắn
+  let extT = null, extBusy = false;
+  const externalizeSoon = () => { clearTimeout(extT); extT = setTimeout(externalize, 300); };
+  async function externalize() {
+    if (!hooks.saveAsset || extBusy) return;
+    const imgs = [...root.querySelectorAll('img[src^="data:image/"]')];
+    if (!imgs.length) return;
+    extBusy = true;
+    const base = H.stack.length === 1 && H.i === 0;   // vừa mở trang, chưa sửa gì
+    let n = 0;
+    try {
+      for (const i of imgs) {
+        const s = i.getAttribute('src');
+        const u = await hooks.saveAsset(s).catch(() => null);
+        if (u && u !== s && i.isConnected && i.getAttribute('src') === s) { i.setAttribute('src', u); n++; }
+      }
+    } finally { extBusy = false; }
+    if (!n) return;
+    if (base && H.stack.length === 1) H.stack[0].html = root.innerHTML;   // để hoàn tác không mang base64 trở lại
+    hooks.onChange();
+  }
 
   function state() {
     const s = sel();
@@ -782,6 +842,7 @@ function createEditor(root, hooks) {
   return {
     load(html) {
       closeSlash();
+      hideLinkBar();
       root.innerHTML = html && html.trim() ? html : '<p><br></p>';
       root.querySelectorAll('img.sel').forEach(i => i.classList.remove('sel'));
       // Bỏ khoảng trắng thừa giữa các khối (vì soạn thảo dùng white-space: pre-wrap)
@@ -798,6 +859,7 @@ function createEditor(root, hooks) {
       clearTimeout(H.timer); H.timer = null;
       lastRange = null;
       updatePh();
+      if (root.querySelector('img[src^="data:"]')) externalize();
     },
     html() { return root.innerHTML.replace(/ class="sel"/g, '').replace(/<button class="tocx"[^>]*>×<\/button>/g, ''); },
     text() { return root.innerText; },

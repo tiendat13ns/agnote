@@ -66,6 +66,7 @@ const Profile = (() => {
       let draft = { name: prof.name, avatar: prof.avatar };
       ob.innerHTML = `
         <div class="ob-bg"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+        <div class="ob-drag"></div>
         <div class="ob-card">
           <section class="ob-step" data-s="0">
             <img class="ob-logo" src="agnote.png" alt="" draggable="false">

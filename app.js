@@ -106,7 +106,10 @@ function ask({ msg, html = '', buttons = [[_t('Hủy'), null], [_t('Đồng ý')
     Motion.enter(modal, { y: 0, scale: 1, duration: 200 });
     Motion.enter(modal.querySelector('.box'), { y: 10, scale: 0.96, duration: 260, fade: false });
     (mBody.querySelector('input') || mBtns.lastElementChild).focus();
+    const pick = e => { const b = e.target.closest('[data-pick]'); if (b && mBody.contains(b)) done(b.dataset.pick); };
+    mBody.addEventListener('click', pick);
     const done = v => {
+      mBody.removeEventListener('click', pick);
       const f = {};
       mBody.querySelectorAll('input[name]').forEach(i => (f[i.name] = i.value));
       Motion.leave(modal, { inner: '.box', y: 6, scale: 0.97, duration: 150 });
@@ -189,6 +192,7 @@ const ed = createEditor($('#editor'), {
   openPage: (id, o) => open(id, o),
   newSubpage: async type => { if (!cur) return null; const m = await newPage(cur.id, { go: false, type }); return { id: m.id, title: '' }; },
   pickImage,
+  saveAsset: d => saveAsset(d),
   ask,
   pageTitle: id => (pages[id] ? pages[id].title || '' : null),
   jumpTo: h => jumpTo(h)
@@ -198,6 +202,7 @@ const bd = createBoard($('#boardView'), {
   onChange: changed,
   active: () => isBoard() && !boardWrap.hidden && modal.hidden,
   pickImage,
+  saveAsset: d => saveAsset(d),
   toast
 });
 
@@ -780,8 +785,17 @@ ul.todo>li::before{content:"";position:absolute;left:1px;top:5px;width:15px;heig
 table{border-collapse:collapse;width:100%;margin:10px 0;white-space:normal}td,th{border:1px solid #ddd;padding:6px 10px;text-align:left;vertical-align:top}th{background:#f5f2f8}
 pre{background:#f6f4f8;border:1px solid #e5e0ea;border-radius:8px;padding:12px 16px;font:14px/1.6 Consolas,monospace}code{font-family:Consolas,monospace;background:#f1edf5;padding:1px 4px;border-radius:4px}
 blockquote{border-left:3px solid #7b2cbf;margin:8px 0;padding:2px 0 2px 16px;color:#6b6075}img{max-width:100%}hr{border:0;border-top:1px solid #ddd;margin:18px 0}a{color:#7b2cbf}a.pagelink{font-weight:600;text-decoration:none}`;
-function exportHtml() {
-  return `<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>${esc(titleOf(cur))}</title><style>${EXPORT_CSS}</style></head><body><h1 class="title">${esc(titleOf(cur))}</h1>${ed.html()}</body></html>`;
+// Ảnh lưu ở file riêng (agnote://asset/...) → khi xuất thì nhúng lại vào để file mang đi đâu cũng xem được
+async function saveAsset(dataUrl) { try { return db.saveAsset ? await db.saveAsset(dataUrl) : dataUrl; } catch { return dataUrl; } }
+async function assetToData(src) {
+  try { const b = await (await fetch(src)).blob(); return await new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(b); }); } catch { return src; }
+}
+async function inlineAssets(html) {
+  for (const u of new Set(html.match(/agnote:\/\/asset\/[a-z0-9.]+/g) || [])) html = html.split(u).join(await assetToData(u));
+  return html;
+}
+async function exportHtml() {
+  return inlineAssets(`<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>${esc(titleOf(cur))}</title><style>${EXPORT_CSS}</style></head><body><h1 class="title">${esc(titleOf(cur))}</h1>${ed.html()}</body></html>`);
 }
 function toMarkdown(root) {
   const inl = n => [...n.childNodes].map(c => {
@@ -822,18 +836,24 @@ function toMarkdown(root) {
   }
   return out.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
 }
+// Các ô chọn định dạng (bấm vào là xuất luôn), nút Hủy để riêng ở dưới
+const fmtCards = (intro, list) => `<p class="fmt-intro">${intro}</p><div class="fmts">${list.map(([v, name, desc]) =>
+  `<button class="fmt" data-pick="${v}"><span class="fmt-ext">${name.length > 4 ? name.slice(0, 2).toUpperCase() : name}</span><span class="fmt-t"><b>${name}</b><small>${desc}</small></span></button>`).join('')}</div>`;
 async function exportDialog() {
   if (!cur) return;
   await saveNow();
   if (isBoard()) {
     const r = await ask({
       msg: _t('Xuất bảng vẽ ra file'),
-      html: `<p style="margin:0">${_t('PNG là ảnh thường, mở được ở mọi nơi. SVG là ảnh vector, phóng to không bị vỡ.')}</p>`,
-      buttons: [[_t('Hủy'), null], ['SVG', 'svg'], [_t('Ảnh PNG'), 'png', 'primary']]
+      html: fmtCards(_t('Chọn định dạng. File được lưu vào nơi bạn chọn, mặc định là thư mục Documents.'), [
+        ['png', 'PNG', _t('Ảnh thường, mở được ở mọi nơi')],
+        ['svg', 'SVG', _t('Ảnh vector, phóng to không bị vỡ')]
+      ]),
+      buttons: [[_t('Hủy'), null]]
     });
     if (!r) return;
     try {
-      const data = r.v === 'png' ? await bd.exportPNG() : bd.exportSVG();
+      const data = r.v === 'png' ? await bd.exportPNG() : await bd.exportSVG();
       const path = await db.exportFile({ name: titleOf(cur), ext: r.v, data, label: r.v === 'png' ? _t('Ảnh PNG') : _t('Ảnh vector SVG') });
       if (path) toast(_t('Đã xuất: {p}', { p: typeof path === 'string' ? path : r.v.toUpperCase() }));
     } catch (e) { toast(_t('Xuất file lỗi: {e}', { e: e.message })); }
@@ -841,12 +861,17 @@ async function exportDialog() {
   }
   const r = await ask({
     msg: _t('Xuất trang ra file'),
-    html: `<p style="margin:0">${_t('Chọn định dạng. File được lưu vào nơi bạn chọn, mặc định là thư mục Documents.')}</p>`,
-    buttons: [[_t('Hủy'), null], [_t('Văn bản .txt'), 'txt'], ['Markdown', 'md'], ['HTML', 'html'], ['PDF', 'pdf', 'primary']]
+    html: fmtCards(_t('Chọn định dạng. File được lưu vào nơi bạn chọn, mặc định là thư mục Documents.'), [
+      ['pdf', 'PDF', _t('Để in hoặc gửi đi, giữ nguyên định dạng')],
+      ['html', 'HTML', _t('Mở bằng trình duyệt web')],
+      ['md', 'Markdown', _t('Dùng cho Notion, Obsidian, GitHub')],
+      ['txt', 'TXT', _t('Chỉ có chữ, không định dạng')]
+    ]),
+    buttons: [[_t('Hủy'), null]]
   });
   if (!r) return;
   const ext = r.v;
-  const data = ext === 'txt' ? titleOf(cur) + '\n\n' + ed.text() : ext === 'md' ? `# ${titleOf(cur)}\n\n` + toMarkdown($('#editor')) : exportHtml();
+  const data = ext === 'txt' ? titleOf(cur) + '\n\n' + ed.text() : ext === 'md' ? `# ${titleOf(cur)}\n\n` + toMarkdown($('#editor')) : await exportHtml();
   try {
     const path = await db.exportFile({ name: titleOf(cur), ext, data, label: { pdf: 'PDF', html: _t('Trang web'), txt: _t('Văn bản'), md: 'Markdown' }[ext] });
     if (path) toast(_t('Đã xuất: {p}', { p: typeof path === 'string' ? path : ext.toUpperCase() }));
@@ -949,7 +974,7 @@ $('#export').onclick = exportDialog;
 $('#more').onclick = e => cur && menu(e.currentTarget, [
   { t: _t('Thêm trang con'), i: 'plus', run: () => newPage(cur.id) },
   { t: _t('Thêm trang vẽ con'), i: 'board', run: () => newPage(cur.id, { type: 'board' }) },
-  { t: _t('Mở thư mục dữ liệu'), i: 'folder', run: () => db.openDir() },
+  { t: _t('Mở thư mục các trang'), i: 'folder', run: () => db.openDir() },
   '-',
   { t: _t('Xóa trang'), i: 'trash', danger: true, run: () => deletePage(cur.id) }
 ], { align: 'right' });

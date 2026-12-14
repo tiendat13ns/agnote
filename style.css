@@ -226,6 +226,8 @@ body:has(#imgbox.drag){cursor:nwse-resize}
 .floatbar button{height:28px;font-size:13px;padding:0 8px}
 .floatbar svg.i{width:15px;height:15px}
 .floatbar .sep{height:16px}
+.linkbar{z-index:16}
+.linkbar .lb-url{max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 8px;font-size:13px;color:var(--acc)}
 
 /* Trạng thái trống */
 #empty{flex:1;display:grid;place-items:center;padding:24px}
@@ -279,6 +281,16 @@ body:has(#imgbox.drag){cursor:nwse-resize}
 .mo-ghost{pointer-events:none!important}
 /* Đổi sáng/tối: chuyển màu mềm thay vì chớp sáng cả màn hình */
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.32s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+
+/* Hộp xuất file: mỗi định dạng một ô */
+.fmt-intro{margin:0 0 12px}
+.fmts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fmt{height:auto;justify-content:flex-start;gap:11px;padding:10px 12px;border-radius:10px;text-align:left;white-space:normal;box-shadow:inset 0 0 0 1px var(--line);background:var(--page)}
+.fmt:hover{background:var(--hov);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--acc) 45%,var(--line))}
+.fmt-ext{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;flex:none;font-size:10.5px;font-weight:800;letter-spacing:.02em;color:var(--acc);background:var(--accs)}
+.fmt-t{display:grid;gap:1px;min-width:0}
+.fmt-t b{font-size:13.5px;color:var(--strong)}
+.fmt-t small{font-size:12px;color:var(--mut);line-height:1.35}
 
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;background:var(--strong);color:var(--page);padding:9px 16px;border-radius:9px;font-size:13px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
 
@@ -552,10 +564,11 @@ body:has(#imgbox.drag){cursor:nwse-resize}
 .st-foot button:hover{color:var(--ink)}
 
 /* ---------- Màn hình chào lần đầu ---------- */
-#onboard{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:#0e0918;color:#f1ecf8;overflow:hidden;opacity:0;transition:opacity .45s ease;-webkit-app-region:drag}
+#onboard{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:#0e0918;color:#f1ecf8;overflow:hidden;opacity:0;transition:opacity .45s ease}
 #onboard.in{opacity:1}
 #onboard.out{opacity:0;transform:scale(1.04);transition:opacity .6s ease,transform .6s ease}
-#onboard button,#onboard input{-webkit-app-region:no-drag}
+/* Chỉ dải trên cùng là chỗ kéo cửa sổ: để cả màn hình là vùng kéo thì Windows "nuốt" cú bấm chuột vào các nút */
+.ob-drag{position:absolute;left:0;right:0;top:0;height:40px;-webkit-app-region:drag;z-index:1}
 .ob-bg{position:absolute;inset:0;pointer-events:none;
   background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px}
 .ob-bg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:obFloat 16s ease-in-out infinite alternate}
