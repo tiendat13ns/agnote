@@ -977,7 +977,7 @@ db.onFlush(async () => { await saveNow(); await tk.flush(); });
 addEventListener('beforeunload', () => { if (dirty) saveNow(); tk.flush(); });
 
 // ---------- Trang chào mừng cho lần mở đầu tiên ----------
-I18N_WELCOME.vi = { title: 'Chào mừng đến agnote', html: `<p>Đây là nơi ghi chép của riêng bạn. Mọi thứ tự động lưu vào thư mục <code>data</code> nằm cạnh app.</p>
+I18N_WELCOME.vi = { title: 'Chào mừng đến agnote', html: `<p>Đây là nơi ghi chép của riêng bạn. Mọi thứ tự động lưu ngay trên máy bạn.</p>
 <h2>Danh sách kiểu Word</h2>
 <ul><li>Gõ <code>-</code> rồi dấu cách để bắt đầu danh sách<ul><li>Nhấn <b>Tab</b> để thụt vào một cấp<ul><li>Cấp nào cũng là một dấu gạch ngang</li></ul></li><li>Nhấn <b>Shift+Tab</b> để lùi ra</li></ul></li><li>Nhấn <b>Enter</b> hai lần để thoát khỏi danh sách</li><li>Bôi đen nhiều dòng rồi nhấn Tab để thụt cả nhóm</li></ul>
 <ol><li>Gõ <code>1.</code> rồi dấu cách để đánh số</li><li>Cấp con tự chuyển sang a, b, c<ol><li>như thế này</li></ol></li></ol>

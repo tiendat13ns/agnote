@@ -20,7 +20,15 @@ npm install
 npm start
 ```
 
-Dữ liệu được lưu trong thư mục `data/` cạnh app (không đưa lên git).
+Dữ liệu được lưu trong `%APPDATA%\agnote\data` (bản cũ lưu ở `data/` cạnh mã nguồn sẽ tự được chép sang lần đầu chạy). Biến môi trường `AGNOTE_DATA` đổi được chỗ lưu.
+
+## Đóng gói file cài đặt (Windows)
+
+```bash
+npm run dist
+```
+
+Ra file `dist/agnote-Setup-<phiên bản>.exe`. Gửi file này cho người khác, mở lên là cài (chưa ký số nên Windows SmartScreen có thể cảnh báo: bấm **More info → Run anyway**).
 
 Hướng dẫn sử dụng đầy đủ có ngay trong app: nút **Hướng dẫn sử dụng** ở thanh bên hoặc phím **F1**.
 

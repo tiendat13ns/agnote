@@ -79,7 +79,7 @@ I18N_DICT.en = {
   'Xóa cả bảng': 'Delete table', 'Xóa ảnh': 'Delete image'
 };
 
-I18N_WELCOME.en = { title: 'Welcome to agnote', html: `<p>This is your own place to write things down. Everything is saved automatically to the <code>data</code> folder next to the app.</p>
+I18N_WELCOME.en = { title: 'Welcome to agnote', html: `<p>This is your own place to write things down. Everything is saved automatically, right on your PC.</p>
 <h2>Word-style lists</h2>
 <ul><li>Type <code>-</code> then a space to start a list<ul><li>Press <b>Tab</b> to indent one level<ul><li>Every level uses a dash</li></ul></li><li>Press <b>Shift+Tab</b> to outdent</li></ul></li><li>Press <b>Enter</b> twice to leave the list</li><li>Select several lines and press Tab to indent them together</li></ul>
 <ol><li>Type <code>1.</code> then a space to number</li><li>Sub-levels switch to a, b, c<ol><li>like this</li></ol></li></ol>
@@ -102,7 +102,7 @@ I18N_HELP.en = [
 <h4>Saving</h4>
 <ul>
   <li>Everything <b>saves automatically</b> as you type or draw. The top corner shows "Saved".</li>
-  <li>Your data lives in the <code>data</code> folder next to the app. Click the folder icon at the bottom of the sidebar to open it; copying that folder is a full backup.</li>
+  <li>Your data lives in <code>%APPDATA%\\agnote\\data</code> on your PC, so uninstalling or reinstalling the app keeps it. Click the folder icon at the bottom of the sidebar to open it; copying that folder is a full backup.</li>
   <li>Deleted pages go to the Windows <b>Recycle Bin</b>, so you can still restore them.</li>
 </ul>
 <h4>Profile and Settings</h4>

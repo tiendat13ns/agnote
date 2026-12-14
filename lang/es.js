@@ -79,7 +79,7 @@ I18N_DICT.es = {
   'Xóa cả bảng': 'Eliminar la tabla', 'Xóa ảnh': 'Eliminar imagen'
 };
 
-I18N_WELCOME.es = { title: 'Bienvenido a agnote', html: `<p>Este es tu propio espacio para tomar notas. Todo se guarda automáticamente en la carpeta <code>data</code>, junto a la aplicación.</p>
+I18N_WELCOME.es = { title: 'Bienvenido a agnote', html: `<p>Este es tu propio espacio para tomar notas. Todo se guarda automáticamente en tu equipo.</p>
 <h2>Listas como en Word</h2>
 <ul><li>Escribe <code>-</code> y un espacio para empezar una lista<ul><li>Pulsa <b>Tab</b> para aumentar un nivel<ul><li>Cada nivel usa un guion</li></ul></li><li>Pulsa <b>Shift+Tab</b> para reducirlo</li></ul></li><li>Pulsa <b>Enter</b> dos veces para salir de la lista</li><li>Selecciona varias líneas y pulsa Tab para moverlas juntas</li></ul>
 <ol><li>Escribe <code>1.</code> y un espacio para numerar</li><li>Los subniveles pasan a a, b, c<ol><li>así</li></ol></li></ol>
@@ -102,7 +102,7 @@ I18N_HELP.es = [
 <h4>Guardado</h4>
 <ul>
   <li>Todo se <b>guarda solo</b> mientras escribes o dibujas. Arriba aparece "Guardado".</li>
-  <li>Tus datos están en la carpeta <code>data</code>, junto a la aplicación. Pulsa el icono de carpeta abajo en la barra lateral para abrirla; copiar esa carpeta es una copia de seguridad completa.</li>
+  <li>Tus datos están en <code>%APPDATA%\\agnote\\data</code> en tu equipo, así que desinstalar o reinstalar la aplicación no los borra. Pulsa el icono de carpeta abajo en la barra lateral para abrirla; copiar esa carpeta es una copia de seguridad completa.</li>
   <li>Las páginas eliminadas van a la <b>Papelera de reciclaje</b> de Windows, así que puedes recuperarlas.</li>
 </ul>
 <h4>Perfil y Ajustes</h4>

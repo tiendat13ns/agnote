@@ -2,8 +2,14 @@ const { app, BrowserWindow, ipcMain, dialog, shell, clipboard, nativeImage, Menu
 const path = require('path');
 const fs = require('fs');
 
-// Dữ liệu nằm cạnh app: data/pages/<id>.json (thông tin trang) + <id>.html (nội dung ghi chú)
-const ROOT = process.env.AGNOTE_DATA || path.join(__dirname, 'data');
+// Dữ liệu ở %APPDATA%\agnote\data: pages/<id>.json (thông tin trang) + <id>.html (nội dung ghi chú),
+// tasks.json, settings.json. Nằm ngoài thư mục cài đặt nên gỡ / cài lại / cập nhật app không mất dữ liệu.
+// Bản cũ lưu ở thư mục data cạnh mã nguồn: lần đầu chạy bản mới thì chép sang (giữ nguyên bản cũ làm dự phòng).
+const LEGACY = path.join(__dirname, 'data');
+const ROOT = process.env.AGNOTE_DATA || path.join(app.getPath('userData'), 'data');
+if (!process.env.AGNOTE_DATA && !fs.existsSync(ROOT) && fs.existsSync(LEGACY)) {
+  try { fs.cpSync(LEGACY, ROOT, { recursive: true }); } catch (e) { console.error('Không chép được dữ liệu cũ:', e); }
+}
 const PAGES = path.join(ROOT, 'pages');
 const SETTINGS = path.join(ROOT, 'settings.json');
 const BOUNDS = path.join(ROOT, 'window.json');
@@ -45,10 +51,11 @@ function createWindow() {
   });
   if (b.max) win.maximize();
   // Để ghim vào taskbar từ cửa sổ đang chạy mở lại đúng agnote (không phải Electron trống)
+  // Bản cài đặt: agnote.exe tự chứa icon; bản chạy từ mã nguồn: electron.exe + thư mục app
   if (process.platform === 'win32') win.setAppDetails({
     appId: 'agnote',
-    appIconPath: path.join(__dirname, 'agnote.ico'),
-    relaunchCommand: `"${process.execPath}" "${__dirname}"`,
+    appIconPath: app.isPackaged ? process.execPath : path.join(__dirname, 'agnote.ico'),
+    relaunchCommand: app.isPackaged ? `"${process.execPath}"` : `"${process.execPath}" "${__dirname}"`,
     relaunchDisplayName: 'agnote'
   });
   win.once('ready-to-show', () => win.show());
@@ -176,6 +183,6 @@ ipcMain.handle('copyImage', (e, dataUrl) => {
   return true;
 });
 
-ipcMain.handle('openDir', () => shell.openPath(PAGES));
+ipcMain.handle('openDir', () => shell.openPath(ROOT));
 // Tải lại cửa sổ (dùng khi đổi ngôn ngữ; will-navigate đang chặn location.reload)
 ipcMain.handle('reload', e => e.sender.reload());
