@@ -73,6 +73,8 @@ I18N_DICT.en = {
   'Xóa định dạng': 'Clear formatting', 'Bảng vẽ không tên': 'Untitled board', 'Bật/tắt hàng tiêu đề': 'Toggle header row', 'Xóa hàng đang chọn': 'Delete current row', 'Xóa cột đang chọn': 'Delete current column',
   'Mục lục': 'Table of contents', 'Thu gọn mục lục': 'Collapse contents', 'Ghim mục lục bên phải': 'Pin contents on the right', 'Mục lục bên phải (Ctrl+Shift+L)': 'Contents on the right (Ctrl+Shift+L)',
   'Xóa mục lục': 'Remove table of contents', 'Chưa có tiêu đề nào. Gõ / → Tiêu đề để thêm, mục lục sẽ tự cập nhật.': 'No headings yet. Type / → Heading to add one; the table of contents updates by itself.', 'Danh sách các tiêu đề trong trang': 'List of the headings on this page',
+  // Hồ sơ, màn hình chào, cài đặt
+  "Bạn tên là gì?": "What's your name?", "Bạn": "You", "Bảng vẽ": "Boards", "Bắt đầu": "Get started", "Chào buổi chiều": "Good afternoon", "Chào buổi sáng": "Good morning", "Chào buổi trưa": "Good day", "Chào buổi tối": "Good evening", "Chào mừng đến agnote": "Welcome to agnote", "Chọn giao diện bạn thích. Đổi lại sau ở nút Giao diện.": "Pick the look you like. You can change it later with the Appearance button.", "Chọn ảnh đại diện": "Choose a profile picture", "Cài đặt (Ctrl+,)": "Settings (Ctrl+,)", "Cài đặt": "Settings", "Ghi chú": "Notes", "Ghi chú, bảng vẽ và việc cần làm — gọn trong một chỗ, lưu ngay trên máy bạn.": "Notes, boards and to-dos — all in one place, saved right on your PC.", "Lịch ngày, tuần, tháng": "Day, week and month calendar", "Nhập tên của bạn": "Enter your name", "Quay lại": "Back", "Rất vui được gặp bạn!": "Nice to meet you!", "Rất vui được gặp bạn, {n}!": "Nice to meet you, {n}!", "Soạn thảo kiểu Word, gõ / để chèn": "Word-style editing, type / to insert", "Tiếp tục": "Continue", "Tên hiển thị": "Display name", "Tên và ảnh đại diện hiện ở góc thanh bên. Bạn đổi lại được bất cứ lúc nào trong Cài đặt.": "Your name and picture show in the corner of the sidebar. You can change them anytime in Settings.", "Vào agnote": "Open agnote", "Vẽ tay, sơ đồ, giấy note": "Sketches, diagrams, sticky notes", "Xem lại màn hình chào": "Show the welcome screen again", "Đổi ảnh đại diện": "Change profile picture",
   'Xóa cả bảng': 'Delete table', 'Xóa ảnh': 'Delete image'
 };
 
@@ -102,8 +104,10 @@ I18N_HELP.en = [
   <li>Your data lives in the <code>data</code> folder next to the app. Click the folder icon at the bottom of the sidebar to open it; copying that folder is a full backup.</li>
   <li>Deleted pages go to the Windows <b>Recycle Bin</b>, so you can still restore them.</li>
 </ul>
+<h4>Profile and Settings</h4>
+<p>Your picture and name sit at the bottom of the sidebar. Click them (or <kbd>Ctrl</kbd>+<kbd>,</kbd>) to open <b>Settings</b>: change your name, change or remove your profile picture (it is cropped to a square automatically), adjust the appearance and language, or replay the welcome screen.</p>
 <h4>Appearance</h4>
-<p>The <b>Appearance</b> button at the bottom of the sidebar: pick Light / Dark / Follow Windows, turn on <b>Soft</b> to reduce glare, and change the <b>accent color</b> (pick a swatch or enter a color code).</p>
+<p>The <b>Appearance</b> button (palette icon) at the bottom of the sidebar: pick Light / Dark / Follow Windows, turn on <b>Soft</b> to reduce glare, and change the <b>accent color</b> (pick a swatch or enter a color code).</p>
 <h4>Language</h4>
 <p>Also under <b>Appearance</b>, in <b>Language</b>: choose Tiếng Việt, English, Español or 日本語. The app reloads after the change; your notes stay as they are.</p>` },
   {
@@ -232,6 +236,7 @@ I18N_HELP.en = [
 <h4>General</h4>
 <table>
   <tr><td><kbd>F1</kbd></td><td>Open this guide</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>,</kbd></td><td>Settings (name, picture, appearance, language)</td></tr>
   <tr><td><kbd>Ctrl</kbd>+<kbd>N</kbd></td><td>New note page (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>: subpage of the open page)</td></tr>
   <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></td><td>New board</td></tr>
   <tr><td><kbd>Ctrl</kbd>+<kbd>T</kbd></td><td>To-do</td></tr>

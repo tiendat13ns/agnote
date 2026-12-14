@@ -14,8 +14,10 @@ I18N_HELP.vi = [
   <li>Dữ liệu nằm trong thư mục <code>data</code> cạnh app. Bấm biểu tượng thư mục ở góc dưới thanh bên để mở nó, chép thư mục này đi là sao lưu được.</li>
   <li>Trang bị xóa được chuyển vào <b>Thùng rác</b> của Windows nên vẫn khôi phục được.</li>
 </ul>
+<h4>Hồ sơ và Cài đặt</h4>
+<p>Ảnh đại diện và tên của bạn nằm ở góc dưới thanh bên. Bấm vào đó (hoặc <kbd>Ctrl</kbd>+<kbd>,</kbd>) để mở <b>Cài đặt</b>: đổi tên, đổi hoặc xóa ảnh đại diện (ảnh được cắt vuông tự động), chỉnh giao diện, ngôn ngữ, và xem lại màn hình chào.</p>
 <h4>Giao diện</h4>
-<p>Nút <b>Giao diện</b> ở góc dưới thanh bên: chọn Sáng / Tối / Theo Windows, bật <b>Dịu mắt</b> cho đỡ chói, đổi <b>màu nhấn</b> (chọn ô màu có sẵn hoặc nhập mã màu).</p>
+<p>Nút <b>Giao diện</b> (biểu tượng bảng màu) ở góc dưới thanh bên: chọn Sáng / Tối / Theo Windows, bật <b>Dịu mắt</b> cho đỡ chói, đổi <b>màu nhấn</b> (chọn ô màu có sẵn hoặc nhập mã màu).</p>
 <h4>Ngôn ngữ</h4>
 <p>Cũng trong nút <b>Giao diện</b>, mục <b>Ngôn ngữ</b>: chọn Tiếng Việt, English, Español hoặc 日本語. App tự tải lại sau khi đổi, ghi chú của bạn giữ nguyên.</p>` },
   {
@@ -144,6 +146,7 @@ I18N_HELP.vi = [
 <h4>Chung</h4>
 <table>
   <tr><td><kbd>F1</kbd></td><td>Mở hướng dẫn này</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>,</kbd></td><td>Cài đặt (tên, ảnh đại diện, giao diện, ngôn ngữ)</td></tr>
   <tr><td><kbd>Ctrl</kbd>+<kbd>N</kbd></td><td>Trang ghi chú mới (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>: trang con của trang đang mở)</td></tr>
   <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></td><td>Trang vẽ mới</td></tr>
   <tr><td><kbd>Ctrl</kbd>+<kbd>T</kbd></td><td>Việc cần làm</td></tr>

@@ -73,6 +73,8 @@ I18N_DICT.es = {
   'Xóa định dạng': 'Quitar formato', 'Bảng vẽ không tên': 'Pizarra sin título', 'Bật/tắt hàng tiêu đề': 'Activar/desactivar fila de encabezado', 'Xóa hàng đang chọn': 'Eliminar la fila actual', 'Xóa cột đang chọn': 'Eliminar la columna actual',
   'Mục lục': 'Índice', 'Thu gọn mục lục': 'Contraer el índice', 'Ghim mục lục bên phải': 'Fijar el índice a la derecha', 'Mục lục bên phải (Ctrl+Shift+L)': 'Índice a la derecha (Ctrl+Shift+L)',
   'Xóa mục lục': 'Quitar el índice', 'Chưa có tiêu đề nào. Gõ / → Tiêu đề để thêm, mục lục sẽ tự cập nhật.': 'Aún no hay títulos. Escribe / → Título para añadir uno; el índice se actualiza solo.', 'Danh sách các tiêu đề trong trang': 'Lista de los títulos de esta página',
+  // Hồ sơ, màn hình chào, cài đặt
+  "Bạn tên là gì?": "¿Cómo te llamas?", "Bạn": "Tú", "Bảng vẽ": "Pizarras", "Bắt đầu": "Empezar", "Chào buổi chiều": "Buenas tardes", "Chào buổi sáng": "Buenos días", "Chào buổi trưa": "Buenas tardes", "Chào buổi tối": "Buenas noches", "Chào mừng đến agnote": "Bienvenido a agnote", "Chọn giao diện bạn thích. Đổi lại sau ở nút Giao diện.": "Elige el aspecto que te guste. Puedes cambiarlo luego con el botón Apariencia.", "Chọn ảnh đại diện": "Elegir foto de perfil", "Cài đặt (Ctrl+,)": "Ajustes (Ctrl+,)", "Cài đặt": "Ajustes", "Ghi chú": "Notas", "Ghi chú, bảng vẽ và việc cần làm — gọn trong một chỗ, lưu ngay trên máy bạn.": "Notas, pizarras y tareas — todo en un solo lugar, guardado en tu equipo.", "Lịch ngày, tuần, tháng": "Calendario por día, semana y mes", "Nhập tên của bạn": "Escribe tu nombre", "Quay lại": "Atrás", "Rất vui được gặp bạn!": "¡Encantado de conocerte!", "Rất vui được gặp bạn, {n}!": "¡Encantado de conocerte, {n}!", "Soạn thảo kiểu Word, gõ / để chèn": "Edición como en Word, pulsa / para insertar", "Tiếp tục": "Continuar", "Tên hiển thị": "Nombre visible", "Tên và ảnh đại diện hiện ở góc thanh bên. Bạn đổi lại được bất cứ lúc nào trong Cài đặt.": "Tu nombre y tu foto aparecen en la esquina de la barra lateral. Puedes cambiarlos cuando quieras en Ajustes.", "Vào agnote": "Entrar en agnote", "Vẽ tay, sơ đồ, giấy note": "Dibujos, diagramas, notas adhesivas", "Xem lại màn hình chào": "Ver otra vez la pantalla de bienvenida", "Đổi ảnh đại diện": "Cambiar foto de perfil",
   'Xóa cả bảng': 'Eliminar la tabla', 'Xóa ảnh': 'Eliminar imagen'
 };
 
@@ -102,8 +104,10 @@ I18N_HELP.es = [
   <li>Tus datos están en la carpeta <code>data</code>, junto a la aplicación. Pulsa el icono de carpeta abajo en la barra lateral para abrirla; copiar esa carpeta es una copia de seguridad completa.</li>
   <li>Las páginas eliminadas van a la <b>Papelera de reciclaje</b> de Windows, así que puedes recuperarlas.</li>
 </ul>
+<h4>Perfil y Ajustes</h4>
+<p>Tu foto y tu nombre están abajo en la barra lateral. Haz clic en ellos (o <kbd>Ctrl</kbd>+<kbd>,</kbd>) para abrir <b>Ajustes</b>: cambia tu nombre, cambia o quita tu foto de perfil (se recorta en cuadrado automáticamente), ajusta la apariencia y el idioma, o vuelve a ver la pantalla de bienvenida.</p>
 <h4>Apariencia</h4>
-<p>El botón <b>Apariencia</b>, abajo en la barra lateral: elige Claro / Oscuro / Según Windows, activa <b>Suave</b> para reducir el brillo y cambia el <b>color de acento</b> (elige una muestra o escribe un código de color).</p>
+<p>El botón <b>Apariencia</b> (icono de paleta), abajo en la barra lateral: elige Claro / Oscuro / Según Windows, activa <b>Suave</b> para reducir el brillo y cambia el <b>color de acento</b> (elige una muestra o escribe un código de color).</p>
 <h4>Idioma</h4>
 <p>También en <b>Apariencia</b>, apartado <b>Idioma</b>: elige Tiếng Việt, English, Español o 日本語. La aplicación se recarga tras el cambio; tus notas no cambian.</p>` },
   {
@@ -232,6 +236,7 @@ I18N_HELP.es = [
 <h4>Generales</h4>
 <table>
   <tr><td><kbd>F1</kbd></td><td>Abrir esta guía</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>,</kbd></td><td>Ajustes (nombre, foto, apariencia, idioma)</td></tr>
   <tr><td><kbd>Ctrl</kbd>+<kbd>N</kbd></td><td>Nueva página de notas (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>: subpágina de la página abierta)</td></tr>
   <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></td><td>Nueva pizarra</td></tr>
   <tr><td><kbd>Ctrl</kbd>+<kbd>T</kbd></td><td>Tareas</td></tr>

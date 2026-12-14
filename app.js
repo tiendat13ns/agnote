@@ -771,31 +771,37 @@ async function exportDialog() {
 }
 
 // ---------- Giao diện (bảng màu Devopags) ----------
-function themePop() {
+// Bảng chỉnh giao diện + ngôn ngữ: dùng chung cho popover "Giao diện" và hộp Cài đặt
+function themePanelHtml() {
   const c = Theme.cfg;
-  const html = `<div class="tpop">
-    <h4>${_t('Chế độ')}</h4>
+  return `<h4>${_t('Chế độ')}</h4>
     <div class="seg">${[['system', _t('Theo Windows')], ['light', _t('Sáng')], ['dark', _t('Tối')]].map(([v, t]) => `<button data-mode="${v}" class="${c.mode === v ? 'on' : ''}">${t}</button>`).join('')}</div>
-    <label class="tog"><input type="checkbox" id="softChk" ${c.soft ? 'checked' : ''}><span>${_t('Dịu mắt')}<small>${_t('Nền bớt chói, chữ bớt gắt')}</small></span></label>
+    <label class="tog"><input type="checkbox" class="softChk" ${c.soft ? 'checked' : ''}><span>${_t('Dịu mắt')}<small>${_t('Nền bớt chói, chữ bớt gắt')}</small></span></label>
     <h4>${_t('Màu nhấn')}</h4>
     <div class="accents">${Theme.PRESETS.map(p => `<button data-hex="${p.hex}" title="${esc(p.label)} ${p.hex}" style="background:${p.hex}" class="${c.accent.toLowerCase() === p.hex ? 'on' : ''}"></button>`).join('')}</div>
-    <div class="hexrow"><input type="text" id="hexIn" value="${esc(c.accent)}" maxlength="7" spellcheck="false" placeholder="#7b2cbf"><input type="color" id="hexPick" value="${esc(c.accent)}" title="${_t('Chọn màu bất kỳ')}"></div>
+    <div class="hexrow"><input type="text" class="hexIn" value="${esc(c.accent)}" maxlength="7" spellcheck="false" placeholder="#7b2cbf"><input type="color" class="hexPick" value="${esc(c.accent)}" title="${_t('Chọn màu bất kỳ')}"></div>
     <h4>${_t('Ngôn ngữ')}</h4>
-    <div class="langs">${I18N.LANGS.map(([v, n]) => `<button data-lang="${v}" class="${I18N.lang === v ? 'on' : ''}">${n}</button>`).join('')}</div>
-  </div>`;
-  showPop($('#themeBtn'), html, { up: true });
-  pop.onclick = e => {
+    <div class="langs">${I18N.LANGS.map(([v, n]) => `<button data-lang="${v}" class="${I18N.lang === v ? 'on' : ''}">${n}</button>`).join('')}</div>`;
+}
+// Gắn thao tác cho bảng trong `box`; rerender() vẽ lại khi đổi chế độ / màu có sẵn
+function bindThemePanel(box, rerender) {
+  box.onclick = e => {
     const m = e.target.closest('button[data-mode]'), h = e.target.closest('button[data-hex]'), l = e.target.closest('button[data-lang]');
     if (l) return setLang(l.dataset.lang);
     if (m) Theme.set({ mode: m.dataset.mode });
     else if (h) Theme.set({ accent: h.dataset.hex });
     else return;
-    themePop();
+    rerender();
   };
-  $('#softChk').onchange = e => Theme.set({ soft: e.target.checked });
-  const setHex = v => { v = v.trim().toLowerCase(); if (!v.startsWith('#')) v = '#' + v; if (Theme.isHex(v)) { Theme.set({ accent: v }); pop.querySelectorAll('[data-hex]').forEach(b => b.classList.toggle('on', b.dataset.hex === v)); $('#hexPick').value = v; } };
-  $('#hexIn').oninput = e => setHex(e.target.value);
-  $('#hexPick').oninput = e => { $('#hexIn').value = e.target.value; setHex(e.target.value); };
+  box.querySelector('.softChk').onchange = e => Theme.set({ soft: e.target.checked });
+  const hexIn = box.querySelector('.hexIn'), hexPick = box.querySelector('.hexPick');
+  const setHex = v => { v = v.trim().toLowerCase(); if (!v.startsWith('#')) v = '#' + v; if (Theme.isHex(v)) { Theme.set({ accent: v }); box.querySelectorAll('[data-hex]').forEach(b => b.classList.toggle('on', b.dataset.hex === v)); hexPick.value = v; Profile.paint(); } };
+  hexIn.oninput = e => setHex(e.target.value);
+  hexPick.oninput = e => { hexIn.value = e.target.value; setHex(e.target.value); };
+}
+function themePop() {
+  showPop($('#themeBtn'), `<div class="tpop">${themePanelHtml()}</div>`, { up: true, align: 'right' });
+  bindThemePanel(pop, themePop);
 }
 async function setLang(l) {
   if (l === I18N.lang) return;
@@ -805,6 +811,7 @@ async function setLang(l) {
   I18N.set(l);
   db.reload();
 }
+$('#meBtn').onclick = () => Profile.openSettings();
 $('#themeBtn').addEventListener('click', () => (pop.hidden ? themePop() : hidePop()));
 
 // ---------- Hướng dẫn sử dụng ----------
@@ -879,6 +886,7 @@ document.addEventListener('keydown', e => {
   else if (k === 's') { e.preventDefault(); if (cur) { dirty = true; saveNow().then(() => toast(_t('Đã lưu'))); } }
   else if (k === 'e' && e.shiftKey) { e.preventDefault(); exportDialog(); }
   else if (k === 'l' && e.shiftKey) { e.preventDefault(); if (!tocBtn.hidden) toggleToc(); }
+  else if (k === ',') { e.preventDefault(); Profile.openSettings(); }
   else if (k === '\\') { e.preventDefault(); setCollapsed(!$('#app').classList.contains('collapsed')); }
 });
 db.onFlush(async () => { await saveNow(); await tk.flush(); });
@@ -905,6 +913,9 @@ const WELCOME = I18N_WELCOME[I18N.lang] || I18N_WELCOME.vi;
   if (sw) document.documentElement.style.setProperty('--sw', sw);
   setCollapsed(ls.get('collapsed', false));
   for (const m of await db.list()) pages[m.id] = m;
+  Profile.load(s.profile);
+  // Lần đầu mở app (chưa có hồ sơ): màn hình chào, nhập tên, chọn giao diện
+  if (!s.profile) await Profile.onboard();
   if (!Object.keys(pages).length && !s.welcomed) {
     const m = { id: uid(), parent: null, type: 'text', title: WELCOME.title, created: Date.now(), updated: Date.now(), order: 0, pinned: false, text: '' };
     pages[m.id] = m;

@@ -6,6 +6,7 @@
 - **Bảng vẽ**: vẽ tay, hình khối, mũi tên nối, giấy note, ảnh; xuất PNG/SVG.
 - **Việc cần làm**: danh sách theo ngày / tuần / tháng, lịch có âm lịch Việt Nam.
 - Giao diện sáng / tối / theo Windows, chế độ dịu mắt, đổi màu nhấn.
+- Màn hình chào lần đầu (nhập tên, chọn giao diện), hồ sơ có ảnh đại diện, hộp Cài đặt (Ctrl+,).
 - 4 ngôn ngữ: Tiếng Việt, English, Español, 日本語 (đổi ở nút **Giao diện**).
 
 ## Thêm / sửa bản dịch

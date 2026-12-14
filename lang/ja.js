@@ -73,6 +73,8 @@ I18N_DICT.ja = {
   'Xóa định dạng': '書式をクリア', 'Bảng vẽ không tên': '無題のボード', 'Bật/tắt hàng tiêu đề': '見出し行の切り替え', 'Xóa hàng đang chọn': '選択中の行を削除', 'Xóa cột đang chọn': '選択中の列を削除',
   'Mục lục': '目次', 'Thu gọn mục lục': '目次をたたむ', 'Ghim mục lục bên phải': '目次を右側に固定', 'Mục lục bên phải (Ctrl+Shift+L)': '右側の目次 (Ctrl+Shift+L)',
   'Xóa mục lục': '目次を削除', 'Chưa có tiêu đề nào. Gõ / → Tiêu đề để thêm, mục lục sẽ tự cập nhật.': '見出しはまだありません。/ → 見出し で追加すると、目次が自動で更新されます。', 'Danh sách các tiêu đề trong trang': 'このページの見出しの一覧',
+  // Hồ sơ, màn hình chào, cài đặt
+  "Bạn tên là gì?": "お名前は?", "Bạn": "あなた", "Bảng vẽ": "ボード", "Bắt đầu": "はじめる", "Chào buổi chiều": "こんにちは", "Chào buổi sáng": "おはようございます", "Chào buổi trưa": "こんにちは", "Chào buổi tối": "こんばんは", "Chào mừng đến agnote": "agnote へようこそ", "Chọn giao diện bạn thích. Đổi lại sau ở nút Giao diện.": "好きな外観を選んでください。あとから外観ボタンで変更できます。", "Chọn ảnh đại diện": "プロフィール画像を選ぶ", "Cài đặt (Ctrl+,)": "設定 (Ctrl+,)", "Cài đặt": "設定", "Ghi chú": "ノート", "Ghi chú, bảng vẽ và việc cần làm — gọn trong một chỗ, lưu ngay trên máy bạn.": "ノート、ボード、タスクをひとつに。データはあなたの PC に保存されます。", "Lịch ngày, tuần, tháng": "日・週・月のカレンダー", "Nhập tên của bạn": "名前を入力", "Quay lại": "戻る", "Rất vui được gặp bạn!": "よろしくお願いします!", "Rất vui được gặp bạn, {n}!": "{n} さん、よろしくお願いします!", "Soạn thảo kiểu Word, gõ / để chèn": "Word のような編集、/ で挿入", "Tiếp tục": "次へ", "Tên hiển thị": "表示名", "Tên và ảnh đại diện hiện ở góc thanh bên. Bạn đổi lại được bất cứ lúc nào trong Cài đặt.": "名前と画像はサイドバーの隅に表示されます。設定からいつでも変更できます。", "Vào agnote": "agnote をはじめる", "Vẽ tay, sơ đồ, giấy note": "手書き、図、付箋", "Xem lại màn hình chào": "ようこそ画面をもう一度見る", "Đổi ảnh đại diện": "プロフィール画像を変更",
   'Xóa cả bảng': '表全体を削除', 'Xóa ảnh': '画像を削除'
 };
 
@@ -102,8 +104,10 @@ I18N_HELP.ja = [
   <li>データはアプリの隣の <code>data</code> フォルダーにあります。サイドバー下のフォルダーアイコンで開けます。このフォルダーをコピーすればバックアップになります。</li>
   <li>削除したページは Windows の<b>ごみ箱</b>に移動するので、元に戻せます。</li>
 </ul>
+<h4>プロフィールと設定</h4>
+<p>サイドバーの下に画像と名前が表示されます。そこをクリック（または <kbd>Ctrl</kbd>+<kbd>,</kbd>）すると<b>設定</b>が開き、名前の変更、プロフィール画像の変更・削除（自動で正方形に切り抜き）、外観と言語の調整、ようこそ画面の再表示ができます。</p>
 <h4>外観</h4>
-<p>サイドバー下の<b>外観</b>ボタン: ライト / ダーク / Windows に合わせる を選び、<b>やさしい表示</b>でまぶしさを抑え、<b>アクセントカラー</b>を変更できます（色を選ぶかカラーコードを入力）。</p>
+<p>サイドバー下の<b>外観</b>ボタン（パレットのアイコン）: ライト / ダーク / Windows に合わせる を選び、<b>やさしい表示</b>でまぶしさを抑え、<b>アクセントカラー</b>を変更できます（色を選ぶかカラーコードを入力）。</p>
 <h4>言語</h4>
 <p>同じく<b>外観</b>の<b>言語</b>で Tiếng Việt、English、Español、日本語 から選べます。変更後にアプリが再読み込みされますが、ノートはそのままです。</p>` },
   {
@@ -232,6 +236,7 @@ I18N_HELP.ja = [
 <h4>全般</h4>
 <table>
   <tr><td><kbd>F1</kbd></td><td>この使い方を開く</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>,</kbd></td><td>設定（名前、画像、外観、言語）</td></tr>
   <tr><td><kbd>Ctrl</kbd>+<kbd>N</kbd></td><td>新しいノート（<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>: 開いているページのサブページ）</td></tr>
   <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></td><td>新しいボード</td></tr>
   <tr><td><kbd>Ctrl</kbd>+<kbd>T</kbd></td><td>タスク</td></tr>
