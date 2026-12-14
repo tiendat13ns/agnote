@@ -119,7 +119,7 @@ I18N_HELP.vi = [
 <h4>Lịch</h4>
 <ul>
   <li>Chuyển xem <b>Ngày / Tuần / Tháng</b> ở góc trên. Bấm một ngày trên lịch để xem ngày đó, nhấp đúp để mở riêng ngày đó.</li>
-  <li>Số nhỏ ở góc ô ngày là số việc chưa xong (nhiều hơn 9 thì hiện 9+), dấu ✓ mờ là đã xong hết việc ngày đó.</li>
+  <li>Vạch nhỏ dưới ngày là ngày đó có việc chưa xong, vạch mờ là đã xong hết. Rê chuột vào ngày để xem số việc.</li>
   <li>Công tắc <b>Lịch âm</b> để ẩn / hiện ngày âm. Mùng 1 và rằm được tô màu, ngày lễ có gạch chấm, ngày nghỉ lễ số màu đỏ. Rê chuột vào ngày để xem chi tiết.</li>
   <li>Phím tắt: <kbd>←</kbd> <kbd>→</kbd> lùi / tiến, <kbd>T</kbd> về hôm nay, <kbd>N</kbd> gõ việc mới.</li>
 </ul>` },

@@ -364,11 +364,10 @@ body:has(#imgbox.drag){cursor:nwse-resize}
 .tk-cell.sel{background:var(--acc);color:var(--acc-ink);opacity:1}
 .tk-cell.sel .n{color:var(--acc-ink)!important;font-weight:700}
 .tk-cell.sel:hover{background:var(--acc-dark)}
-.tk-cnt{margin-top:auto;min-width:18px;height:14px;padding:0 5px;border-radius:7px;display:grid;place-items:center;font-size:10px;font-weight:700;line-height:1;
-  background:color-mix(in oklab,var(--acc) 18%,transparent);color:var(--acc);font-variant-numeric:tabular-nums}
-.tk-cnt.ok{background:none;color:var(--mut);opacity:.75}
-.tk-cell.sel .tk-cnt{background:color-mix(in oklab,var(--acc-ink) 28%,transparent);color:var(--acc-ink)}
-.tk-cell.sel .tk-cnt.ok{background:none}
+.tk-mark{margin-top:auto;margin-bottom:2px;width:14px;height:3px;border-radius:2px;background:var(--acc)}
+.tk-mark.ok{opacity:.3;background:var(--mut)}
+.tk-cell.sel .tk-mark{background:var(--acc-ink)}
+.tk-cell.sel .tk-mark.ok{background:var(--acc-ink);opacity:.4}
 .tk-cell.drop,.tk-day.drop{outline:2px dashed var(--acc);outline-offset:-2px;background:var(--accs)}
 .tk-sum{margin-top:6px;padding:12px 6px 0;border-top:1px solid var(--line);font-size:13px;color:var(--mut);display:grid;gap:5px}
 .tk-sum b{color:var(--strong)}

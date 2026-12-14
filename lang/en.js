@@ -210,7 +210,7 @@ I18N_HELP.en = [
 <h4>Calendar</h4>
 <ul>
   <li>Switch between <b>Day / Week / Month</b> at the top. Click a day in the calendar to view it, double-click to open just that day.</li>
-  <li>The small number in a day's corner is how many tasks are still open (9+ when there are more than 9); a faded ✓ means everything that day is done.</li>
+  <li>A short bar under a day means it has open tasks; a faded bar means everything that day is done. Hover a day to see how many.</li>
   <li>The <b>Lunar calendar</b> switch shows / hides lunar dates. The 1st and 15th are tinted, holidays are underlined with dots, public holidays have red numbers. Hover a day for details.</li>
   <li>Shortcuts: <kbd>←</kbd> <kbd>→</kbd> back / forward, <kbd>T</kbd> today, <kbd>N</kbd> new task.</li>
 </ul>` },
