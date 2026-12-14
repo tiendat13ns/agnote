@@ -261,8 +261,8 @@ body:has(#imgbox.drag){cursor:nwse-resize}
 .menu button svg.i{width:16px;height:16px;color:var(--mut)}
 .menu button.dz{color:#e5484d}.menu button.dz svg.i{color:#e5484d}
 .menu .sep{width:auto;height:1px;margin:4px 2px}
-.colors{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;width:252px}
-.colors button{justify-content:flex-start;gap:8px;font-size:13px;height:32px}
+.colors{display:grid;grid-template-columns:repeat(3,minmax(84px,max-content));gap:3px}
+.colors button{justify-content:flex-start;gap:8px;font-size:13px;height:32px;padding:0 12px 0 8px}
 .colors .chip{width:20px;height:20px;border-radius:5px;border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
 .tpop{width:300px;padding:6px}
 .tpop h4{margin:4px 0 8px;font-size:12px;color:var(--mut);font-weight:600}
