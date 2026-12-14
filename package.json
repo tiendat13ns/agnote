@@ -67,7 +67,7 @@
       {
         "provider": "github",
         "owner": "tiendat13ns",
-        "repo": "agnote-releases",
+        "repo": "agnote",
         "releaseType": "release"
       }
     ]
