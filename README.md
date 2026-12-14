@@ -32,6 +32,19 @@ Ra file `dist/agnote-Setup-<phiên bản>.exe`. Gửi file này cho người kh�
 
 Hướng dẫn sử dụng đầy đủ có ngay trong app: nút **Hướng dẫn sử dụng** ở thanh bên hoặc phím **F1**.
 
+## Phát hành bản mới (báo cập nhật trong app)
+
+App đã cài sẽ tự kiểm tra bản mới ở Releases của repo công khai `tiendat13ns/agnote-releases` (chỉ chứa file cài đặt) và hiện thẻ "Có bản mới" ở chân thanh bên; người dùng bấm **Cập nhật ngay** → **Khởi động lại để cập nhật**.
+
+1. Tăng `version` trong `package.json` (vd. 1.0.0 → 1.0.1).
+2. Đặt token GitHub có quyền ghi repo `agnote-releases` vào biến `GH_TOKEN`, rồi chạy:
+
+```bash
+npm run release
+```
+
+Lệnh này build và đăng `agnote-Setup-<version>.exe`, `.blockmap`, `latest.yml` lên Releases. Chỉ bản cài từ khi có tính năng này trở đi mới nhận được thông báo.
+
 ## Ghi công
 
 Thuật toán đổi âm lịch (`lunar.js`) dựa trên công trình của Hồ Ngọc Đức.
