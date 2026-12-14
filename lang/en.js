@@ -71,7 +71,8 @@ I18N_DICT.en = {
   'Lùi ra (Shift+Tab)': 'Outdent (Shift+Tab)', 'Thụt vào (Tab)': 'Indent (Tab)', 'Căn trái (Ctrl+L)': 'Align left (Ctrl+L)', 'Căn giữa (Ctrl+E)': 'Center (Ctrl+E)', 'Căn phải (Ctrl+R)': 'Align right (Ctrl+R)',
   'Căn đều hai bên (Ctrl+J)': 'Justify (Ctrl+J)', 'Liên kết (Ctrl+K)': 'Link (Ctrl+K)', 'Chèn ảnh (hoặc dán Ctrl+V)': 'Insert image (or paste with Ctrl+V)', 'Chèn bảng': 'Insert table', 'Tạo trang con': 'Create subpage',
   'Xóa định dạng': 'Clear formatting', 'Bảng vẽ không tên': 'Untitled board', 'Bật/tắt hàng tiêu đề': 'Toggle header row', 'Xóa hàng đang chọn': 'Delete current row', 'Xóa cột đang chọn': 'Delete current column',
-  'Mục lục': 'Contents', 'Thu gọn mục lục': 'Collapse contents', 'Ghim mục lục bên phải': 'Pin contents on the right', 'Mục lục bên phải (Ctrl+Shift+L)': 'Contents on the right (Ctrl+Shift+L)',
+  'Mục lục': 'Table of contents', 'Thu gọn mục lục': 'Collapse contents', 'Ghim mục lục bên phải': 'Pin contents on the right', 'Mục lục bên phải (Ctrl+Shift+L)': 'Contents on the right (Ctrl+Shift+L)',
+  'Xóa mục lục': 'Remove table of contents', 'Chưa có tiêu đề nào. Gõ / → Tiêu đề để thêm, mục lục sẽ tự cập nhật.': 'No headings yet. Type / → Heading to add one; the table of contents updates by itself.', 'Danh sách các tiêu đề trong trang': 'List of the headings on this page',
   'Xóa cả bảng': 'Delete table', 'Xóa ảnh': 'Delete image'
 };
 
@@ -131,8 +132,11 @@ I18N_HELP.en = [
   <li>Links: select text, then <kbd>Ctrl</kbd>+<kbd>K</kbd>. Hold <kbd>Ctrl</kbd> and click a link to open it.</li>
   <li>Pasting from Word or a web page: agnote strips extra formatting and keeps headings, lists, tables and alignment.</li>
 </ul>
-<h4>Contents</h4>
-<p>When a page has 2 or more headings, a <b>Contents</b> list appears on the right. Click a heading to jump to it; the heading you are reading is highlighted. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> (or the list button at the top) switches between a pinned panel and small marks at the right edge, which open when you hover over them.</p>
+<h4>Table of contents</h4>
+<ul>
+  <li>Type <kbd>/</kbd> → <b>Table of contents</b> to insert a contents block at the cursor. It lists the page's headings and updates as you edit them. Click a line to jump there. Hover the block and click × (or press <kbd>Backspace</kbd> on the line right below it) to remove it.</li>
+  <li>Pages with 2 or more headings get small marks at the right edge; hover them to see the headings, with the one you are reading highlighted. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> (or the list button at the top) pins this list as a panel on the right.</li>
+</ul>
 <h4>Tables</h4>
 <ul>
   <li>Insert with <kbd>/</kbd> → Table, or the table button in the toolbar.</li>

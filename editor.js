@@ -14,7 +14,8 @@ function createEditor(root, hooks) {
   const blockOf = n => { const e = el(n)?.closest(BLOCKS); return e && root.contains(e) ? e : null; };
   const liOf = n => { const e = el(n)?.closest('li'); return e && root.contains(e) ? e : null; };
   const ownText = li => [...li.childNodes].filter(c => !LIST.has(c.nodeName)).map(c => c.textContent).join('');
-  const hasMedia = n => n.querySelector && n.querySelector('img,table,hr,.pagelink');
+  const hasMedia = n => n.querySelector && n.querySelector('img,table,hr,.pagelink,.tocblk');
+  const topOf = n => { let e = el(n); while (e && e.parentElement !== root) e = e.parentElement; return e && root.contains(e) ? e : null; };
 
   // ---------- Lịch sử hoàn tác riêng (vì các thao tác danh sách sửa DOM trực tiếp) ----------
   const path = n => { const p = []; while (n && n !== root) { p.unshift([...n.parentNode.childNodes].indexOf(n)); n = n.parentNode; } return p; };
@@ -363,6 +364,33 @@ function createEditor(root, hooks) {
     changed();
     hooks.openPage(pg.id, { focusTitle: true });
   }
+  // ---------- Khối mục lục (giống Notion): liệt kê H1–H3 của trang, tự cập nhật ----------
+  const headsOf = () => [...root.querySelectorAll('h1,h2,h3')].filter(h => h.textContent.trim());
+  function refreshToc() {
+    const boxes = root.querySelectorAll('.tocblk');
+    if (!boxes.length) return;
+    const hs = headsOf(), min = Math.min(...hs.map(h => +h.tagName[1]));
+    const inner = `<button class="tocx" tabindex="-1" title="${esc(_t('Xóa mục lục'))}">×</button>` + (hs.length
+      ? hs.map((h, i) => `<a class="l${+h.tagName[1] - min + 1}" data-h="${i}">${esc(h.textContent.trim())}</a>`).join('')
+      : `<span class="tocempty">${esc(_t('Chưa có tiêu đề nào. Gõ / → Tiêu đề để thêm, mục lục sẽ tự cập nhật.'))}</span>`);
+    boxes.forEach(b => { b.contentEditable = 'false'; if (b.innerHTML !== inner) b.innerHTML = inner; });
+  }
+  function insertToc() {
+    leaveEmptyLi();
+    const s = sel();
+    const top = s.rangeCount && inside(s.anchorNode) ? topOf(s.anchorNode) : null;
+    const box = document.createElement('div');
+    box.className = 'tocblk';
+    op(() => {
+      if (top && top.tagName === 'P' && !top.textContent.trim() && !hasMedia(top)) { top.before(box); return top; }
+      const p = document.createElement('p'); p.innerHTML = '<br>';
+      if (top) top.after(box, p); else root.append(box, p);
+      return p;
+    });
+    if (box.nextElementSibling) caretIn(box.nextElementSibling, 0);
+    refreshToc();
+  }
+
   function insertHr() {
     leaveEmptyLi();
     flushRec();
@@ -447,7 +475,8 @@ function createEditor(root, hooks) {
     { t: _t('Trang vẽ con'), d: _t('Tạo bảng vẽ nằm trong trang này'), kw: 'board draw whiteboard ve bang trang ve', i: 'board', run: () => insertSubpage('board') },
     { t: _t('Khối code'), d: _t('Gõ tắt: ``` rồi Enter'), kw: 'code pre ma lap trinh', i: 'code', run: () => setBlock('pre') },
     { t: _t('Trích dẫn'), d: _t('Gõ tắt: > và dấu cách'), kw: 'quote blockquote trich dan', i: 'quote', run: () => setBlock('blockquote') },
-    { t: _t('Đường kẻ ngang'), d: _t('Ngăn cách các phần'), kw: 'divider hr line duong ke', i: 'hr', run: insertHr }
+    { t: _t('Đường kẻ ngang'), d: _t('Ngăn cách các phần'), kw: 'divider hr line duong ke', i: 'hr', run: insertHr },
+    { t: _t('Mục lục'), d: _t('Danh sách các tiêu đề trong trang'), kw: 'toc table of contents outline muc luc', i: 'toc', run: insertToc }
   ];
   const menu = document.createElement('div');
   menu.className = 'slash';
@@ -621,6 +650,13 @@ function createEditor(root, hooks) {
       }
       const b = blockOf(s.anchorNode);
       if (b && /^(H1|H2|H3|BLOCKQUOTE|PRE)$/.test(b.tagName) && atStart(b)) { e.preventDefault(); setBlock('p'); return; }
+      // Backspace ở đầu dòng ngay sau khối mục lục: xóa khối đó
+      const t = topOf(s.anchorNode), prev = t && t.previousElementSibling;
+      if (prev && prev.classList.contains('tocblk') && atStart(t)) { e.preventDefault(); op(() => prev.remove()); return; }
+    }
+    if (k === 'Delete' && !c && s.isCollapsed) {
+      const t = topOf(s.anchorNode), next = t && t.nextElementSibling;
+      if (next && next.classList.contains('tocblk') && atEnd(t)) { e.preventDefault(); op(() => next.remove()); return; }
     }
   });
   function atEnd(container) {
@@ -675,6 +711,10 @@ function createEditor(root, hooks) {
   });
 
   root.addEventListener('click', e => {
+    const tx = e.target.closest('.tocblk .tocx');
+    if (tx) { e.preventDefault(); const box = tx.closest('.tocblk'); op(() => box.remove()); return; }
+    const tl = e.target.closest('.tocblk a[data-h]');
+    if (tl) { e.preventDefault(); const h = headsOf()[+tl.dataset.h]; if (h) (hooks.jumpTo ? hooks.jumpTo(h) : h.scrollIntoView({ behavior: 'smooth' })); return; }
     const pl = e.target.closest('.pagelink');
     if (pl) { e.preventDefault(); if (!pl.classList.contains('dead')) hooks.openPage(pl.dataset.page); return; }
     const a = e.target.closest('a[href]');
@@ -714,7 +754,7 @@ function createEditor(root, hooks) {
   });
   root.addEventListener('blur', () => { setTimeout(updatePh); closeSlash(); });
 
-  function changed() { updatePh(); hooks.onChange(); }
+  function changed() { refreshToc(); updatePh(); hooks.onChange(); }
 
   function state() {
     const s = sel();
@@ -746,13 +786,14 @@ function createEditor(root, hooks) {
         });
       }
       this.refreshLinks();
+      refreshToc();
       H.stack = [{ html: root.innerHTML, sel: null }];
       H.i = 0;
       clearTimeout(H.timer); H.timer = null;
       lastRange = null;
       updatePh();
     },
-    html() { return root.innerHTML.replace(/ class="sel"/g, ''); },
+    html() { return root.innerHTML.replace(/ class="sel"/g, '').replace(/<button class="tocx"[^>]*>×<\/button>/g, ''); },
     text() { return root.innerText; },
     focusStart() { root.focus(); const f = root.firstElementChild; if (f) caretIn(f, 0); },
     exec(cmd) {

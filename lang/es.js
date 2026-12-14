@@ -72,6 +72,7 @@ I18N_DICT.es = {
   'Căn đều hai bên (Ctrl+J)': 'Justificar (Ctrl+J)', 'Liên kết (Ctrl+K)': 'Enlace (Ctrl+K)', 'Chèn ảnh (hoặc dán Ctrl+V)': 'Insertar imagen (o pegar con Ctrl+V)', 'Chèn bảng': 'Insertar tabla', 'Tạo trang con': 'Crear subpágina',
   'Xóa định dạng': 'Quitar formato', 'Bảng vẽ không tên': 'Pizarra sin título', 'Bật/tắt hàng tiêu đề': 'Activar/desactivar fila de encabezado', 'Xóa hàng đang chọn': 'Eliminar la fila actual', 'Xóa cột đang chọn': 'Eliminar la columna actual',
   'Mục lục': 'Índice', 'Thu gọn mục lục': 'Contraer el índice', 'Ghim mục lục bên phải': 'Fijar el índice a la derecha', 'Mục lục bên phải (Ctrl+Shift+L)': 'Índice a la derecha (Ctrl+Shift+L)',
+  'Xóa mục lục': 'Quitar el índice', 'Chưa có tiêu đề nào. Gõ / → Tiêu đề để thêm, mục lục sẽ tự cập nhật.': 'Aún no hay títulos. Escribe / → Título para añadir uno; el índice se actualiza solo.', 'Danh sách các tiêu đề trong trang': 'Lista de los títulos de esta página',
   'Xóa cả bảng': 'Eliminar la tabla', 'Xóa ảnh': 'Eliminar imagen'
 };
 
@@ -132,7 +133,10 @@ I18N_HELP.es = [
   <li>Al pegar desde Word o una web, agnote limpia el formato sobrante y conserva títulos, listas, tablas y alineación.</li>
 </ul>
 <h4>Índice</h4>
-<p>Cuando una página tiene 2 o más títulos, aparece un <b>Índice</b> a la derecha. Haz clic en un título para saltar a él; el título que estás leyendo se resalta. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> (o el botón de lista de arriba) cambia entre un panel fijo y unas marcas pequeñas en el borde derecho, que se abren al pasar el ratón.</p>
+<ul>
+  <li>Escribe <kbd>/</kbd> → <b>Índice</b> para insertar un bloque de índice en el cursor. Muestra los títulos de la página y se actualiza al editarlos. Haz clic en una línea para saltar allí. Pasa el ratón por el bloque y pulsa × (o <kbd>Retroceso</kbd> en la línea de debajo) para quitarlo.</li>
+  <li>Las páginas con 2 o más títulos muestran unas marcas pequeñas en el borde derecho; pasa el ratón para ver los títulos, con el que estás leyendo resaltado. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> (o el botón de lista de arriba) fija esta lista como panel a la derecha.</li>
+</ul>
 <h4>Tablas</h4>
 <ul>
   <li>Inserta con <kbd>/</kbd> → Tabla, o con el botón de tabla de la barra de herramientas.</li>

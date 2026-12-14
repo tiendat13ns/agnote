@@ -139,6 +139,16 @@ select{height:32px;border:1px solid var(--line);border-radius:7px;background:var
 #editor pre{font:14px/1.6 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:8px 0;tab-size:4}
 #editor blockquote{margin:8px 0;padding:2px 0 2px 16px;border-left:3px solid var(--acc);color:var(--mut)}
 #editor hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+#editor .tocblk{position:relative;white-space:normal;margin:10px 0 10px -8px;padding:6px 36px 6px 0;border-radius:8px;user-select:none;cursor:default}
+#editor .tocblk:hover{background:var(--hov)}
+#editor .tocblk a{display:block;width:fit-content;max-width:100%;padding:2px 8px;border-radius:5px;color:var(--mut);text-decoration:underline;text-decoration-color:color-mix(in oklab,var(--mut) 40%,transparent);text-underline-offset:3px;font-size:15px;line-height:1.6;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#editor .tocblk a:hover{color:var(--acc);text-decoration-color:var(--acc)}
+#editor .tocblk a.l2{margin-left:22px}
+#editor .tocblk a.l3{margin-left:44px}
+#editor .tocblk .tocempty{display:block;padding:2px 8px;color:var(--mut);font-size:14px}
+#editor .tocblk .tocx{position:absolute;top:6px;right:6px;width:24px;height:24px;padding:0;border-radius:6px;color:var(--mut);font-size:16px;line-height:1;opacity:0}
+#editor .tocblk:hover .tocx{opacity:1}
+#editor .tocblk .tocx:hover{background:var(--line);color:var(--ink)}
 #editor img{max-width:100%;border-radius:6px;vertical-align:bottom;cursor:default}
 #editor img.sel{outline:none}
 #imgbox{position:fixed;z-index:14;pointer-events:none;box-shadow:0 0 0 2px var(--acc);border-radius:6px}

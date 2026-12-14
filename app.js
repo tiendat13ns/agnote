@@ -168,7 +168,8 @@ const ed = createEditor($('#editor'), {
   newSubpage: async type => { if (!cur) return null; const m = await newPage(cur.id, { go: false, type }); return { id: m.id, title: '' }; },
   pickImage,
   ask,
-  pageTitle: id => (pages[id] ? pages[id].title || '' : null)
+  pageTitle: id => (pages[id] ? pages[id].title || '' : null),
+  jumpTo: h => jumpTo(h)
 });
 
 const bd = createBoard($('#boardView'), {
@@ -239,7 +240,7 @@ function updateWords() {
 // dock: khung ghim cố định (khi đủ chỗ); mini: cột vạch nhỏ ở mép phải, rê chuột vào mới bung ra.
 const toc = $('#toc'), tocBtn = $('#tocBtn');
 let tocHeads = [], tocOn = -1;
-const tocDock = () => ls.get('toc', true);
+const tocDock = () => ls.get('toc', false);   // mặc định chỉ hiện vạch nhỏ như Notion; Ctrl+Shift+L để ghim
 function renderToc() {
   tocHeads = cur && !isBoard() ? [...$('#editor').querySelectorAll('h1,h2,h3')].filter(h => h.textContent.trim()) : [];
   const show = tocHeads.length >= 2;
@@ -279,8 +280,8 @@ function trackToc() {
   const it = toc.querySelector('.items a.on');
   if (it) { const box = it.parentElement; if (it.offsetTop < box.scrollTop || it.offsetTop + it.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = it.offsetTop - box.clientHeight / 2; }
 }
-function jumpToc(i) {
-  const h = tocHeads[i];
+const jumpToc = i => jumpTo(tocHeads[i]);
+function jumpTo(h) {
   if (!h || !h.isConnected) return;
   scroller.scrollTo({ top: scroller.scrollTop + h.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 28, behavior: 'smooth' });
 }
@@ -688,6 +689,7 @@ function pickImage() {
 
 // ---------- Xuất file ----------
 const EXPORT_CSS = `body{font:16px/1.7 "Segoe UI",system-ui,sans-serif;color:#2b2236;max-width:780px;margin:40px auto;padding:0 32px;white-space:pre-wrap;tab-size:4}
+.tocblk{white-space:normal;margin:10px 0;padding:8px 12px;background:#f6f3fa;border-radius:8px}.tocblk a{display:block;color:#5b5368;padding:2px 0;text-decoration:none}.tocblk .l2{padding-left:18px}.tocblk .l3{padding-left:36px}
 h1,h2,h3{color:#1c1427;line-height:1.25}h1.title{font-size:34px;margin:0 0 18px}p{margin:2px 0}
 ul,ol{margin:2px 0;padding-left:26px;text-align:left}li{margin:1px 0}ul:not(.todo){list-style:none}ul:not(.todo)>li{position:relative}ul:not(.todo)>li::before{content:"–";position:absolute;left:-20px;width:16px;text-align:center}ul:not(.todo)>li:is([style*="center"],[style*="right"])::before{position:static;display:inline-block;width:auto;margin-right:.45em}ol>li:is([style*="center"],[style*="right"]){list-style-position:inside}
 ol ol{list-style:lower-alpha}ol ol ol{list-style:lower-roman}ul.todo{list-style:none;padding-left:4px}ul.todo>li{position:relative;padding-left:28px}
@@ -729,6 +731,7 @@ function toMarkdown(root) {
     else if (t === 'PRE') out.push('```', b.innerText.replace(/\n$/, ''), '```', '');
     else if (t === 'BLOCKQUOTE') out.push(inl(b).trim().split('\n').map(l => '> ' + l).join('\n'), '');
     else if (t === 'HR') out.push('---', '');
+    else if (b.classList.contains('tocblk')) { const a = [...b.querySelectorAll('a')]; if (a.length) out.push(...a.map(x => '  '.repeat(+x.className.slice(1) - 1) + '- ' + x.textContent), ''); }
     else if (t === 'TABLE') {
       const rows = [...b.querySelectorAll('tr')].map(r => [...r.children].map(c => inl(c).replace(/\|/g, '\\|').replace(/\n/g, ' ').trim()));
       if (rows.length) out.push('| ' + rows[0].join(' | ') + ' |', '|' + rows[0].map(() => ' --- ').join('|') + '|', ...rows.slice(1).map(r => '| ' + r.join(' | ') + ' |'), '');

@@ -45,7 +45,10 @@ I18N_HELP.vi = [
   <li>Dán từ Word hay trang web: agnote tự dọn định dạng thừa, giữ lại tiêu đề, danh sách, bảng, căn lề.</li>
 </ul>
 <h4>Mục lục</h4>
-<p>Trang có từ 2 tiêu đề trở lên sẽ hiện <b>Mục lục</b> ở bên phải. Bấm vào một tiêu đề để nhảy tới đó; tiêu đề đang đọc được tô màu. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> (hoặc nút danh sách ở góc trên) để chuyển giữa khung ghim cố định và các vạch nhỏ ở mép phải, rê chuột vào mới mở ra.</p>
+<ul>
+  <li>Gõ <kbd>/</kbd> → <b>Mục lục</b> để chèn khối mục lục vào chỗ con trỏ. Khối liệt kê các tiêu đề trong trang, tự cập nhật khi bạn sửa tiêu đề. Bấm một dòng để nhảy tới đó. Rê chuột vào khối rồi bấm × (hoặc <kbd>Backspace</kbd> ở dòng ngay dưới) để xóa.</li>
+  <li>Trang có từ 2 tiêu đề trở lên sẽ có các vạch nhỏ ở mép phải; rê chuột vào để xem danh sách tiêu đề, tiêu đề đang đọc được tô màu. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> (hoặc nút danh sách ở góc trên) để ghim danh sách này thành khung cố định bên phải.</li>
+</ul>
 <h4>Bảng</h4>
 <ul>
   <li>Chèn bằng <kbd>/</kbd> → Bảng, hoặc nút bảng trên thanh công cụ.</li>
