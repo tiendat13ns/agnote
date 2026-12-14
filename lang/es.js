@@ -210,7 +210,7 @@ I18N_HELP.es = [
 <h4>Calendario</h4>
 <ul>
   <li>Cambia entre <b>Día / Semana / Mes</b> arriba. Pulsa un día del calendario para verlo, doble clic para abrir solo ese día.</li>
-  <li>Un punto de color bajo un día indica que tiene tareas; un punto tenue, una tarea hecha.</li>
+  <li>El número pequeño en la esquina de un día indica cuántas tareas quedan pendientes (9+ si hay más de 9); una ✓ tenue indica que todo ese día está hecho.</li>
   <li>El interruptor <b>Calendario lunar</b> muestra / oculta las fechas lunares. Los días 1 y 15 se colorean, las fiestas llevan un subrayado de puntos y los festivos tienen el número en rojo. Pasa el ratón sobre un día para ver los detalles.</li>
   <li>Atajos: <kbd>←</kbd> <kbd>→</kbd> atrás / adelante, <kbd>T</kbd> hoy, <kbd>N</kbd> nueva tarea.</li>
 </ul>` },

@@ -152,9 +152,11 @@ function createTasks(host, hooks) {
     for (let i = 0; i < 42; i++) {
       const d = add(start, i), k = key(d), ts = onDay(k), lu = Lunar.info(d);
       const cls = ['tk-cell', d.getMonth() !== mview.getMonth() && 'out', k === today && 'today', k === sel && 'sel', inR.has(k) && 'rng', lu.off && 'off', lu.holiday && 'hol', (lu.d === 1 || lu.d === 15) && 'l1'].filter(Boolean).join(' ');
-      const dots = ts.slice(0, 4).map(t => `<i class="${t.done ? 'd' : ''}" style="--c:${colorOf(t.color)}"></i>`).join('');
+      // Số việc chưa xong ở góc ô (bao nhiêu việc cũng gọn); xong hết thì chỉ còn dấu ✓ mờ
+      const left = ts.filter(t => !t.done).length;
+      const cnt = !ts.length ? '' : left ? `<span class="tk-cnt">${left > 9 ? '9+' : left}</span>` : '<span class="tk-cnt ok">✓</span>';
       const tip = `${F.full(d)}${showLunar ? '\n' + _t('Âm lịch {x}', { x: lu.full }) : ''}${lu.holiday ? '\n' + lu.holiday : ''}${ts.length ? '\n' + _t('{a} việc chưa xong / {b}', { a: ts.filter(t => !t.done).length, b: ts.length }) : ''}`;
-      g += `<button class="${cls}" data-day="${k}" title="${esc(tip)}"><span class="n">${d.getDate()}</span><span class="lu">${lu.label}</span><span class="tk-dots">${dots}</span></button>`;
+      g += `<button class="${cls}" data-day="${k}" title="${esc(tip)}"><span class="n">${d.getDate()}</span><span class="lu">${lu.label}</span>${cnt}</button>`;
     }
     grid.innerHTML = g;
     // Tóm tắt
@@ -274,7 +276,7 @@ function createTasks(host, hooks) {
       if (k === 'mprev' || k === 'mnext') { mview = new Date(mview.getFullYear(), mview.getMonth() + (k === 'mnext' ? 1 : -1), 1); render(); }
       else if (k === 'prev' || k === 'next') shift(k === 'next' ? 1 : -1);
       else if (k === 'today') select(today);
-      else if (k === 'lunar') { showLunar = !showLunar; localStorage.setItem('np_lunar', showLunar ? '1' : '0'); render(); }
+      else if (k === 'lunar') { showLunar = !showLunar; localStorage.setItem('np_lunar', showLunar ? '1' : '0'); render(); count(); }
       return;
     }
     const m = e.target.closest('[data-m]');

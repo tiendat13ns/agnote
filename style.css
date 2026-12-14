@@ -351,7 +351,7 @@ body:has(#imgbox.drag){cursor:nwse-resize}
 .tk-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
 .tk-grid .dw{font-size:12px;color:var(--mut);text-align:center;padding:4px 0;font-weight:600}
 .tk-grid .dw:last-of-type{color:#e5484d}
-.tk-cell{height:auto;aspect-ratio:1/1.02;min-height:50px;flex-direction:column;gap:1px;padding:6px 0 4px;border-radius:10px;font-size:15px;justify-content:flex-start;color:var(--ink);font-variant-numeric:tabular-nums}
+.tk-cell{height:58px;flex-direction:column;gap:1px;padding:6px 0 4px;border-radius:10px;font-size:15px;justify-content:flex-start;color:var(--ink);font-variant-numeric:tabular-nums}
 .tk-cell .n{line-height:1.2;font-weight:500}
 .tk-cell .lu{font-size:10.5px;line-height:1.2;color:var(--mut)}
 .tk-cell.l1 .lu{color:var(--acc);font-weight:700}
@@ -364,10 +364,11 @@ body:has(#imgbox.drag){cursor:nwse-resize}
 .tk-cell.sel{background:var(--acc);color:var(--acc-ink);opacity:1}
 .tk-cell.sel .n{color:var(--acc-ink)!important;font-weight:700}
 .tk-cell.sel:hover{background:var(--acc-dark)}
-.tk-dots{display:flex;gap:3px;height:5px;margin-top:auto}
-.tk-dots i{width:5px;height:5px;border-radius:50%;background:var(--c)}
-.tk-dots i.d{opacity:.3}
-.tk-cell.sel .tk-dots i{background:var(--acc-ink)}
+.tk-cnt{margin-top:auto;min-width:18px;height:14px;padding:0 5px;border-radius:7px;display:grid;place-items:center;font-size:10px;font-weight:700;line-height:1;
+  background:color-mix(in oklab,var(--acc) 18%,transparent);color:var(--acc);font-variant-numeric:tabular-nums}
+.tk-cnt.ok{background:none;color:var(--mut);opacity:.75}
+.tk-cell.sel .tk-cnt{background:color-mix(in oklab,var(--acc-ink) 28%,transparent);color:var(--acc-ink)}
+.tk-cell.sel .tk-cnt.ok{background:none}
 .tk-cell.drop,.tk-day.drop{outline:2px dashed var(--acc);outline-offset:-2px;background:var(--accs)}
 .tk-sum{margin-top:6px;padding:12px 6px 0;border-top:1px solid var(--line);font-size:13px;color:var(--mut);display:grid;gap:5px}
 .tk-sum b{color:var(--strong)}
@@ -450,7 +451,7 @@ body:has(#imgbox.drag){cursor:nwse-resize}
 .tk-tog.on .sw{background:var(--acc)}
 .tk-tog.on .sw::after{transform:translateX(12px)}
 .nolunar .tk-cell .lu,.nolunar .tk-mlunar,.nolunar .tk-dh .lu{display:none}
-.nolunar .tk-cell{aspect-ratio:auto;min-height:46px}
+.nolunar .tk-cell{height:48px}
 
 /* Hướng dẫn sử dụng */
 #helpBtn{justify-content:flex-start;color:var(--mut);flex:none;height:32px}
@@ -474,11 +475,11 @@ body:has(#imgbox.drag){cursor:nwse-resize}
 .hbody code{font:.9em var(--mono);background:var(--hov);border-radius:4px;padding:1px 5px;color:var(--strong)}
 
 /* ---------- Thẻ "Hôm nay" ở thanh bên ---------- */
-.today{flex:none;display:flex;flex-direction:column;align-items:stretch;gap:2px;height:auto;padding:11px 12px 12px;margin:2px 0 4px;border-radius:12px;text-align:left;white-space:normal;color:var(--ink);
+.td-card{flex:none;display:flex;flex-direction:column;align-items:stretch;gap:2px;height:auto;padding:11px 12px 12px;margin:2px 0 4px;border-radius:12px;text-align:left;white-space:normal;color:var(--ink);
   background:linear-gradient(135deg,color-mix(in oklab,var(--acc) 15%,var(--page)),color-mix(in oklab,var(--acc) 5%,var(--page)));
   box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--acc) 20%,var(--line)),0 1px 3px rgba(0,0,0,.05)}
-.today:hover{background:linear-gradient(135deg,color-mix(in oklab,var(--acc) 20%,var(--page)),color-mix(in oklab,var(--acc) 8%,var(--page)));box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--acc) 35%,var(--line)),0 4px 14px color-mix(in oklab,var(--acc) 14%,transparent)}
-.today:active{scale:.98}
+.td-card:hover{background:linear-gradient(135deg,color-mix(in oklab,var(--acc) 20%,var(--page)),color-mix(in oklab,var(--acc) 8%,var(--page)));box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--acc) 35%,var(--line)),0 4px 14px color-mix(in oklab,var(--acc) 14%,transparent)}
+.td-card:active{scale:.98}
 .td-hi{font-size:15px;font-weight:700;color:var(--strong);letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .td-date{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--mut)}
 .td-lu{font-size:11px;font-weight:600;color:var(--acc);background:color-mix(in oklab,var(--acc) 12%,transparent);border-radius:5px;padding:0 6px;line-height:18px}
