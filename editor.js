@@ -487,7 +487,7 @@ function createEditor(root, hooks) {
     slash = { node, off, idx: 0, items: CMDS };
     renderSlash();
   }
-  function closeSlash() { slash = null; menu.hidden = true; }
+  function closeSlash() { slash = null; Motion.leave(menu, { y: menu.dataset.dir === 'up' ? 6 : -6, scale: 0.97, duration: 110 }); menu.hidden = true; }
   function slashQuery() {
     const s = sel();
     if (!slash || !s.isCollapsed || s.anchorNode !== slash.node || s.anchorOffset <= slash.off || slash.node.data[slash.off] !== '/') return null;
@@ -510,6 +510,7 @@ function createEditor(root, hooks) {
     menu.innerHTML = slash.items.length
       ? slash.items.map((c, i) => `<button class="${i === slash.idx ? 'on' : ''}" data-k="${i}" tabindex="-1"><span class="ic">${icon(c.i)}</span><span><b>${c.t}</b><small>${c.d}</small></span></button>`).join('')
       : `<p class="none">${_t('Không tìm thấy lệnh')}</p>`;
+    const opening = menu.hidden;
     menu.hidden = false;
     const r = sel().getRangeAt(0).getBoundingClientRect();
     const h = menu.offsetHeight, w = menu.offsetWidth;
@@ -517,6 +518,11 @@ function createEditor(root, hooks) {
     if (top + h > innerHeight - 8) top = Math.max(8, r.top - h - 6);
     menu.style.top = top + 'px';
     menu.style.left = Math.min(r.left, innerWidth - w - 8) + 'px';
+    if (opening) {   // mọc ra từ chỗ con trỏ
+      const up = top < r.top;
+      menu.dataset.dir = up ? 'up' : 'down';
+      Motion.enter(menu, { y: up ? 6 : -6, scale: 0.97, origin: `left ${up ? 'bottom' : 'top'}` });
+    }
     menu.querySelector('.on')?.scrollIntoView({ block: 'nearest' });
   }
   function runSlash(i) {

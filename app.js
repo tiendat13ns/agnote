@@ -101,10 +101,13 @@ function ask({ msg, html = '', buttons = [[_t('Hủy'), null], [_t('Đồng ý')
     mBody.innerHTML = html;
     mBtns.innerHTML = buttons.map((b, i) => `<button data-k="${i}" class="${b[2] || ''}">${esc(b[0])}</button>`).join('');
     modal.hidden = false;
+    Motion.enter(modal, { y: 0, scale: 1, duration: 200 });
+    Motion.enter(modal.querySelector('.box'), { y: 10, scale: 0.96, duration: 260, fade: false });
     (mBody.querySelector('input') || mBtns.lastElementChild).focus();
     const done = v => {
       const f = {};
       mBody.querySelectorAll('input[name]').forEach(i => (f[i.name] = i.value));
+      Motion.leave(modal, { inner: '.box', y: 6, scale: 0.97, duration: 150 });
       modal.hidden = true;
       document.removeEventListener('keydown', key, true);
       res(v == null ? null : { v, f });
@@ -134,15 +137,32 @@ function showPop(anchor, html, { up = false, align = 'left', onClose } = {}) {
   pop.style.left = Math.max(8, Math.min(left, innerWidth - w - 8)) + 'px';
   pop.style.top = top + 'px';
   popClose = onClose || null;
+  // Mọc ra từ phía nút đã bấm: ở dưới nút thì trượt xuống, ở trên thì trượt lên
+  const above = top + h <= r.top + 1;
+  pop.dataset.dir = above ? 'up' : 'down';
+  Motion.enter(pop, { y: above ? 6 : -6, scale: 0.96, origin: `${align === 'right' ? 'right' : 'left'} ${above ? 'bottom' : 'top'}` });
 }
-function hidePop() { if (!pop.hidden) { pop.hidden = true; pop.innerHTML = ''; popClose?.(); popClose = null; } }
+function hidePop() {
+  if (pop.hidden) return;
+  Motion.leave(pop, { y: pop.dataset.dir === 'up' ? 6 : -6, scale: 0.96 });
+  pop.hidden = true; pop.innerHTML = ''; popClose?.(); popClose = null;
+}
 document.addEventListener('mousedown', e => { if (!pop.hidden && !pop.contains(e.target) && !e.target.closest('[data-pop],#themeBtn,#more,.ra')) hidePop(); }, true);
 function menu(anchor, items, opt) {
   showPop(anchor, `<div class="menu">${items.map((it, i) => (it === '-' ? '<div class="sep"></div>' : `<button data-k="${i}" class="${it.danger ? 'dz' : ''}">${icon(it.i)}${esc(it.t)}</button>`)).join('')}</div>`, opt);
   pop.onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; hidePop(); items[b.dataset.k].run(); };
 }
 let toastT;
-function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => (t.hidden = true), 2200); }
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  if (t.hidden) { t.hidden = false; Motion.enter(t, { y: 14, scale: 0.96, duration: 260 }); }
+  else Motion.pop(t);
+  clearTimeout(toastT);
+  toastT = setTimeout(() => { Motion.leave(t, { y: 14, scale: 0.96, duration: 200 }); t.hidden = true; }, 2600);
+}
+// Đổi khung chính (trang, bảng vẽ, việc cần làm, màn hình trống): hiện dần lên, trượt rất nhẹ
+const showView = el => Motion.enter(el, { y: 8, scale: 1, duration: 240 });
 
 // ---------- Dữ liệu trang ----------
 let pages = {};
@@ -193,7 +213,7 @@ async function openTasks() {
   cur = null;
   scroller.hidden = boardWrap.hidden = $('#empty').hidden = true;
   $('#toolbar').hidden = $('#acts').hidden = true;
-  tasksWrap.hidden = false;
+  if (tasksWrap.hidden) { tasksWrap.hidden = false; showView(tasksWrap); }
   $('#tasksBtn').classList.add('on');
   $('#crumbs').innerHTML = `<span class="crumb-static">${_t('Việc cần làm')}</span>`;
   setStatus('');
@@ -283,7 +303,7 @@ function trackToc() {
 const jumpToc = i => jumpTo(tocHeads[i]);
 function jumpTo(h) {
   if (!h || !h.isConnected) return;
-  scroller.scrollTo({ top: scroller.scrollTop + h.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 28, behavior: 'smooth' });
+  scroller.scrollTo({ top: scroller.scrollTop + h.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 28, behavior: Motion.reduced() ? 'auto' : 'smooth' });
 }
 const toggleToc = () => { ls.set('toc', !tocDock()); layoutToc(); };
 toc.addEventListener('click', e => {
@@ -323,6 +343,7 @@ async function open(id, o = {}) {
   $('#copyImg').hidden = !board;
   titleEl.value = bTitle.value = cur.title || '';
   if (board) bd.load(data.content); else ed.load(data.content);
+  showView(board ? boardWrap : $('.docwrap'));
   ancestors(cur).forEach(a => expanded.add(a.id));
   saveExp();
   renderNav();
@@ -345,7 +366,7 @@ function showEmpty() {
   boardWrap.hidden = true;
   $('#toolbar').hidden = true;
   $('#acts').hidden = true;
-  $('#empty').hidden = false;
+  if ($('#empty').hidden) { $('#empty').hidden = false; showView($('#empty .hero')); }
   $('#crumbs').innerHTML = '';
   setStatus('');
   hideBars();
@@ -480,7 +501,7 @@ nav.addEventListener('click', e => {
   const act = e.target.closest('[data-act]')?.dataset.act;
   if (!act && (e.ctrlKey || e.metaKey || e.shiftKey)) { e.preventDefault(); pickClick(id, e); return; }
   if (!act) clearPick();
-  if (act === 'tog') { expanded.has(id) ? expanded.delete(id) : expanded.add(id); saveExp(); renderNav(); }
+  if (act === 'tog') toggleBranch(id);
   else if (act === 'add') newPage(id);
   else if (act === 'more') pageMenu(id, e.target.closest('[data-act]'));
   else if (id !== cur?.id) open(id);
@@ -499,6 +520,22 @@ nav.addEventListener('contextmenu', e => {
   clearPick();
   pageMenu(r.dataset.id, at);
 });
+
+// Mở/đóng nhánh: mũi tên xoay theo, các trang con hiện lần lượt
+function toggleBranch(id) {
+  const open = !expanded.has(id);
+  open ? expanded.add(id) : expanded.delete(id);
+  saveExp();
+  renderNav();
+  const r = nav.querySelector(`.row[draggable][data-id="${id}"]`);
+  if (!r) return;
+  const tw = r.querySelector('.tw svg');
+  if (tw && !Motion.reduced()) tw.animate([{ rotate: open ? '-90deg' : '90deg' }, { rotate: '0deg' }], { duration: 220, easing: Motion.EASE });
+  if (!open) return;
+  const ids = new Set(descendants(id).slice(1)), rows = [];
+  for (let n = r.nextElementSibling; n && ids.has(n.dataset.id); n = n.nextElementSibling) rows.push(n);
+  Motion.stagger(rows);
+}
 
 // Kéo thả để sắp xếp: thả ở mép trên/dưới = đặt trước/sau, thả ở giữa = thành trang con
 let dragId = null;
@@ -831,12 +868,13 @@ function openHelp(tab) {
   ask({ msg: _t('Hướng dẫn sử dụng agnote'), html: '<div class="help"><nav class="hnav"></nav><div class="hbody"></div></div>', buttons: [[_t('Đóng'), null, 'primary']] })
     .then(() => { box.classList.remove('wide'); mBody.onclick = null; });
   render();
-  mBody.onclick = e => { const b = e.target.closest('[data-h]'); if (b) { helpTab = b.dataset.h; render(); } };
+  mBody.onclick = e => { const b = e.target.closest('[data-h]'); if (b && b.dataset.h !== helpTab) { helpTab = b.dataset.h; render(); Motion.enter(mBody.querySelector('.hbody'), { y: 6, scale: 1, duration: 200 }); } };
 }
 $('#helpBtn').onclick = () => openHelp();
 
 // ---------- Thanh bên: thu gọn, đổi độ rộng ----------
-function setCollapsed(v) {
+function setCollapsed(v, anim = true) {
+  $('#app').classList.toggle('anim', anim && !Motion.reduced());
   $('#app').classList.toggle('collapsed', v);
   $('#expand').hidden = !v;
   ls.set('collapsed', v);
@@ -847,6 +885,7 @@ const resizer = $('#resizer');
 resizer.addEventListener('pointerdown', e => {
   resizer.setPointerCapture(e.pointerId);
   resizer.classList.add('on');
+  $('#app').classList.remove('anim');
   const move = ev => { const w = Math.max(200, Math.min(440, ev.clientX)); document.documentElement.style.setProperty('--sw', w + 'px'); };
   const up = () => { resizer.classList.remove('on'); resizer.removeEventListener('pointermove', move); ls.set('sw', getComputedStyle(document.documentElement).getPropertyValue('--sw').trim()); };
   resizer.addEventListener('pointermove', move);
@@ -911,7 +950,7 @@ const WELCOME = I18N_WELCOME[I18N.lang] || I18N_WELCOME.vi;
   Theme.init(s.theme);
   const sw = ls.get('sw', null);
   if (sw) document.documentElement.style.setProperty('--sw', sw);
-  setCollapsed(ls.get('collapsed', false));
+  setCollapsed(ls.get('collapsed', false), false);
   for (const m of await db.list()) pages[m.id] = m;
   Profile.load(s.profile);
   // Lần đầu mở app (chưa có hồ sơ): màn hình chào, nhập tên, chọn giao diện

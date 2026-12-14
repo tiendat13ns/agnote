@@ -210,9 +210,11 @@ function createTasks(host, hooks) {
 
   // ---------- Thao tác ----------
   function select(k, { keepMonth = false } = {}) {
+    const moved = k !== sel && !(mode !== 'day' && range().includes(k));
     sel = k;
     if (!keepMonth) mview = parse(k.slice(0, 8) + '01');
     render();
+    if (moved) fadeList();
   }
   function shift(dir) {
     const d = parse(sel);
@@ -221,7 +223,9 @@ function createTasks(host, hooks) {
     const m = new Date(d.getFullYear(), d.getMonth() + dir, 1);
     select(m.getFullYear() === new Date().getFullYear() && m.getMonth() === new Date().getMonth() ? today : key(m));
   }
-  function setMode(m) { mode = m; localStorage.setItem('np_tmode', m); render(); }
+  // Đổi chế độ / ngày: danh sách hiện dần lên thay vì đổi cái rụp
+  const fadeList = () => Motion.enter(list, { y: 6, scale: 1, duration: 200 });
+  function setMode(m) { if (m === mode) return; mode = m; localStorage.setItem('np_tmode', m); render(); fadeList(); }
   function addTask() {
     const raw = addIn.value;
     if (!raw.trim()) return;
@@ -256,7 +260,11 @@ function createTasks(host, hooks) {
   function toggleOpen(id) {
     openId = openId === id ? null : id;
     render();
-    if (openId) { const i = list.querySelector('.tk-e-title'); i.focus(); i.select(); }
+    if (openId) {
+      const box = list.querySelector('.tk-edit');
+      Motion.enter(box, { y: -6, scale: 0.98, origin: 'top', duration: 220 });
+      const i = box.querySelector('.tk-e-title'); i.focus(); i.select();
+    }
   }
 
   host.addEventListener('click', e => {
@@ -277,7 +285,11 @@ function createTasks(host, hooks) {
     if (pick) { sel = pick.dataset.pick; render(); addIn.focus(); return; }
     const row = e.target.closest('.tk-row');
     if (row) {
-      if (e.target.closest('.tk-chk')) { const t = byId(row.dataset.id); update(t.id, { done: !t.done, doneAt: t.done ? null : Date.now() }); }
+      if (e.target.closest('.tk-chk')) {
+        const t = byId(row.dataset.id);
+        update(t.id, { done: !t.done, doneAt: t.done ? null : Date.now() });
+        if (t.done) Motion.pop(list.querySelector(`.tk-row[data-id="${t.id}"] .tk-chk`));
+      }
       else toggleOpen(row.dataset.id);
       return;
     }

@@ -99,12 +99,23 @@ const Theme = (() => {
     root.dataset.mode = dark ? 'dark' : 'light';
     window.store?.setTitleBar?.({ color: p.card, symbolColor: p.foreground });
   }
-  mq.addEventListener('change', () => cfg.mode === 'system' && apply());
+  // Đổi sáng ↔ tối: chụp màn hình cũ rồi hòa dần sang màu mới (tránh chớp sáng đột ngột)
+  const smooth = () => {
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden) return apply();
+    document.startViewTransition(apply);
+  };
+  const isDark = c => c.mode === 'dark' || (c.mode === 'system' && mq.matches);
+  mq.addEventListener('change', () => cfg.mode === 'system' && smooth());
 
   return {
     PRESETS, DEFAULT, isHex,
     get cfg() { return cfg; },
     init(c) { cfg = { ...cfg, ...(c || {}) }; apply(); },
-    set(c) { cfg = { ...cfg, ...c }; apply(); window.store?.setSettings?.({ theme: cfg }); }
+    set(c) {
+      const before = isDark(cfg);
+      cfg = { ...cfg, ...c };
+      (isDark(cfg) !== before || c.soft !== undefined ? smooth : apply)();
+      window.store?.setSettings?.({ theme: cfg });
+    }
   };
 })();
