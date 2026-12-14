@@ -1055,6 +1055,7 @@ const WELCOME = I18N_WELCOME[I18N.lang] || I18N_WELCOME.vi;
 // ---------- Khởi động ----------
 (async () => {
   const s = await db.getSettings().catch(() => ({}));
+  if (!s.profile) Theme.overrideBar(Profile.OB_BAR);
   Theme.init(s.theme);
   const sw = ls.get('sw', null);
   if (sw) document.documentElement.style.setProperty('--sw', sw);

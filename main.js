@@ -40,6 +40,8 @@ let win;
 function createWindow() {
   const b = { width: 1280, height: 820, ...readJson(BOUNDS, {}) };
   const icon = path.join(__dirname, 'agnote.png');
+  // Lần đầu (chưa có hồ sơ) app mở bằng màn hình chào nền tối → thanh tiêu đề tối luôn từ đầu, khỏi chớp trắng
+  const first = !readJson(SETTINGS, {}).profile;
   win = new BrowserWindow({
     x: b.x, y: b.y, width: b.width, height: b.height,
     minWidth: 780, minHeight: 520,
@@ -47,7 +49,7 @@ function createWindow() {
     icon: fs.existsSync(icon) ? icon : undefined,
     backgroundColor: '#1d1726',
     titleBarStyle: 'hidden',
-    titleBarOverlay: { color: '#fdfcfe', symbolColor: '#3b2f4d', height: 40 },
+    titleBarOverlay: first ? { color: '#0e0918', symbolColor: '#f1ecf8', height: 40 } : { color: '#fdfcfe', symbolColor: '#3b2f4d', height: 40 },
     show: false,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),

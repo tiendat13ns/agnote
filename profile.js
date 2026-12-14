@@ -58,6 +58,7 @@ const Profile = (() => {
     ['board', _t('Bảng vẽ'), _t('Vẽ tay, sơ đồ, giấy note')],
     ['calendar', _t('Việc cần làm'), _t('Lịch ngày, tuần, tháng')]
   ];
+  const OB_BAR = { color: '#0e0918', symbolColor: '#f1ecf8' }; // trùng nền #onboard trong style.css
   function onboard() {
     return new Promise(done => {
       const ob = document.createElement('div');
@@ -93,6 +94,7 @@ const Profile = (() => {
           <div class="ob-dots"><i></i><i></i><i></i></div>
         </div>`;
       document.body.append(ob);
+      Theme.overrideBar(OB_BAR);
       const $o = s => ob.querySelector(s), nameIn = $o('.ob-name');
       nameIn.value = draft.name;
 
@@ -113,6 +115,7 @@ const Profile = (() => {
         sessionStorage.removeItem('np_ob_step');
         await save({ name: draft.name.trim(), avatar: draft.avatar });
         ob.classList.add('out');
+        setTimeout(() => Theme.overrideBar(null), 300);
         setTimeout(() => { ob.remove(); done(); }, 650);
         setTimeout(() => toast(draft.name.trim() ? `${greeting()}, ${draft.name.trim()}!` : `${greeting()}!`), 700);
       }
@@ -191,5 +194,5 @@ const Profile = (() => {
     th.onclick = null;
   }
 
-  return { load, paint, onboard, openSettings, get: () => ({ ...prof }), initials, greeting };
+  return { OB_BAR, load, paint, onboard, openSettings, get: () => ({ ...prof }), initials, greeting };
 })();

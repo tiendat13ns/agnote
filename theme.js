@@ -97,8 +97,12 @@ const Theme = (() => {
     for (const k in vars) root.style.setProperty(k, vars[k]);
     root.style.colorScheme = dark ? 'dark' : 'light';
     root.dataset.mode = dark ? 'dark' : 'light';
-    window.store?.setTitleBar?.({ color: p.card, symbolColor: p.foreground });
+    bar = { color: p.card, symbolColor: p.foreground };
+    pushBar();
   }
+  // Thanh tiêu đề (3 nút cửa sổ) theo màu giao diện; màn hình chào nền tối thì tạm ghi đè màu riêng
+  let bar = null, barOverride = null;
+  const pushBar = () => window.store?.setTitleBar?.(barOverride || bar);
   // Đổi sáng ↔ tối: chụp màn hình cũ rồi hòa dần sang màu mới (tránh chớp sáng đột ngột)
   const smooth = () => {
     if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden) return apply();
@@ -111,6 +115,7 @@ const Theme = (() => {
     PRESETS, DEFAULT, isHex,
     get cfg() { return cfg; },
     init(c) { cfg = { ...cfg, ...(c || {}) }; apply(); },
+    overrideBar(o) { barOverride = o || null; if (barOverride || bar) pushBar(); },
     set(c) {
       const before = isDark(cfg);
       cfg = { ...cfg, ...c };
