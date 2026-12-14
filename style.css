@@ -532,7 +532,22 @@ body:has(#imgbox.drag){cursor:nwse-resize}
 .settings .accents{grid-template-columns:repeat(10,1fr)}
 .settings .accents button{height:32px}
 .settings .langs{grid-template-columns:repeat(4,1fr)}
-.st-foot{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.st-foot{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.st-ver{flex:1;font-size:12.5px;color:var(--mut);padding-left:2px}
+.st-foot svg.i{width:15px;height:15px}
+
+/* Thẻ báo bản mới ở chân thanh bên */
+#updCard{flex:none;display:grid;gap:8px;padding:10px 10px 10px 12px;margin:0 0 2px;border-radius:12px;background:var(--page);
+  box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--acc) 30%,var(--line)),0 4px 16px color-mix(in oklab,var(--acc) 12%,transparent)}
+.up-hd{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--strong);min-width:0}
+.up-hd > svg.i{width:17px;height:17px;color:var(--acc);flex:none}
+.up-hd b{flex:1;font-weight:600;line-height:1.3;font-variant-numeric:tabular-nums}
+.up-x{width:22px;height:22px;padding:0;color:var(--mut);flex:none;margin:-2px -2px 0 0}
+.up-x svg.i{width:14px;height:14px}
+#updCard > button{height:30px;font-size:13px}
+#updCard > button:not(.primary){box-shadow:inset 0 0 0 1px var(--line);background:var(--page)}
+.up-bar{height:5px;border-radius:3px;background:color-mix(in oklab,var(--acc) 14%,var(--line));overflow:hidden}
+.up-bar i{display:block;height:100%;background:var(--acc);border-radius:3px;transition:width .3s ease-out}
 .st-foot button{color:var(--mut);height:30px;font-size:13px}
 .st-foot button:hover{color:var(--ink)}
 

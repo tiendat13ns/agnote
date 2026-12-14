@@ -84,7 +84,46 @@ app.on('second-instance', () => {
 app.whenReady().then(() => {
   Menu.setApplicationMenu(null);
   createWindow();
+  initUpdater();
 });
+
+// ---------- Bản mới: chỉ báo, người dùng bấm mới tải và cài (kiểu Notion) ----------
+// Chỉ chạy ở bản cài đặt. File cập nhật đặt ở Releases của repo khai báo trong package.json → build.publish.
+let updater = null, updState = { state: 'idle' };
+function initUpdater() {
+  if (!app.isPackaged) return;
+  try { ({ autoUpdater: updater } = require('electron-updater')); } catch { return; }
+  updater.autoDownload = false;           // không tự tải: chờ người dùng bấm "Cập nhật ngay"
+  updater.autoInstallOnAppQuit = false;   // không tự cài khi tắt app
+  const send = s => { updState = s; if (win && !win.isDestroyed()) win.webContents.send('update', s); };
+  updater.on('update-available', i => {
+    if (['downloading', 'ready'].includes(updState.state) && updState.version === i.version) return;   // đang tải / đã tải bản này rồi
+    send({ state: 'available', version: i.version });
+  });
+  updater.on('download-progress', p => send({ state: 'downloading', version: updState.version, percent: Math.round(p.percent) }));
+  updater.on('update-downloaded', i => send({ state: 'ready', version: i.version }));
+  updater.on('error', e => { if (updState.state === 'downloading') send({ state: 'error', version: updState.version, message: String(e?.message || e) }); });
+  const check = () => updater.checkForUpdates().catch(() => {});
+  setTimeout(check, 8000);                // lúc mở app, rồi cứ 6 tiếng kiểm tra lại
+  setInterval(check, 6 * 3600e3);
+}
+ipcMain.handle('appVersion', () => ({ version: app.getVersion(), packaged: app.isPackaged }));
+ipcMain.handle('updateState', () => updState);
+ipcMain.handle('updateCheck', async () => {
+  if (!updater) return { state: 'dev' };
+  try {
+    const r = await updater.checkForUpdates();
+    const v = r?.updateInfo?.version;
+    return v && r.isUpdateAvailable !== false && v !== app.getVersion() ? updState : { state: 'latest' };
+  } catch (e) { return { state: 'fail', message: String(e?.message || e) }; }
+});
+ipcMain.handle('updateDownload', () => {
+  if (!updater) return;
+  updState = { state: 'downloading', version: updState.version, percent: 0 };
+  updater.downloadUpdate().catch(() => {});
+});
+// Cài im lặng vào đúng chỗ cũ rồi tự mở lại app (trang đang mở đã được lưu trước khi gọi)
+ipcMain.handle('updateInstall', () => { if (updater) setImmediate(() => updater.quitAndInstall(true, true)); });
 app.on('window-all-closed', () => app.quit());
 
 ipcMain.handle('list', () =>

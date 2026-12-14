@@ -25,6 +25,7 @@ const ICONS = {
   olist: 'M10 6h11 M10 12h11 M10 18h11 M4 4.5l1.5-1V9 M3.5 14.5c.3-1 2.8-1 2.8.5 0 1-2.8 2-2.8 3.5h3',
   check: 'M4 4h16v16H4z M8 12l3 3 5-6',
   tick: 'M5 12.5l4.5 4.5L19 7.5',
+  update: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 16V8 M8.5 11.5L12 8l3.5 3.5',
   indent: 'M3 5h18 M11 10h10 M11 15h10 M3 20h18 M3 9l4 3.5-4 3.5',
   alignLeft: 'M3 6h18 M3 10.5h12 M3 15h18 M3 19.5h12',
   alignCenter: 'M3 6h18 M6 10.5h12 M3 15h18 M6 19.5h12',
@@ -974,6 +975,43 @@ document.addEventListener('keydown', e => {
   else if (k === '\\') { e.preventDefault(); setCollapsed(!$('#app').classList.contains('collapsed')); }
 });
 db.onFlush(async () => { await saveNow(); await tk.flush(); });
+
+// ---------- Bản mới (kiểu Notion): thẻ nhỏ ở chân thanh bên ----------
+// Có bản mới → "Cập nhật ngay" → tải (có tiến độ) → "Khởi động lại để cập nhật". Không tự tải, không tự cài.
+const updCard = $('#updCard');
+const updHidden = new Set();   // bấm "Để sau": ẩn thẻ của phiên bản đó tới lần mở app sau
+let upd = { state: 'idle' };
+function renderUpdate(s = upd) {
+  upd = s || { state: 'idle' };
+  const v = upd.version || '', p = upd.percent || 0;
+  if (upd.state === 'downloading' && updCard.querySelector('.up-bar')) {   // chỉ nhích thanh tiến độ, không vẽ lại cả thẻ
+    updCard.querySelector('.up-bar i').style.width = p + '%';
+    updCard.querySelector('.up-hd b').textContent = _t('Đang tải bản cập nhật… {p}%', { p });
+    return;
+  }
+  const head = (ic, t, x) => `<div class="up-hd">${icon(ic)}<b>${t}</b>${x ? `<button class="up-x" title="${esc(_t('Để sau'))}">${icon('x')}</button>` : ''}</div>`;
+  let h = '';
+  if (upd.state === 'available' && !updHidden.has(v)) h = head('update', esc(_t('Có bản mới {v}', { v })), true) + `<button class="primary up-go">${_t('Cập nhật ngay')}</button>`;
+  else if (upd.state === 'downloading') h = head('download', esc(_t('Đang tải bản cập nhật… {p}%', { p }))) + `<div class="up-bar"><i style="width:${p}%"></i></div>`;
+  else if (upd.state === 'ready') h = head('tick', esc(_t('Đã sẵn sàng bản {v}', { v }))) + `<button class="primary up-restart">${_t('Khởi động lại để cập nhật')}</button>`;
+  else if (upd.state === 'error') h = head('update', esc(_t('Không tải được bản cập nhật')), true) + `<button class="up-go">${_t('Thử lại')}</button>`;
+  const was = updCard.hidden;
+  updCard.innerHTML = h;
+  updCard.hidden = !h;
+  if (h && was) Motion.enter(updCard, { y: 10, scale: 0.97, origin: 'bottom', duration: 260 });
+}
+updCard.onclick = async e => {
+  if (e.target.closest('.up-x')) { updHidden.add(upd.version); renderUpdate(upd.state === 'error' ? { state: 'available', version: upd.version } : upd); }
+  else if (e.target.closest('.up-go')) { renderUpdate({ state: 'downloading', version: upd.version, percent: 0 }); db.updateDownload?.(); }
+  else if (e.target.closest('.up-restart')) {
+    e.target.closest('.up-restart').disabled = true;
+    await saveNow(); await tk.flush();
+    toast(_t('Đang cài bản mới…'));
+    db.updateInstall?.();
+  }
+};
+db.onUpdate?.(renderUpdate);
+db.updateState?.().then(s => s && renderUpdate(s));
 addEventListener('beforeunload', () => { if (dirty) saveNow(); tk.flush(); });
 
 // ---------- Trang chào mừng cho lần mở đầu tiên ----------

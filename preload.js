@@ -14,6 +14,12 @@ contextBridge.exposeInMainWorld('store', {
   copyImage: dataUrl => ipcRenderer.invoke('copyImage', dataUrl),
   openDir: () => ipcRenderer.invoke('openDir'),
   reload: () => ipcRenderer.invoke('reload'),
+  appVersion: () => ipcRenderer.invoke('appVersion'),
+  updateState: () => ipcRenderer.invoke('updateState'),
+  updateCheck: () => ipcRenderer.invoke('updateCheck'),
+  updateDownload: () => ipcRenderer.invoke('updateDownload'),
+  updateInstall: () => ipcRenderer.invoke('updateInstall'),
+  onUpdate: cb => ipcRenderer.on('update', (e, s) => cb(s)),
   onFlush: cb => ipcRenderer.on('flush', async () => {
     try { await cb(); } catch {}
     ipcRenderer.send('flushed');

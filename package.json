@@ -7,7 +7,8 @@
   "private": true,
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win nsis --x64"
+    "dist": "electron-builder --win nsis --x64",
+    "release": "electron-builder --win nsis --x64 --publish always"
   },
   "devDependencies": {
     "electron": "^45.7.0",
@@ -61,6 +62,17 @@
         "es_ES",
         "ja_JP"
       ]
-    }
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "tiendat13ns",
+        "repo": "agnote-releases",
+        "releaseType": "release"
+      }
+    ]
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
   }
 }

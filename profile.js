@@ -154,7 +154,7 @@ const Profile = (() => {
           </div>
         </section>
         <div class="st-theme"></div>
-        <div class="st-foot"><button class="st-replay">${_t('Xem lại màn hình chào')}</button></div>
+        <div class="st-foot"><span class="st-ver"></span><button class="st-upd">${icon('update')}${_t('Kiểm tra cập nhật')}</button><button class="st-replay">${_t('Xem lại màn hình chào')}</button></div>
       </div>`,
       buttons: [[_t('Đóng'), null, 'primary']]
     });
@@ -168,6 +168,20 @@ const Profile = (() => {
     body.querySelector('.st-pick').onclick = async () => { const a = await pickAvatar(); if (a) { await save({ avatar: a }); paintProf(); } };
     body.querySelector('.st-av').onclick = () => body.querySelector('.st-pick').click();
     body.querySelector('.st-rm').onclick = async () => { await save({ avatar: '' }); paintProf(); };
+    // Phiên bản + kiểm tra bản mới
+    const ver = body.querySelector('.st-ver'), ub = body.querySelector('.st-upd');
+    db.appVersion?.().then(v => { ver.textContent = _t('Phiên bản {v}', { v: v.version }); });
+    ub.onclick = async () => {
+      ub.disabled = true;
+      ub.lastChild.textContent = _t('Đang kiểm tra…');
+      const r = (await db.updateCheck?.()) || { state: 'dev' };
+      ub.disabled = false;
+      ub.lastChild.textContent = _t('Kiểm tra cập nhật');
+      if (r.state === 'dev') toast(_t('Chỉ kiểm tra cập nhật được ở bản cài đặt'));
+      else if (r.state === 'latest') toast(_t('Bạn đang dùng bản mới nhất'));
+      else if (r.state === 'fail') toast(_t('Không kiểm tra được cập nhật, thử lại sau'));
+      else { updHidden.delete(r.version); renderUpdate(r); if (r.state === 'available') toast(_t('Có bản mới {v}', { v: r.version })); }
+    };
     body.querySelector('.st-replay').onclick = () => { $('#mBtns').lastElementChild.click(); setTimeout(() => onboard(), 50); };
     await p;
     clearTimeout(t);
