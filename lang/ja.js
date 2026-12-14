@@ -75,6 +75,7 @@ I18N_DICT.ja = {
   "Xong hết việc hôm nay rồi!": "今日のタスクはすべて完了!", "Hôm nay chưa có việc nào": "今日の予定はありません", "Bắt đầu ghi chép": "書きはじめよう", "Tạo trang đầu tiên để lưu ý tưởng, ghi chú hay bản vẽ.": "最初のページを作って、アイデアやメモ、スケッチを残しましょう。", "Trang ghi chú": "ノートページ",
   "Có bản mới {v}": "新しいバージョン {v} があります", "Cập nhật ngay": "今すぐアップデート", "Để sau": "あとで", "Đang tải bản cập nhật… {p}%": "アップデートをダウンロード中… {p}%", "Đã sẵn sàng bản {v}": "バージョン {v} の準備ができました", "Khởi động lại để cập nhật": "再起動してアップデート", "Không tải được bản cập nhật": "アップデートをダウンロードできませんでした", "Thử lại": "再試行", "Đang cài bản mới…": "新しいバージョンをインストール中…", "Phiên bản {v}": "バージョン {v}", "Kiểm tra cập nhật": "アップデートを確認", "Đang kiểm tra…": "確認中…", "Bạn đang dùng bản mới nhất": "最新バージョンです", "Không kiểm tra được cập nhật, thử lại sau": "アップデートを確認できませんでした。あとでもう一度お試しください", "Chỉ kiểm tra cập nhật được ở bản cài đặt": "アップデートの確認はインストール版でのみできます",
   "Mở thư mục các trang": "ページのフォルダーを開く", "Sửa": "編集", "Gỡ liên kết": "リンクを解除", "Ảnh thường, mở được ở mọi nơi": "どこでも開ける普通の画像", "Ảnh vector, phóng to không bị vỡ": "拡大してもぼやけないベクター画像", "Để in hoặc gửi đi, giữ nguyên định dạng": "印刷や共有に。書式をそのまま保持", "Mở bằng trình duyệt web": "ウェブブラウザーで開けます", "Dùng cho Notion, Obsidian, GitHub": "Notion、Obsidian、GitHub 向け", "Chỉ có chữ, không định dạng": "テキストのみ、書式なし",
+  "Sửa việc (chuột phải)": "タスクを編集（右クリック）",
   "Bạn tên là gì?": "お名前は?", "Bạn": "あなた", "Bảng vẽ": "ボード", "Bắt đầu": "はじめる", "Chào buổi chiều": "こんにちは", "Chào buổi sáng": "おはようございます", "Chào buổi trưa": "こんにちは", "Chào buổi tối": "こんばんは", "Chào mừng đến agnote": "agnote へようこそ", "Chọn giao diện bạn thích. Đổi lại sau ở nút Giao diện.": "好きな外観を選んでください。あとから外観ボタンで変更できます。", "Chọn ảnh đại diện": "プロフィール画像を選ぶ", "Cài đặt (Ctrl+,)": "設定 (Ctrl+,)", "Cài đặt": "設定", "Ghi chú": "ノート", "Ghi chú, bảng vẽ và việc cần làm — gọn trong một chỗ, lưu ngay trên máy bạn.": "ノート、ボード、タスクをひとつに。データはあなたの PC に保存されます。", "Lịch ngày, tuần, tháng": "日・週・月のカレンダー", "Nhập tên của bạn": "名前を入力", "Quay lại": "戻る", "Rất vui được gặp bạn!": "よろしくお願いします!", "Rất vui được gặp bạn, {n}!": "{n} さん、よろしくお願いします!", "Soạn thảo kiểu Word, gõ / để chèn": "Word のような編集、/ で挿入", "Tiếp tục": "次へ", "Tên hiển thị": "表示名", "Tên và ảnh đại diện hiện ở góc thanh bên. Bạn đổi lại được bất cứ lúc nào trong Cài đặt.": "名前と画像はサイドバーの隅に表示されます。設定からいつでも変更できます。", "Vào agnote": "agnote をはじめる", "Vẽ tay, sơ đồ, giấy note": "手書き、図、付箋", "Xem lại màn hình chào": "ようこそ画面をもう一度見る", "Đổi ảnh đại diện": "プロフィール画像を変更",
   'Xóa cả bảng': '表全体を削除', 'Xóa ảnh': '画像を削除'
 };
@@ -202,7 +203,7 @@ I18N_HELP.ja = [
 <h4>リストの操作</h4>
 <ul>
   <li><b>丸</b>をクリックすると完了になります。</li>
-  <li>タスクをクリックすると編集欄が開きます: 名前、日付、時刻、色、重要、削除。</li>
+  <li>タスクのどこをクリックしても完了 / 未完了を切り替えられます。編集するには行の右端の鉛筆ボタン（マウスを乗せると表示）をクリックするか右クリック: 名前、日付、時刻、色、重要、削除。</li>
   <li>タスクをカレンダー（またはリスト）の別の日に<b>ドラッグ</b>すると日付を移せます。</li>
   <li>未完了のタスクは、削除するか移動するまで元の日に残ります。</li>
   <li>間違えて削除したら <kbd>Ctrl</kbd>+<kbd>Z</kbd> で戻せます。</li>

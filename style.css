@@ -432,6 +432,12 @@ body:has(#imgbox.drag){cursor:nwse-resize}
 .tk-empty span{font-size:13px;opacity:.8}
 .tk-row{display:flex;align-items:center;gap:10px;min-height:40px;padding:5px 8px;border-radius:8px;cursor:pointer}
 .tk-row:hover,.tk-row.open{background:var(--hov)}
+.tk-row{user-select:none}
+.tk-editbtn{width:28px;height:28px;padding:0;margin:-4px -2px -4px auto;color:var(--mut);flex:none;opacity:0}
+.tk-editbtn svg.i{width:15px;height:15px}
+.tk-row:hover .tk-editbtn,.tk-row.open .tk-editbtn,.tk-editbtn:focus-visible{opacity:1}
+.tk-editbtn:hover{background:var(--line);color:var(--ink)}
+.tk-row.open .tk-editbtn{color:var(--acc)}
 .tk-chk{width:20px;height:20px;padding:0;border-radius:50%;border:2px solid var(--c);flex:none;color:transparent}
 .tk-chk svg{width:13px;height:13px}
 .tk-chk:hover{background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}

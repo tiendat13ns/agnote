@@ -18,6 +18,7 @@ function createTasks(host, hooks) {
   const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const ARROW = d => `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
   const PREV = ARROW('M15 5l-7 7 7 7'), NEXT = ARROW('M9 5l7 7-7 7');
+  const PEN = ARROW('M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z M13.5 7.5l3 3');
 
   let tasks = [];
   let today = key(new Date());
@@ -187,7 +188,8 @@ function createTasks(host, hooks) {
       `<button class="tk-chk" title="${t.done ? _t('Bỏ đánh dấu xong') : _t('Đánh dấu đã xong')}">${CHECK}</button>` +
       (time ? `<span class="tk-time">${time}</span>` : '') +
       `<span class="tk-tt">${esc(t.title)}</span>` +
-      (t.imp ? `<span class="tk-imp" title="${_t('Quan trọng')}">!</span>` : '') + '</div>';
+      (t.imp ? `<span class="tk-imp" title="${_t('Quan trọng')}">!</span>` : '') +
+      `<button class="tk-editbtn" title="${_t('Sửa việc (chuột phải)')}">${PEN}</button></div>`;
     if (t.id === openId) {
       h += `<div class="tk-edit" data-id="${t.id}">
         <input class="tk-e-title" value="${esc(t.title)}" placeholder="${_t('Tên việc')}" autocomplete="off" spellcheck="false">
@@ -284,13 +286,12 @@ function createTasks(host, hooks) {
     const pick = e.target.closest('[data-pick]');
     if (pick) { sel = pick.dataset.pick; render(); addIn.focus(); return; }
     const row = e.target.closest('.tk-row');
+    // Bấm bất kỳ đâu trên dòng = tick / bỏ tick; nút bút chì (hoặc chuột phải) mới mở khung sửa
     if (row) {
-      if (e.target.closest('.tk-chk')) {
-        const t = byId(row.dataset.id);
-        update(t.id, { done: !t.done, doneAt: t.done ? null : Date.now() });
-        if (t.done) Motion.pop(list.querySelector(`.tk-row[data-id="${t.id}"] .tk-chk`));
-      }
-      else toggleOpen(row.dataset.id);
+      if (e.target.closest('.tk-editbtn')) return toggleOpen(row.dataset.id);
+      const t = byId(row.dataset.id);
+      update(t.id, { done: !t.done, doneAt: t.done ? null : Date.now() });
+      if (t.done) Motion.pop(list.querySelector(`.tk-row[data-id="${t.id}"] .tk-chk`));
       return;
     }
     const ed = e.target.closest('.tk-edit');
@@ -302,6 +303,12 @@ function createTasks(host, hooks) {
       else if (e.target.closest('.tk-del')) removeTask(id);
       else if (e.target.closest('.tk-close')) { openId = null; render(); }
     }
+  });
+  host.addEventListener('contextmenu', e => {
+    const row = e.target.closest('.tk-row');
+    if (!row) return;
+    e.preventDefault();
+    if (openId !== row.dataset.id) toggleOpen(row.dataset.id);
   });
   host.addEventListener('dblclick', e => {
     const cell = e.target.closest('.tk-cell');
