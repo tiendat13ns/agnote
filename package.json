@@ -44,6 +44,13 @@
       "icon": "agnote.ico",
       "executableName": "agnote"
     },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    },
     "nsis": {
       "oneClick": false,
       "perMachine": false,

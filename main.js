@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, dialog, shell, clipboard, nativeImage, Menu, protocol, screen } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, shell, clipboard, nativeImage, Menu, protocol, screen, session } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
@@ -33,7 +33,8 @@ function writeAtomic(f, data) {
   fs.renameSync(t, f);
 }
 
-if (!app.requestSingleInstanceLock()) app.quit();
+const onlyOne = app.requestSingleInstanceLock();
+if (!onlyOne) app.quit();
 app.setAppUserModelId('agnote');
 let win;
 
@@ -57,6 +58,7 @@ function createWindow() {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
       nodeIntegration: false,
+      sandbox: true,
       spellcheck: false
     }
   });
@@ -93,7 +95,11 @@ app.on('second-instance', () => {
   if (win) { if (win.isMinimized()) win.restore(); win.focus(); }
 });
 app.whenReady().then(() => {
+  if (!onlyOne) return;
   Menu.setApplicationMenu(null);
+  // App không dùng camera, micro, vị trí, thông báo… → từ chối hết
+  session.defaultSession.setPermissionRequestHandler((wc, p, cb) => cb(false));
+  session.defaultSession.setPermissionCheckHandler(() => false);
   protocol.handle('agnote', req => {
     const u = new URL(req.url), name = decodeURIComponent(u.pathname.replace(/^\//, ''));
     const ext = (name.match(/^[a-f0-9]{8,64}\.(png|jpg|webp|gif)$/) || [])[1];
@@ -102,9 +108,35 @@ app.whenReady().then(() => {
       return new Response(fs.readFileSync(path.join(ASSETS, name)), { headers: { 'content-type': MIME[ext], 'access-control-allow-origin': '*', 'cache-control': 'max-age=31536000, immutable' } });
     } catch { return new Response('missing', { status: 404 }); }
   });
+  findUnusedAssets();   // trước khi mở cửa sổ: lúc này chưa có trang nào đang sửa dở
   createWindow();
   initUpdater();
+  setTimeout(trashUnusedAssets, 4000);
 });
+
+// ---------- Dọn ảnh không còn trang nào dùng (trang đã xóa, ảnh đã gỡ khỏi ghi chú) ----------
+// Chỉ tìm lúc mở app, vì trong lúc dùng thì ảnh vừa gỡ vẫn có thể quay lại bằng Ctrl+Z.
+// Ảnh được đưa vào Thùng rác giống trang bị xóa, lỡ cần vẫn lấy lại được.
+const unused = new Set();
+let trashing = null;
+function findUnusedAssets() {
+  try {
+    const names = fs.readdirSync(ASSETS).filter(f => /^[a-f0-9]{32}\.(png|jpg|webp|gif)$/.test(f));
+    if (!names.length) return;
+    const used = new Set();
+    // Đọc mọi file trong pages; một file đọc lỗi là bỏ cả lượt dọn, thà để thừa còn hơn xóa nhầm
+    for (const f of fs.readdirSync(PAGES)) for (const m of fs.readFileSync(path.join(PAGES, f), 'utf8').matchAll(/[a-f0-9]{32}\.(?:png|jpg|webp|gif)/g)) used.add(m[0]);
+    names.forEach(n => used.has(n) || unused.add(n));
+  } catch { unused.clear(); }
+}
+async function trashUnusedAssets() {
+  for (const n of [...unused]) {
+    if (!unused.delete(n)) continue;      // vừa được dán lại trong lúc chờ
+    trashing = shell.trashItem(path.join(ASSETS, n)).catch(() => {});
+    await trashing;
+  }
+  trashing = null;
+}
 
 // ---------- Bản mới: chỉ báo, người dùng bấm mới tải và cài (kiểu Notion) ----------
 // Chỉ chạy ở bản cài đặt. File cập nhật đặt ở Releases của repo khai báo trong package.json → build.publish.
@@ -243,12 +275,14 @@ ipcMain.handle('copyImage', (e, dataUrl) => {
 
 ipcMain.handle('openDir', () => shell.openPath(PAGES));
 // Nhận ảnh dạng data URL, lưu thành file, trả về đường dẫn agnote://asset/...
-ipcMain.handle('saveAsset', (e, dataUrl) => {
+ipcMain.handle('saveAsset', async (e, dataUrl) => {
   const m = /^data:image\/(png|jpeg|jpg|webp|gif);base64,(.+)$/s.exec(String(dataUrl));
   if (!m) throw new Error('bad image');
   const ext = m[1] === 'jpeg' ? 'jpg' : m[1], buf = Buffer.from(m[2], 'base64');
   const name = crypto.createHash('sha256').update(buf).digest('hex').slice(0, 32) + '.' + ext;
   const f = path.join(ASSETS, name);
+  unused.delete(name);   // ảnh đang chờ dọn mà được dán lại → giữ
+  await trashing;
   if (!fs.existsSync(f)) writeAtomic(f, buf);
   return 'agnote://asset/' + name;
 });

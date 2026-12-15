@@ -758,13 +758,24 @@ function createEditor(root, hooks) {
     flushRec();
     document.execCommand('insertHTML', false, sanitize(html));
   });
+  let dragIn = false;
+  root.addEventListener('dragstart', () => { dragIn = true; });
+  document.addEventListener('dragend', () => { dragIn = false; });
   root.addEventListener('dragover', e => { if ([...e.dataTransfer.items].some(i => i.kind === 'file')) e.preventDefault(); });
   root.addEventListener('drop', e => {
     const f = [...e.dataTransfer.files].find(f => f.type.startsWith('image/'));
-    if (!f) return;
+    const html = f || dragIn ? '' : e.dataTransfer.getData('text/html');   // dragIn: kéo chữ trong chính ghi chú → để trình duyệt tự chuyển chỗ
+    dragIn = false;   // chữ được chuyển chỗ thì phần tử gốc mất, dragend có thể không báo
+    if (!f && !html) return;
     e.preventDefault();
     const r = document.caretRangeFromPoint(e.clientX, e.clientY);
     if (r && inside(r.startContainer)) lastRange = r;
+    if (html) {   // kéo từ trang web / app khác: làm sạch như khi dán
+      restoreRange();
+      flushRec();
+      document.execCommand('insertHTML', false, sanitize(html));
+      return;
+    }
     insertImageFile(f);
   });
 
