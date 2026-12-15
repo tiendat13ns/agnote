@@ -273,6 +273,12 @@ ipcMain.handle('copyImage', (e, dataUrl) => {
   return true;
 });
 
+// Mở liên kết trong ghi chú bằng trình duyệt mặc định. Chỉ nhận web và email, không mở file / chương trình
+ipcMain.handle('openLink', async (e, url) => {
+  if (!/^(https?:|mailto:)/i.test(String(url))) return false;
+  await shell.openExternal(String(url));
+  return true;
+});
 ipcMain.handle('openDir', () => shell.openPath(PAGES));
 // Nhận ảnh dạng data URL, lưu thành file, trả về đường dẫn agnote://asset/...
 ipcMain.handle('saveAsset', async (e, dataUrl) => {

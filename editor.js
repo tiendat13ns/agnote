@@ -385,13 +385,18 @@ function createEditor(root, hooks) {
     lbar.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + 'px';
     lbar.style.top = top + 'px';
   }
+  // Không dùng window.open: app.js có hàm open() (mở trang) đè lên nó. Địa chỉ thiếu https:// thì thêm vào
+  function openLink(a) {
+    const u = (a.getAttribute('href') || '').trim();
+    if (u) hooks.openLink(/^[a-z][a-z0-9+.-]*:(?!\d)/i.test(u) ? u : 'https://' + u.replace(/^\/+/, ''));
+  }
   function hideLinkBar() { if (!lbar.hidden) { lbA = null; lbar.hidden = true; } }
   lbar.addEventListener('mousedown', e => e.preventDefault());
   lbar.addEventListener('click', e => {
     const b = e.target.closest('[data-l]'), a = lbA;
     if (!b || !a || !a.isConnected) return hideLinkBar();
     hideLinkBar();
-    if (b.dataset.l === 'open') { window.open(a.href); return; }
+    if (b.dataset.l === 'open') { openLink(a); return; }
     const r = document.createRange();
     r.selectNodeContents(a);
     root.focus();
@@ -787,7 +792,7 @@ function createEditor(root, hooks) {
     const pl = e.target.closest('.pagelink');
     if (pl) { e.preventDefault(); if (!pl.classList.contains('dead')) hooks.openPage(pl.dataset.page); return; }
     const a = e.target.closest('a[href]:not(.pagelink)');
-    if (a && (e.ctrlKey || e.metaKey)) { e.preventDefault(); hideLinkBar(); window.open(a.href); return; }
+    if (a && (e.ctrlKey || e.metaKey)) { e.preventDefault(); hideLinkBar(); openLink(a); return; }
     if (a) showLinkBar(a); else hideLinkBar();
     const li = e.target.closest('ul.todo > li');
     if (li && e.target === li && e.clientX < li.getBoundingClientRect().left + 28) {

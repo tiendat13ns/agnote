@@ -91,6 +91,7 @@ const db = window.store || {
   setSettings: async s => ls.set('settings', { ...ls.get('settings', {}), ...s }),
   exportFile: async ({ name, ext, data }) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data])); a.download = name + '.' + ext; a.click(); return true; },
   openDir: async () => {},
+  openLink: async () => false,
   reload: async () => location.reload(),
   onFlush: () => {}
 };
@@ -190,6 +191,7 @@ const ed = createEditor($('#editor'), {
   onSelection: syncToolbar,
   onImage: showImgBar,
   openPage: (id, o) => open(id, o),
+  openLink: async u => { if (!(await db.openLink(u).catch(() => false))) toast(_t('Không mở được liên kết này')); },
   newSubpage: async type => { if (!cur) return null; const m = await newPage(cur.id, { go: false, type }); return { id: m.id, title: '' }; },
   pickImage,
   saveAsset: d => saveAsset(d),

@@ -12,6 +12,7 @@ contextBridge.exposeInMainWorld('store', {
   setTitleBar: colors => ipcRenderer.invoke('setTitleBar', colors),
   exportFile: opts => ipcRenderer.invoke('export', opts),
   copyImage: dataUrl => ipcRenderer.invoke('copyImage', dataUrl),
+  openLink: url => ipcRenderer.invoke('openLink', url),
   openDir: () => ipcRenderer.invoke('openDir'),
   saveAsset: dataUrl => ipcRenderer.invoke('saveAsset', dataUrl),
   reload: () => ipcRenderer.invoke('reload'),
