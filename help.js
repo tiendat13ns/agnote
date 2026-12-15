@@ -133,6 +133,12 @@ I18N_HELP.vi = [
   <li><b>Ghim</b> trang hay dùng để nó luôn nằm ở mục "Đã ghim" trên cùng.</li>
   <li>Thanh đường dẫn ở góc trên cho biết trang đang nằm trong trang nào, bấm để quay lại trang cha.</li>
 </ul>
+<h4>Mở ghi chú và bảng vẽ cạnh nhau</h4>
+<ul>
+  <li>Đang ở ghi chú, <b>chuột phải</b> vào một trang vẽ ở thanh bên → <b>Mở bên cạnh</b>, hoặc <kbd>Alt</kbd> + bấm vào trang đó. Đang ở trang vẽ thì làm tương tự với ghi chú.</li>
+  <li>Bấm vào bên nào thì phím tắt theo bên đó, vạch màu ở mép trên cho biết bên đang dùng.</li>
+  <li>Kéo vạch giữa để đổi độ rộng, bấm <b>×</b> ở góc để đóng một bên. Bấm trang khác ở thanh bên sẽ thay vào đúng bên cùng loại.</li>
+</ul>
 <h4>Chọn và xóa nhiều trang</h4>
 <ul>
   <li><kbd>Ctrl</kbd> + bấm để chọn từng trang, <kbd>Shift</kbd> + bấm để chọn cả một dải.</li>

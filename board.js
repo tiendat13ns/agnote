@@ -39,7 +39,7 @@ function createBoard(host, hooks) {
   const insp = host.querySelector('.bd-insp'), toolsEl = host.querySelector('.bd-tools'), zv = host.querySelector('.bd-zv'), hint = host.querySelector('.bd-hint');
 
   // Khung hẹp: thanh công cụ gọn lại, ô phóng to lên trên để không đè nhau
-  new ResizeObserver(([e]) => { if (e.contentRect.width) host.classList.toggle('narrow', e.contentRect.width < 860); }).observe(host);
+  new ResizeObserver(([e]) => { const w = e.contentRect.width; if (w) { host.classList.toggle('narrow', w < 860); host.classList.toggle('tiny', w < 500); } }).observe(host);
 
   // ---------- Hình học ----------
   const byId = id => items.find(i => i.id === id);
@@ -286,14 +286,16 @@ function createBoard(host, hooks) {
   }
   const center = () => { const r = svg.getBoundingClientRect(); return { x: r.width / 2, y: r.height / 2 }; };
   const viewCenter = () => { const c = center(); return { x: (c.x - view.x) / view.z, y: (c.y - view.y) / view.z }; };
-  function fit() {
+  let peek = null;   // { was: góc nhìn trước khi thu nhỏ, now: góc nhìn đã thu nhỏ }
+  const peeking = () => !!peek && ['x', 'y', 'z'].every(k => view[k] === peek.now[k]);
+  function fit(quiet) {
     const r = svg.getBoundingClientRect();
     if (!items.length) { view = { x: r.width / 2, y: r.height / 2, z: 1 }; applyView(); return; }
     const b = bounds(), pad = 80;
     const z = clamp(Math.min((r.width - 2 * pad) / b.w, (r.height - 2 * pad) / b.h), 0.1, 1.5);
     view = { z, x: r.width / 2 - (b.x + b.w / 2) * z, y: r.height / 2 - (b.y + b.h / 2) * z };
     applyView();
-    viewChanged();
+    if (quiet !== true) viewChanged();
   }
   function placeEditCaret() {}
 
@@ -979,6 +981,7 @@ function createBoard(host, hooks) {
       assets = d.assets || {};
       sel = new Set();
       drag = null;
+      peek = null;
       for (const g of nodes.values()) g.remove();
       nodes.clear();
       hist = [JSON.stringify(items)];
@@ -992,13 +995,22 @@ function createBoard(host, hooks) {
     serialize() {
       if (editing) { const g = nodes.get(editing), it = byId(editing), dv = g && g.querySelector('.bd-tx'); if (it && dv) it.text = dv.innerText.replace(/\n+$/, ''); }
       const used = new Set(items.filter(i => i.t === 'image').map(i => i.src));
-      return JSON.stringify({ v: 1, items, assets: Object.fromEntries(Object.entries(assets).filter(([k]) => used.has(k))), view: { x: f1(view.x), y: f1(view.y), z: view.z } });
+      return JSON.stringify({ v: 1, items, assets: Object.fromEntries(Object.entries(assets).filter(([k]) => used.has(k))), view: (v => ({ x: f1(v.x), y: f1(v.y), z: v.z }))(peeking() ? peek.was : view) });
     },
     text() { return items.filter(i => i.text).map(i => i.text).join('\n'); },
     count() { return items.length; },
     exportPNG,
     exportSVG,
     finishEdit,
+    // Chia đôi màn hình: có phần nằm ngoài khung thì thu nhỏ cho thấy hết. Chỉ để xem: góc nhìn cũ vẫn được giữ
+    // (cả trong file) tới khi người dùng tự kéo hoặc phóng to, và trả lại khi đóng ngăn bên kia
+    showAll() {
+      if (!items.length) return;
+      const b = bounds(), r = svg.getBoundingClientRect(), x = b.x * view.z + view.x, y = b.y * view.z + view.y;
+      if (x < 0 || y < 0 || x + b.w * view.z > r.width || y + b.h * view.z > r.height) { const was = { ...view }; fit(true); peek = { was, now: { ...view } }; }
+    },
+    peeking,
+    unpeek() { if (peeking()) { view = peek.was; applyView(); } peek = null; },
     refresh() { renderAll(); }
   };
 }

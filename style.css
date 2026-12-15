@@ -64,6 +64,7 @@ svg.i{width:18px;height:18px;flex:none}
 .row:active{background:color-mix(in oklab,var(--hov) 55%,var(--line))}
 .row.on:active{background:var(--accs)}
 .row.on{background:var(--accs);color:var(--strong);font-weight:600}
+.row.on2{background:color-mix(in oklab,var(--accs) 45%,transparent);color:var(--strong)}
 .row .tw{width:22px;height:22px;padding:0;color:var(--mut);border-radius:5px;flex:none}
 .row .tw svg.i{width:14px;height:14px}
 .row .tw:hover{background:var(--line)}
@@ -96,7 +97,7 @@ svg.i{width:18px;height:18px;flex:none}
 #crumbs{display:flex;align-items:center;min-width:0;overflow:hidden;flex:0 1 auto}
 #crumbs button{height:28px;padding:0 6px;color:var(--mut);max-width:200px;overflow:hidden;text-overflow:ellipsis;display:block;line-height:28px}
 #crumbs button:last-child{color:var(--ink)}
-#crumbs .slash{color:var(--line);padding:0 1px}
+#crumbs .crumb-sep{color:var(--line);padding:0 1px}
 #status{color:var(--mut);font-size:12px;margin-left:auto;white-space:nowrap}
 #acts{display:flex;gap:2px}
 #acts button{width:32px;padding:0;color:var(--mut)}
@@ -136,7 +137,21 @@ select option::checkmark{content:"";order:1;margin-left:auto;width:12px;height:1
 #words{margin-left:auto;color:var(--mut);font-size:12px;padding-right:4px}
 
 /* ---------- Trang ghi chú ---------- */
-#scroller{flex:1;overflow:auto;background:var(--page)}
+/* Hai trang cạnh nhau: --pw là độ rộng ngăn bên trái */
+#panes{flex:1;min-height:0;display:flex}
+.pane{position:relative;order:2;flex:1 1 0;min-width:0;min-height:0;display:flex;flex-direction:column}
+.split .pane.first{flex:0 0 calc(var(--pw,50%) - 4px);order:0}
+.split .pane::before{content:"";position:absolute;z-index:7;inset:0 0 auto;height:2px;background:var(--acc);opacity:0;transition:opacity .15s;pointer-events:none}
+.split .pane.on::before{opacity:1}
+.pane-x{display:none;position:absolute;z-index:7;top:10px;right:12px;width:28px;height:28px;padding:0;border-radius:8px;color:var(--mut);background:color-mix(in oklab,var(--page) 88%,transparent)}
+.pane-x:hover{color:var(--ink);background:var(--hov)}
+.pane-x svg.i{width:15px;height:15px}
+.pair .pane-x{display:grid;place-items:center}
+.split .docwrap,.pair .docwrap{padding:44px 44px 45vh 40px}
+#paneBar{order:1;flex:0 0 8px;position:relative;cursor:col-resize;touch-action:none}
+#paneBar::before{content:"";position:absolute;inset:0 auto 0 3px;width:1px;background:var(--line);transition:background .15s}
+#paneBar:hover::before,#paneBar.on::before{width:3px;left:2px;background:var(--acc)}
+#scroller{flex:1;min-height:0;overflow:auto;background:var(--page)}
 /* Mục lục bên phải: dock = khung ghim cố định, mini = các vạch nhỏ, rê chuột vào mới hiện */
 #scroller.withtoc{padding-right:250px}
 #toc{position:fixed;z-index:6;right:22px;display:flex;justify-content:flex-end}
@@ -369,6 +384,11 @@ body:has(#imgbox.drag){cursor:nwse-resize}
 .bd-w i{width:20px;border-radius:9px;background:var(--ink)}
 .bd-fs{font-weight:600;font-size:13px}
 @media (max-width:1100px){.bd-insp{top:56px;max-width:calc(100% - 32px)}}
+.board.narrow .bd-insp{top:56px;max-width:calc(100% - 32px)}
+.board.tiny .bd-tools{padding:3px;gap:0;max-width:calc(100% - 8px)}
+.board.tiny .bd-tools button{width:28px;height:30px}
+.board.tiny .bd-tools button svg.i{width:17px;height:17px}
+.board.tiny .bd-tools .sep{margin:0 1px}
 
 /* ---------- Việc cần làm ---------- */
 #tasksBtn{justify-content:flex-start;color:var(--mut);font-weight:500;flex:none;height:32px}

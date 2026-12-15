@@ -77,6 +77,9 @@ I18N_DICT.ja = {
   "Mở thư mục các trang": "ページのフォルダーを開く", "Sửa": "編集", "Gỡ liên kết": "リンクを解除", "Ảnh thường, mở được ở mọi nơi": "どこでも開ける普通の画像", "Ảnh vector, phóng to không bị vỡ": "拡大してもぼやけないベクター画像", "Để in hoặc gửi đi, giữ nguyên định dạng": "印刷や共有に。書式をそのまま保持", "Mở bằng trình duyệt web": "ウェブブラウザーで開けます", "Dùng cho Notion, Obsidian, GitHub": "Notion、Obsidian、GitHub 向け", "Chỉ có chữ, không định dạng": "テキストのみ、書式なし",
   "Sửa việc (chuột phải)": "タスクを編集（右クリック）",
   "Chưa xong từ trước": "以前の未完了", "Dời hết sang hôm nay": "すべて今日に移動", "Chuyển mọi việc còn dở sang hôm nay (Ctrl+Z để hoàn tác)": "未完了のタスクをすべて今日に移動 (Ctrl+Z で元に戻す)", "Xem thêm {n} việc": "あと {n} 件を表示", "Đã dời {n} việc sang hôm nay — Ctrl+Z để hoàn tác": "{n} 件を今日に移動しました — Ctrl+Z で元に戻せます", "+{n} việc": "他 {n} 件", "Gõ việc rồi Enter": "入力して Enter", "Bấm để tick, chuột phải để sửa": "クリックで完了、右クリックで編集", "Không mở được liên kết này": "このリンクを開けませんでした",
+  "Chưa xong từ trước": "以前の未完了", "Dời hết sang hôm nay": "すべて今日に移動", "Chuyển mọi việc còn dở sang hôm nay (Ctrl+Z để hoàn tác)": "未完了のタスクをすべて今日に移動 (Ctrl+Z で元に戻す)", "Xem thêm {n} việc": "あと {n} 件を表示", "Đã dời {n} việc sang hôm nay — Ctrl+Z để hoàn tác": "{n} 件を今日に移動しました — Ctrl+Z で元に戻せます", "+{n} việc": "他 {n} 件", "Gõ việc rồi Enter": "入力して Enter", "Bấm để tick, chuột phải để sửa": "クリックで完了、右クリックで編集", "Mở bên cạnh": "横に並べて開く",
+  "Chưa xong từ trước": "以前の未完了", "Dời hết sang hôm nay": "すべて今日に移動", "Chuyển mọi việc còn dở sang hôm nay (Ctrl+Z để hoàn tác)": "未完了のタスクをすべて今日に移動 (Ctrl+Z で元に戻す)", "Xem thêm {n} việc": "あと {n} 件を表示", "Đã dời {n} việc sang hôm nay — Ctrl+Z để hoàn tác": "{n} 件を今日に移動しました — Ctrl+Z で元に戻せます", "+{n} việc": "他 {n} 件", "Gõ việc rồi Enter": "入力して Enter", "Bấm để tick, chuột phải để sửa": "クリックで完了、右クリックで編集", "Đóng bên này": "こちら側を閉じる",
+  "Chưa xong từ trước": "以前の未完了", "Dời hết sang hôm nay": "すべて今日に移動", "Chuyển mọi việc còn dở sang hôm nay (Ctrl+Z để hoàn tác)": "未完了のタスクをすべて今日に移動 (Ctrl+Z で元に戻す)", "Xem thêm {n} việc": "あと {n} 件を表示", "Đã dời {n} việc sang hôm nay — Ctrl+Z để hoàn tác": "{n} 件を今日に移動しました — Ctrl+Z で元に戻せます", "+{n} việc": "他 {n} 件", "Gõ việc rồi Enter": "入力して Enter", "Bấm để tick, chuột phải để sửa": "クリックで完了、右クリックで編集", "Kéo để đổi độ rộng, bấm đúp để chia đều": "ドラッグで幅を変更、ダブルクリックで均等に分割",
   "Chưa xong từ trước": "以前の未完了", "Dời hết sang hôm nay": "すべて今日に移動", "Chuyển mọi việc còn dở sang hôm nay (Ctrl+Z để hoàn tác)": "未完了のタスクをすべて今日に移動 (Ctrl+Z で元に戻す)", "Xem thêm {n} việc": "あと {n} 件を表示", "Đã dời {n} việc sang hôm nay — Ctrl+Z để hoàn tác": "{n} 件を今日に移動しました — Ctrl+Z で元に戻せます", "+{n} việc": "他 {n} 件", "Gõ việc rồi Enter": "入力して Enter", "Bấm để tick, chuột phải để sửa": "クリックで完了、右クリックで編集", "Bạn tên là gì?": "お名前は?", "Bạn": "あなた", "Bảng vẽ": "ボード", "Bắt đầu": "はじめる", "Chào buổi chiều": "こんにちは", "Chào buổi sáng": "おはようございます", "Chào buổi trưa": "こんにちは", "Chào buổi tối": "こんばんは", "Chào mừng đến agnote": "agnote へようこそ", "Chọn giao diện bạn thích. Đổi lại sau ở nút Giao diện.": "好きな外観を選んでください。あとから外観ボタンで変更できます。", "Chọn ảnh đại diện": "プロフィール画像を選ぶ", "Cài đặt (Ctrl+,)": "設定 (Ctrl+,)", "Cài đặt": "設定", "Ghi chú": "ノート", "Ghi chú, bảng vẽ và việc cần làm — gọn trong một chỗ, lưu ngay trên máy bạn.": "ノート、ボード、タスクをひとつに。データはあなたの PC に保存されます。", "Lịch ngày, tuần, tháng": "日・週・月のカレンダー", "Nhập tên của bạn": "名前を入力", "Quay lại": "戻る", "Rất vui được gặp bạn!": "よろしくお願いします!", "Rất vui được gặp bạn, {n}!": "{n} さん、よろしくお願いします!", "Soạn thảo kiểu Word, gõ / để chèn": "Word のような編集、/ で挿入", "Tiếp tục": "次へ", "Tên hiển thị": "表示名", "Tên và ảnh đại diện hiện ở góc thanh bên. Bạn đổi lại được bất cứ lúc nào trong Cài đặt.": "名前と画像はサイドバーの隅に表示されます。設定からいつでも変更できます。", "Vào agnote": "agnote をはじめる", "Vẽ tay, sơ đồ, giấy note": "手書き、図、付箋", "Xem lại màn hình chào": "ようこそ画面をもう一度見る", "Đổi ảnh đại diện": "プロフィール画像を変更",
   'Xóa cả bảng': '表全体を削除', 'Xóa ảnh': '画像を削除'
 };
@@ -225,6 +228,12 @@ I18N_HELP.ja = [
   <li>ページ名の横の <b>+</b> でサブページを追加。<b>…</b> ボタンか右クリックでメニュー: ピン留め、エクスポート、削除…</li>
   <li>よく使うページを<b>ピン留め</b>すると、上の「ピン留め」に常に表示されます。</li>
   <li>上部のパスは今のページがどのページの中にあるかを示します。クリックすると親ページに戻ります。</li>
+</ul>
+<h4>ノートとボードを並べて開く</h4>
+<ul>
+  <li>ノートを開いているときに、サイドバーのボードを<b>右クリック</b> → <b>横に並べて開く</b>、または <kbd>Alt</kbd> + クリック。ボードからノートを開くときも同じです。</li>
+  <li>クリックした側が操作対象になり、ショートカットもその側に効きます。上端の色付きの線が使用中の側を示します。</li>
+  <li>中央の線をドラッグして幅を変更し、角の <b>×</b> で片側を閉じます。サイドバーで別のページをクリックすると、同じ種類の側だけが入れ替わります。</li>
 </ul>
 <h4>複数ページの選択と削除</h4>
 <ul>

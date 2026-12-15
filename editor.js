@@ -790,7 +790,7 @@ function createEditor(root, hooks) {
     const tl = e.target.closest('.tocblk a[data-h]');
     if (tl) { e.preventDefault(); const h = headsOf()[+tl.dataset.h]; if (h) (hooks.jumpTo ? hooks.jumpTo(h) : h.scrollIntoView({ behavior: 'smooth' })); return; }
     const pl = e.target.closest('.pagelink');
-    if (pl) { e.preventDefault(); if (!pl.classList.contains('dead')) hooks.openPage(pl.dataset.page); return; }
+    if (pl) { e.preventDefault(); if (!pl.classList.contains('dead')) hooks.openPage(pl.dataset.page, { side: e.altKey }); return; }
     const a = e.target.closest('a[href]:not(.pagelink)');
     if (a && (e.ctrlKey || e.metaKey)) { e.preventDefault(); hideLinkBar(); openLink(a); return; }
     if (a) showLinkBar(a); else hideLinkBar();
@@ -899,6 +899,7 @@ function createEditor(root, hooks) {
     },
     html() { return root.innerHTML.replace(/ class="sel"/g, '').replace(/<button class="tocx"[^>]*>×<\/button>/g, ''); },
     text() { return root.innerText; },
+    focusBack() { restoreRange(); },   // quay lại chỗ con trỏ lần trước
     focusStart() { root.focus(); const f = root.firstElementChild; if (f) caretIn(f, 0); },
     exec(cmd) {
       restoreRange();

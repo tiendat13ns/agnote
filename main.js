@@ -145,6 +145,7 @@ function initUpdater() {
   if (!app.isPackaged) return;
   try { ({ autoUpdater: updater } = require('electron-updater')); } catch { return; }
   updater.autoDownload = false;           // không tự tải: chờ người dùng bấm "Cập nhật ngay"
+  updater.allowPrerelease = false;        // bản thử (1.1.0-beta.1) cũng chỉ nhận bản chính thức
   updater.autoInstallOnAppQuit = false;   // không tự cài khi tắt app
   const send = s => { updState = s; if (win && !win.isDestroyed()) win.webContents.send('update', s); };
   updater.on('update-available', i => {
