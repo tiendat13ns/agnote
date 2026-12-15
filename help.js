@@ -119,6 +119,7 @@ I18N_HELP.vi = [
 <h4>Lịch</h4>
 <ul>
   <li>Chuyển xem <b>Ngày / Tuần / Tháng</b> ở góc trên. Bấm một ngày trên lịch để xem ngày đó, nhấp đúp để mở riêng ngày đó.</li>
+  <li>Chế độ <b>Tháng</b> là lưới cả tháng: bấm chỗ trống trong một ngày để gõ việc ngay tại đó, bấm vào việc để tick, chuột phải để sửa, kéo việc sang ô khác để dời ngày. Bấm số ngày (hoặc dòng "+3 việc") để mở riêng ngày đó.</li>
   <li>Vạch nhỏ dưới ngày là ngày đó có việc chưa xong, vạch mờ là đã xong hết. Rê chuột vào ngày để xem số việc.</li>
   <li>Công tắc <b>Lịch âm</b> để ẩn / hiện ngày âm. Mùng 1 và rằm được tô màu, ngày lễ có gạch chấm, ngày nghỉ lễ số màu đỏ. Rê chuột vào ngày để xem chi tiết.</li>
   <li>Phím tắt: <kbd>←</kbd> <kbd>→</kbd> lùi / tiến, <kbd>T</kbd> về hôm nay, <kbd>N</kbd> gõ việc mới.</li>

@@ -1,4 +1,4 @@
-// Việc cần làm: lịch tháng nhỏ bên trái + danh sách việc theo Ngày / Tuần / Tháng bên phải.
+// Việc cần làm: lịch tháng nhỏ bên trái + danh sách việc theo Ngày / Tuần bên phải; Tháng là lưới lớn chiếm trọn bề ngang.
 // Mỗi việc: tên, ngày, giờ (tùy chọn), màu, đánh dấu quan trọng. Việc chưa xong cứ nằm ở ngày cũ.
 function createTasks(host, hooks) {
   const COLORS = [['acc', 'var(--acc)', _t('Màu nhấn')], ['red', '#e5484d', _t('Đỏ')], ['orange', '#f76b15', _t('Cam')], ['yellow', '#e2a400', _t('Vàng')],
@@ -31,6 +31,9 @@ function createTasks(host, hooks) {
   const lateDone = new Set();
   let lateAll = false;
   const LATE_MAX = 5;
+  // Lưới tháng: ngày đang mở ô gõ nhanh ngay trong ô lịch (khung hẹp thì chế độ Tháng vẫn là danh sách)
+  let addDay = null, drawing = false;
+  const gridOn = () => mode === 'month' && !host.classList.contains('narrow');
   let hist = [], hi = -1, saveT = null;
 
   // ---------- Khung giao diện ----------
@@ -44,6 +47,7 @@ function createTasks(host, hooks) {
     <section class="tk-main">
       <div class="tk-head">
         <div class="tk-ttl"><h1></h1><div class="tk-sub"></div></div>
+        <button class="tk-tog tk-tog2" data-a="lunar" title="${_t('Ẩn / hiện ngày âm lịch')}"><span class="sw"></span>${_t('Lịch âm')}</button>
         <div class="tk-nav"><button data-a="prev" title="${_t('Trước (←)')}">${PREV}</button><button data-a="today" title="${_t('Về hôm nay (T)')}">${_t('Hôm nay')}</button><button data-a="next" title="${_t('Sau (→)')}">${NEXT}</button></div>
         <div class="tk-seg"><button data-m="day">${_t('Ngày')}</button><button data-m="week">${_t('Tuần')}</button><button data-m="month">${_t('Tháng')}</button></div>
       </div>
@@ -144,7 +148,8 @@ function createTasks(host, hooks) {
   function render() {
     today = key(new Date());
     host.classList.toggle('nolunar', !showLunar);
-    $('.tk-tog').classList.toggle('on', showLunar);
+    host.querySelectorAll('.tk-tog').forEach(b => b.classList.toggle('on', showLunar));
+    host.classList.toggle('mgrid', gridOn());
     const r = range(), inR = new Set(mode === 'day' ? [] : r);
     // Lịch tháng nhỏ
     $('.tk-mtitle').textContent = F.month(mview.getFullYear(), mview.getMonth());
@@ -167,11 +172,10 @@ function createTasks(host, hooks) {
     const wk = [0, 1, 2, 3, 4, 5, 6].map(i => key(add(monday(parse(today)), i))), wt = tasks.filter(t => wk.includes(t.date));
     $('.tk-sum').innerHTML = `<div>${_t('Hôm nay còn <b>{n}</b> việc', { n: left(today) })}</div><div>${_t('Ngày mai có <b>{n}</b> việc', { n: tasks.filter(t => t.date === key(add(parse(today), 1))).length })}</div><div>${_t('Tuần này xong <b>{n}</b> việc', { n: wt.filter(t => t.done).length + '/' + wt.length })}</div>`;
     // Tiêu đề + chế độ
-    const h = heading();
-    $('.tk-head h1').textContent = h.h;
-    $('.tk-sub').textContent = h.s;
+    paintHead();
     host.querySelectorAll('[data-m]').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
     addIn.placeholder = _t('Thêm việc cho {d}…  (vd: 14:00 Họp nhóm · 9h-11h Học AWS · !Việc gấp)', { d: dayLabel(sel) });
+    if (gridOn()) return renderMonth();
     // Danh sách
     let html = '';
     for (const k of r) {
@@ -186,6 +190,78 @@ function createTasks(host, hooks) {
     if (!html || (mode === 'day' && !onDay(sel).length)) html = `<div class="tk-empty">${mode === 'month' ? _t('Tháng này chưa có việc nào.') : _t('Chưa có việc nào cho {d}.', { d: dayLabel(sel) })}<br><span>${_t('Gõ vào ô phía trên rồi nhấn Enter để thêm.')}</span></div>` + (mode === 'day' ? '' : html);
     list.innerHTML = lateHtml() + html;
   }
+  function paintHead() {
+    const h = heading();
+    $('.tk-head h1').textContent = h.h;
+    $('.tk-sub').textContent = h.s;
+  }
+
+  // ---------- Lưới tháng ----------
+  const HEAD_H = 30, CHIP_H = 22, MIN_ROW = 78;
+  let fit = 3;
+  function renderMonth() {
+    const first = parse(sel.slice(0, 8) + '01'), start = monday(first);
+    const days = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+    const weeks = Math.ceil((Math.round((first - start) / 864e5) + days) / 7);
+    const rowH = Math.max(MIN_ROW, (list.clientHeight - 48) / weeks);
+    fit = Math.max(1, Math.floor((rowH - HEAD_H - 4) / CHIP_H));
+    const typed = list.querySelector('.tk-mcin')?.value || '';
+    let h = DOW.slice(1).concat(DOW[0]).map(d => `<span class="dw">${d}</span>`).join('');
+    for (let i = 0; i < weeks * 7; i++) h += cellHtml(key(add(start, i)), first.getMonth());
+    drawing = true;
+    list.innerHTML = `<div class="tk-mgrid" style="grid-template-rows:26px repeat(${weeks},minmax(${MIN_ROW}px,1fr))">${h}</div>${openId && byId(openId) ? editHtml(byId(openId)) : ''}`;
+    drawing = false;
+    if (openId) placeEdit();
+    if (addDay) { const i = list.querySelector('.tk-mcin'); if (i) { i.value = typed; i.focus(); } else addDay = null; }
+  }
+  function cellHtml(k, month) {
+    const d = parse(k), lu = Lunar.info(d), ts = onDay(k), adding = k === addDay;
+    const slots = fit - (lu.holiday ? 1 : 0) - (adding ? 1 : 0);
+    const n = ts.length <= slots ? ts.length : Math.max(0, slots - 1);
+    const cls = ['tk-mc', d.getMonth() !== month && 'out', k === today && 'today', k < today && 'past', lu.off && 'off', (lu.d === 1 || lu.d === 15) && 'l1'].filter(Boolean).join(' ');
+    return `<div class="${cls}" data-day="${k}"><div class="tk-mch"><button class="tk-mn" data-go="${k}" title="${esc(F.full(d))}">${d.getDate()}</button><span class="lu" title="${esc(_t('Âm lịch {x}', { x: lu.full }))}">${lu.label}</span></div>` +
+      (lu.holiday ? `<div class="tk-mh" title="${esc(lu.holiday)}">${esc(lu.holiday)}</div>` : '') +
+      ts.slice(0, n).map(chipHtml).join('') +
+      (ts.length > n ? `<button class="tk-mmore" data-go="${k}">${_t('+{n} việc', { n: ts.length - n })}</button>` : '') +
+      (adding ? `<input class="tk-mcin" placeholder="${_t('Gõ việc rồi Enter')}" autocomplete="off" spellcheck="false">` : '') + '</div>';
+  }
+  function chipHtml(t) {
+    const tip = `${t.start ? t.start + (t.end ? '–' + t.end : '') + '  ' : ''}${t.title}\n${_t('Bấm để tick, chuột phải để sửa')}`;
+    return `<div class="tk-chip${t.done ? ' done' : ''}${t.id === openId ? ' open' : ''}" data-id="${t.id}" draggable="true" style="--c:${colorOf(t.color)}" title="${esc(tip)}"><i></i>${t.start ? `<b>${t.start}</b>` : ''}<span class="tk-tt">${esc(t.title)}</span>${t.imp ? '<em>!</em>' : ''}</div>`;
+  }
+  // Chỉ vẽ lại một ô: các ô khác giữ nguyên nên cú bấm đang dở sang ô bên vẫn ăn
+  function refreshCell(k) {
+    const c = list.querySelector(`.tk-mc[data-day="${k}"]`);
+    if (!c) return;
+    drawing = true;
+    c.outerHTML = cellHtml(k, parse(sel).getMonth());
+    drawing = false;
+    paintHead();
+  }
+  function openAdd(k) {
+    closeAdd(true); // ô đang gõ dở ở ngày khác: lưu lại trước khi chuyển, không bao giờ để mất chữ
+    addDay = k;
+    refreshCell(k);
+    list.querySelector('.tk-mcin')?.focus();
+  }
+  function closeAdd(save) {
+    const k = addDay, i = list.querySelector('.tk-mcin');
+    if (!k) return;
+    if (save && i && i.value.trim()) pushTask(i.value, k);
+    addDay = null;
+    refreshCell(k);
+  }
+  // Khung sửa nổi cạnh việc đang chọn, không tràn khỏi lưới
+  function placeEdit() {
+    const box = list.querySelector('.tk-edit'), chip = list.querySelector(`.tk-chip[data-id="${openId}"]`) || list.querySelector(`.tk-mc[data-day="${byId(openId).date}"]`);
+    if (!box) return;
+    const L = list.getBoundingClientRect(), c = (chip || list).getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight;
+    const below = c.bottom - L.top + 6, y = below + h < list.clientHeight - 8 ? below : Math.max(8, c.top - L.top - h - 6);
+    box.style.left = Math.max(8, Math.min(c.left - L.left, list.clientWidth - w - 8)) + 'px';
+    box.style.top = y + list.scrollTop + 'px';
+  }
+  const goDay = k => { mode = 'day'; localStorage.setItem('np_tmode', 'day'); select(k); fadeList(); };
+
   const late = () => tasks.filter(t => t.date < today && (!t.done || lateDone.has(t.id))).sort((a, b) => b.date.localeCompare(a.date) || order(a, b));
   function lateHtml() {
     if (mode !== 'day' || sel !== today) return '';
@@ -213,8 +289,10 @@ function createTasks(host, hooks) {
       (t.imp ? `<span class="tk-imp" title="${_t('Quan trọng')}">!</span>` : '') +
       (withDay ? `<span class="tk-when">${cap(dayLabel(t.date))}</span>` : '') +
       `<button class="tk-editbtn" title="${_t('Sửa việc (chuột phải)')}">${PEN}</button></div>`;
-    if (t.id === openId) {
-      h += `<div class="tk-edit" data-id="${t.id}">
+    return t.id === openId ? h + editHtml(t) : h;
+  }
+  function editHtml(t) {
+    return `<div class="tk-edit" data-id="${t.id}">
         <input class="tk-e-title" value="${esc(t.title)}" placeholder="${_t('Tên việc')}" autocomplete="off" spellcheck="false">
         <div class="tk-f">
           <label>${_t('Ngày')} <input type="date" class="tk-e-date" value="${t.date}"></label>
@@ -229,8 +307,6 @@ function createTasks(host, hooks) {
           <button class="tk-close primary">${_t('Xong')}</button>
         </div>
       </div>`;
-    }
-    return h;
   }
 
   // ---------- Thao tác ----------
@@ -251,15 +327,18 @@ function createTasks(host, hooks) {
   }
   // Đổi chế độ / ngày: danh sách hiện dần lên thay vì đổi cái rụp
   const fadeList = () => Motion.enter(list, { y: 6, scale: 1, duration: 200 });
-  function setMode(m) { if (m === mode) return; mode = m; localStorage.setItem('np_tmode', m); render(); fadeList(); }
+  function setMode(m) { if (m === mode) return; closeAdd(true); mode = m; openId = null; localStorage.setItem('np_tmode', m); render(); fadeList(); }
   function addTask() {
     const raw = addIn.value;
     if (!raw.trim()) return;
-    const q = parseQuick(raw);
-    tasks.push({ id: uid(), title: q.title, date: sel, start: q.start, end: q.end, color: 'acc', imp: q.imp, done: false, created: Date.now() });
+    pushTask(raw, sel);
     addIn.value = '';
-    commit();
     render();
+  }
+  function pushTask(raw, day) {
+    const q = parseQuick(raw);
+    tasks.push({ id: uid(), title: q.title, date: day, start: q.start, end: q.end, color: 'acc', imp: q.imp, done: false, created: Date.now() });
+    commit();
   }
   function update(id, patch, { rerender = true } = {}) {
     const t = byId(id);
@@ -284,6 +363,7 @@ function createTasks(host, hooks) {
     if (!range().includes(k)) hooks.toast(_t('Đã chuyển sang {d}', { d: dayLabel(k) }));
   }
   function toggleOpen(id) {
+    closeAdd(true);
     openId = openId === id ? null : id;
     render();
     if (openId) {
@@ -305,20 +385,23 @@ function createTasks(host, hooks) {
     }
     const lt = e.target.closest('[data-late]');
     if (lt) { if (lt.dataset.late === 'move') moveLate(); else { lateAll = true; render(); } return; }
+    const go = e.target.closest('[data-go]');
+    if (go) { closeAdd(true); openId = null; return goDay(go.dataset.go); }
+    if (gridOn() && openId && !e.target.closest('.tk-edit')) { openId = null; if (!e.target.closest('[data-m]')) return render(); }
     const m = e.target.closest('[data-m]');
     if (m) return setMode(m.dataset.m);
     const cell = e.target.closest('.tk-cell');
     if (cell) return select(cell.dataset.day, { keepMonth: parse(cell.dataset.day).getMonth() === mview.getMonth() });
     const pick = e.target.closest('[data-pick]');
     if (pick) { sel = pick.dataset.pick; render(); addIn.focus(); return; }
-    const row = e.target.closest('.tk-row');
+    const row = e.target.closest('.tk-row,.tk-chip');
     // Bấm bất kỳ đâu trên dòng = tick / bỏ tick; nút bút chì (hoặc chuột phải) mới mở khung sửa
     if (row) {
       if (e.target.closest('.tk-editbtn')) return toggleOpen(row.dataset.id);
       const t = byId(row.dataset.id);
       if (row.closest('.tk-late')) lateDone.add(t.id);
       update(t.id, { done: !t.done, doneAt: t.done ? null : Date.now() });
-      if (t.done) Motion.pop(list.querySelector(`.tk-row[data-id="${t.id}"] .tk-chk`));
+      if (t.done) Motion.pop(list.querySelector(`:is(.tk-row,.tk-chip)[data-id="${t.id}"] :is(.tk-chk,i)`));
       return;
     }
     const ed = e.target.closest('.tk-edit');
@@ -329,10 +412,14 @@ function createTasks(host, hooks) {
       else if (e.target.closest('.tk-impbtn')) update(id, { imp: !t.imp });
       else if (e.target.closest('.tk-del')) removeTask(id);
       else if (e.target.closest('.tk-close')) { openId = null; render(); }
+      return;
     }
+    // Lưới tháng: bấm chỗ trống trong một ngày để gõ việc ngay tại đó
+    const mc = e.target.closest('.tk-mc');
+    if (mc && !e.target.closest('.tk-mcin')) openAdd(mc.dataset.day);
   });
   host.addEventListener('contextmenu', e => {
-    const row = e.target.closest('.tk-row');
+    const row = e.target.closest('.tk-row,.tk-chip');
     if (!row) return;
     e.preventDefault();
     if (openId !== row.dataset.id) toggleOpen(row.dataset.id);
@@ -347,7 +434,7 @@ function createTasks(host, hooks) {
     const id = e.target.closest('.tk-edit').dataset.id, t = byId(id);
     if (!t) return;
     t.title = e.target.value;
-    const tt = list.querySelector(`.tk-row[data-id="${id}"] .tk-tt`);
+    const tt = list.querySelector(`:is(.tk-row,.tk-chip)[data-id="${id}"] .tk-tt`);
     if (tt) tt.textContent = t.title;
   });
   host.addEventListener('change', e => {
@@ -366,6 +453,11 @@ function createTasks(host, hooks) {
       else if (e.key === 'Escape') { addIn.value = ''; addIn.blur(); }
       return;
     }
+    if (e.target.classList.contains('tk-mcin')) {
+      if (e.key === 'Enter') { e.preventDefault(); const k = addDay; closeAdd(true); openAdd(k); }
+      else if (e.key === 'Escape') { e.preventDefault(); closeAdd(false); }
+      return;
+    }
     if (e.target.classList.contains('tk-e-title') && (e.key === 'Enter' || e.key === 'Escape')) {
       e.preventDefault();
       e.target.dispatchEvent(new Event('change', { bubbles: true }));
@@ -374,16 +466,21 @@ function createTasks(host, hooks) {
     }
   });
 
+  // Bấm ra ngoài ô gõ nhanh: có chữ thì lưu luôn (chuyển sang cửa sổ khác thì cứ để nguyên)
+  host.addEventListener('focusout', e => {
+    if (!drawing && e.target.classList.contains('tk-mcin') && document.hasFocus()) closeAdd(true);
+  });
+
   // Kéo một việc thả vào ngày khác (trên lịch nhỏ hoặc trong danh sách)
   let dragId = null;
   host.addEventListener('dragstart', e => {
-    const row = e.target.closest && e.target.closest('.tk-row');
+    const row = e.target.closest && e.target.closest('.tk-row,.tk-chip');
     if (!row) return;
     dragId = row.dataset.id;
     e.dataTransfer.effectAllowed = 'move';
     e.dataTransfer.setData('text/plain', byId(dragId)?.title || '');
   });
-  const dropTarget = e => e.target.closest && e.target.closest('.tk-cell,.tk-day');
+  const dropTarget = e => e.target.closest && e.target.closest('.tk-cell,.tk-day,.tk-mc');
   host.addEventListener('dragover', e => {
     const t = dragId && dropTarget(e);
     if (!t) return;
@@ -410,13 +507,18 @@ function createTasks(host, hooks) {
     else if (c || e.altKey) return;
     else if (k === 'arrowleft' || k === 'arrowright') { e.preventDefault(); shift(k === 'arrowright' ? 1 : -1); }
     else if (k === 't') { e.preventDefault(); select(today); }
-    else if (k === 'n') { e.preventDefault(); addIn.focus(); }
+    else if (k === 'n') { e.preventDefault(); gridOn() ? openAdd(sel) : addIn.focus(); }
     else if (k === 'delete' && openId) { e.preventDefault(); removeTask(openId); }
     else if (k === 'escape' && openId) { openId = null; render(); }
   });
 
   // Khung hẹp (cửa sổ nhỏ): lịch lên trên và chỉ còn tuần đang chọn, danh sách chiếm trọn bề ngang
-  new ResizeObserver(([e]) => { if (e.contentRect.width) host.classList.toggle('narrow', e.contentRect.width < 700); }).observe(host);
+  new ResizeObserver(([e]) => {
+    if (!e.contentRect.width) return;
+    const was = host.classList.contains('narrow'), now = e.contentRect.width < 700;
+    host.classList.toggle('narrow', now);
+    if (mode === 'month' && (was !== now || !now)) render();
+  }).observe(host);
 
   // Qua nửa đêm thì cập nhật "hôm nay"
   setInterval(() => { if (key(new Date()) !== today) { const was = sel === today; today = key(new Date()); if (was) sel = today; render(); count(); } }, 30000);
@@ -432,6 +534,6 @@ function createTasks(host, hooks) {
     today: () => tasks.filter(t => t.date === key(new Date())).map(t => ({ ...t, c: colorOf(t.color) })),
     goToday() { today = key(new Date()); sel = today; mview = parse(today.slice(0, 8) + '01'); },
     get lunar() { return showLunar; },
-    flush: () => (saveT ? flush() : Promise.resolve())
+    flush() { closeAdd(true); return saveT ? flush() : Promise.resolve(); }
   };
 }

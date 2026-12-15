@@ -485,6 +485,48 @@ body:has(#imgbox.drag){cursor:nwse-resize}
 .tk-del:hover{background:color-mix(in srgb,#e5484d 12%,transparent)}
 .tk-close{height:30px;font-size:13px;padding:0 14px}
 
+/* Lưới tháng: cả tháng trên một màn hình, việc là các thẻ nhỏ trong ô ngày */
+#tasksWrap.mgrid{grid-template-columns:minmax(0,1fr)}
+.mgrid .tk-side,.mgrid .tk-add,#tasksWrap:not(.mgrid) .tk-tog2{display:none}
+.mgrid .tk-head{padding:16px 24px 10px}
+.mgrid .tk-list{position:relative;padding:0 24px 20px}
+.tk-mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));min-height:100%}
+.tk-mgrid .dw{font-size:12px;font-weight:600;color:var(--mut);text-align:center}
+.tk-mgrid .dw:nth-child(7){color:#e5484d}
+.tk-mc{border:solid var(--line);border-width:1px 0 0 1px;padding:3px 4px 2px;display:flex;flex-direction:column;gap:2px;min-width:0;overflow:hidden;cursor:pointer;transition:background-color .12s}
+.tk-mc:nth-child(7n){border-right-width:1px}
+.tk-mc:nth-last-child(-n+7){border-bottom-width:1px}
+.tk-mc:nth-child(8){border-top-left-radius:12px}
+.tk-mc:nth-child(14){border-top-right-radius:12px}
+.tk-mc:nth-last-child(7){border-bottom-left-radius:12px}
+.tk-mc:last-child{border-bottom-right-radius:12px}
+.tk-mc:hover{background:color-mix(in oklab,var(--hov) 45%,transparent)}
+.tk-mc.out{background:var(--surface)}
+.tk-mc.out .tk-mch,.tk-mc.out .tk-chip,.tk-mc.out .tk-mh{opacity:.5}
+.tk-mc.drop{background:var(--accs);box-shadow:inset 0 0 0 2px var(--acc)}
+.tk-mch{display:flex;align-items:center;justify-content:space-between;height:25px;flex:none}
+.tk-mn{height:24px;min-width:24px;padding:0 5px;border-radius:12px;font-size:13px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.tk-mc.off .tk-mn{color:#e5484d}
+.tk-mc.today .tk-mn{background:var(--acc);color:var(--acc-ink)}
+.tk-mc .lu{font-size:11px;color:var(--mut);padding-right:3px}
+.tk-mc.l1 .lu{color:var(--acc);font-weight:700}
+.nolunar .tk-mc .lu{display:none}
+.tk-mh,.tk-chip{height:20px;line-height:20px;font-size:12px;border-radius:5px;padding:0 6px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-mh{color:#e5484d;background:color-mix(in srgb,#e5484d 11%,transparent);font-weight:600}
+.tk-chip{display:flex;align-items:center;gap:5px;color:var(--ink);background:color-mix(in oklab,var(--c) 17%,var(--page));user-select:none}
+.tk-chip:hover,.tk-chip.open{background:color-mix(in oklab,var(--c) 30%,var(--page))}
+.tk-chip i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--c);flex:none}
+.tk-chip b{font-weight:600;font-variant-numeric:tabular-nums;flex:none}
+.tk-chip .tk-tt{overflow:hidden;text-overflow:ellipsis}
+.tk-chip em{font-style:normal;font-weight:800;color:#e5484d;flex:none}
+.tk-chip.done{color:var(--mut);background:color-mix(in oklab,var(--c) 7%,var(--page))}
+.tk-chip.done i{background:var(--c)}
+.tk-chip.done .tk-tt{color:var(--mut);text-decoration:line-through}
+.tk-chip.done em{opacity:.4}
+.tk-mmore{height:20px;padding:0 6px;font-size:12px;font-weight:600;color:var(--mut);justify-content:flex-start;flex:none}
+.tk-mcin{height:22px;min-width:0;width:100%;border:1px solid var(--ring);border-radius:5px;padding:0 6px;font-size:12px;background:var(--page);color:var(--ink);outline:none;box-shadow:0 0 0 2px var(--accs);user-select:text;flex:none}
+.mgrid .tk-edit{position:absolute;z-index:4;margin:0;width:min(530px,calc(100% - 16px));background:var(--page);box-shadow:0 14px 44px rgba(0,0,0,.24)}
+
 /* Khung hẹp: lịch nằm trên, chỉ hiện tuần đang chọn (lật sang tháng khác thì hiện đủ tháng để chọn ngày) */
 #tasksWrap.narrow{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
 .narrow .tk-side{border-right:0;border-bottom:1px solid var(--line);padding:8px 16px 10px;gap:4px;max-height:55vh;position:relative}
