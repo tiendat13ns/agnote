@@ -1,6 +1,9 @@
 // Trang vẽ: bảng trắng vô hạn (kiểu Freeform). Mọi thứ là đối tượng vector lưu trong JSON.
 // hooks: onChange(), active() -> bool, pickImage() -> Promise<File|null>, toast(msg)
+// Đồ đã chép, dùng chung cho mọi bảng vẽ đang mở: chép ở bảng này dán được sang bảng kia
+let bdClip = null, bdCount = 0;
 function createBoard(host, hooks) {
+  const SHADOW = 'bdShadow' + ++bdCount;   // mỗi bảng một id, bảng đang ẩn không làm mất bóng của bảng kia
   const NS = 'http://www.w3.org/2000/svg';
   const INK = 'ink';
   const COLORS = [[INK, _t('Mực (theo giao diện)')], ['#8b8d98', _t('Xám')], ['#e5484d', _t('Đỏ')], ['#f76b15', 'Cam'], ['#f5b301', _t('Vàng')], ['#2f9e5b', _t('Xanh lá')], ['#12a594', _t('Xanh ngọc')], ['#0b84e0', _t('Xanh dương')], ['#6e56cf', _t('Tím')], ['#d6409f', _t('Hồng')]];
@@ -20,7 +23,7 @@ function createBoard(host, hooks) {
 
   let items = [], assets = {}, view = { x: 0, y: 0, z: 1 };
   let sel = new Set(), tool = 'select', editing = null, drag = null, space = false;
-  let marq = null, hoverTarget = null, eraserPos = null, clip = null;
+  let marq = null, hoverTarget = null, eraserPos = null;
   let hist = [], hi = -1;
   const nodes = new Map();
 
@@ -29,7 +32,7 @@ function createBoard(host, hooks) {
     ['shape', 'square', _t('Hình khối (R)')], ['line', 'arrow', _t('Mũi tên nối (L)')], ['sticky', 'sticky', _t('Giấy note (N)')], ['text', 'text', _t('Chữ (T)')], ['image', 'image', _t('Ảnh (I)')], '|',
     ['undo', 'undo', _t('Hoàn tác (Ctrl+Z)')], ['redo', 'redo', _t('Làm lại (Ctrl+Y)')]];
   host.classList.add('board');
-  host.innerHTML = `<svg class="bd-svg"><defs><filter id="bdShadow" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity=".2"/></filter></defs><g class="bd-world"><g class="bd-items"></g><g class="bd-ui"></g></g></svg>
+  host.innerHTML = `<svg class="bd-svg"><defs><filter id="${SHADOW}" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity=".2"/></filter></defs><g class="bd-world"><g class="bd-items"></g><g class="bd-ui"></g></g></svg>
     <div class="bd-hint">${_t('Chọn công cụ ở thanh bên dưới để bắt đầu. Nhấp đúp vào chỗ trống để gõ chữ.')}<br>${_t('Giữ <b>Space</b> rồi kéo (hoặc lăn chuột) để di chuyển, <b>Ctrl + lăn chuột</b> để phóng to.')}</div>
     <div class="bd-insp" hidden></div>
     <div class="bd-tools">${TOOLS.map(t => (t === '|' ? '<span class="sep"></span>' : `<button data-tool="${t[0]}" title="${t[2]}">${icon(t[1])}</button>`)).join('')}</div>
@@ -182,7 +185,7 @@ function createBoard(host, hooks) {
       return sh + `<foreignObject x="${x}" y="${y}" width="${w}" height="${h}">${txHtml(it, exp)}</foreignObject>`;
     }
     if (it.t === 'sticky') {
-      return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" style="fill:${it.color}" filter="url(#bdShadow)"/><foreignObject x="${x}" y="${y}" width="${w}" height="${h}">${txHtml(it, exp)}</foreignObject>`;
+      return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" style="fill:${it.color}" filter="url(#${exp ? 'bdShadow' : SHADOW})"/><foreignObject x="${x}" y="${y}" width="${w}" height="${h}">${txHtml(it, exp)}</foreignObject>`;
     }
     if (it.t === 'text') return `<foreignObject x="${x}" y="${y}" width="${w}" height="${Math.max(h, 10)}" style="overflow:visible">${txHtml(it, exp)}</foreignObject>`;
     if (it.t === 'image') return `<image href="${assets[it.src] || ''}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/>`;
@@ -339,10 +342,10 @@ function createBoard(host, hooks) {
     const its = selItems();
     if (!its.length) return false;
     const used = new Set(its.filter(i => i.t === 'image').map(i => i.src));
-    clip = { items: clone(its), assets: Object.fromEntries([...used].map(k => [k, assets[k]])), n: 0 };
+    bdClip = { items: clone(its), assets: Object.fromEntries([...used].map(k => [k, assets[k]])), n: 0 };
     return true;
   }
-  function pasteClip(src = clip) {
+  function pasteClip(src = bdClip) {
     if (!src) return;
     src.n = (src.n || 0) + 1;
     const d = 24 * src.n / view.z, map = {};
@@ -366,7 +369,7 @@ function createBoard(host, hooks) {
     commit();
     renderInsp();
   }
-  function duplicate() { const keep = clip; if (copy()) { const c = clip; clip = keep; pasteClip(c); } }
+  function duplicate() { const keep = bdClip; if (copy()) { const c = bdClip; bdClip = keep; pasteClip(c); } }
   function order(where) {
     const its = selItems();
     if (!its.length) return;
@@ -846,7 +849,7 @@ function createBoard(host, hooks) {
     if (!hooks.active() || editing || typing(e.target)) return;
     const f = [...e.clipboardData.files].find(f => f.type.startsWith('image/'));
     if (f) { e.preventDefault(); addImage(f, viewCenter()); return; }
-    if (clip) { e.preventDefault(); pasteClip(); return; }
+    if (bdClip) { e.preventDefault(); pasteClip(); return; }
     const txt = e.clipboardData.getData('text/plain');
     if (txt.trim()) {
       e.preventDefault();

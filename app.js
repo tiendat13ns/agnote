@@ -173,14 +173,10 @@ const showView = el => Motion.enter(el, { y: 8, scale: 1, duration: 240 });
 
 // ---------- Dữ liệu trang ----------
 let pages = {};
-// cur: trang đang thao tác. Mở cạnh nhau thì mỗi ngăn giữ một trang và tự lưu riêng:
-// ngăn text (ghi chú) và ngăn board (bảng vẽ). Nội dung, cờ chưa lưu, hẹn giờ lưu luôn đi theo ngăn, không theo cur.
+// cur: trang đang thao tác. Màn hình có hai ngăn (P[0], P[1]), mỗi ngăn có đủ khung ghi chú và khung bảng vẽ riêng.
+// Nội dung, cờ chưa lưu, hẹn giờ lưu luôn đi theo ngăn, không theo cur.
 let cur = null;
-const KINDS = ['text', 'board'];
-const slots = { text: { page: null, dirty: false, t: 0 }, board: { page: null, dirty: false, t: 0 } };
 const kindOf = p => (p.type === 'board' ? 'board' : 'text');
-const other = k => (k === 'board' ? 'text' : 'board');
-const isSplit = () => !!(slots.text.page && slots.board.page);
 const expanded = new Set(ls.get('exp', []));
 const saveExp = () => ls.set('exp', [...expanded]);
 const titleOf = p => (p && p.title) || _t('Không tiêu đề');
@@ -189,29 +185,48 @@ const kids = pid => Object.values(pages).filter(p => parentOf(p) === (pid || nul
 function ancestors(p) { const a = []; let x = p && pages[parentOf(p)]; while (x && a.length < 50) { a.unshift(x); x = pages[parentOf(x)]; } return a; }
 function descendants(id) { return [id, ...kids(id).flatMap(k => descendants(k.id))]; }
 
-const titleEl = $('#title'), bTitle = $('#bTitle'), scroller = $('#scroller'), nav = $('#nav'), boardWrap = $('#boardWrap');
+const nav = $('#nav');
 const isBoard = () => cur && cur.type === 'board';
-const ed = createEditor($('#editor'), {
-  onChange: () => changed('text'),
-  onSelection: syncToolbar,
-  onImage: showImgBar,
-  openPage: (id, o) => open(id, o),
-  openLink: async u => { if (!(await db.openLink(u).catch(() => false))) toast(_t('Không mở được liên kết này')); },
-  newSubpage: async type => { const p = slots.text.page; if (!p) return null; const m = await newPage(p.id, { go: false, type }); return { id: m.id, title: '' }; },
-  pickImage,
-  saveAsset: d => saveAsset(d),
-  ask,
-  pageTitle: id => (pages[id] ? pages[id].title || '' : null),
-  jumpTo: h => jumpTo(h)
+// Ngăn thứ hai là bản sao của ngăn đầu, id thêm số 2
+{
+  const el = $('#pane').cloneNode(true);
+  el.id += '2';
+  el.querySelectorAll('[id]').forEach(x => { x.id += '2'; });
+  $('#panes').append(el);
+}
+const P = ['', '2'].map(n => {
+  const g = id => $('#' + id + n);
+  const p = { el: g('pane'), scroller: g('scroller'), title: g('title'), editor: g('editor'), toc: g('toc'), boardWrap: g('boardWrap'), bTitle: g('bTitle'), page: null, dirty: false, t: 0, heads: [], tocOn: -1 };
+  p.ed = createEditor(p.editor, {
+    onChange: () => changed(p, 'text'),
+    onSelection: () => { if (p === T) syncToolbar(); },
+    onImage: img => { if (p === T) showImgBar(img); },
+    openPage: (id, o) => open(id, o),
+    openLink: async u => { if (!(await db.openLink(u).catch(() => false))) toast(_t('Không mở được liên kết này')); },
+    newSubpage: async type => { if (!isText(p)) return null; const m = await newPage(p.page.id, { go: false, type }); return { id: m.id, title: '' }; },
+    pickImage,
+    saveAsset: d => saveAsset(d),
+    ask,
+    pageTitle: id => (pages[id] ? pages[id].title || '' : null),
+    jumpTo: h => jumpTo(p, h)
+  });
+  p.bd = createBoard(g('boardView'), {
+    onChange: () => changed(p, 'board'),
+    active: () => isBoard() && p.page === cur && modal.hidden,
+    pickImage,
+    saveAsset: d => saveAsset(d),
+    toast
+  });
+  return p;
 });
-
-const bd = createBoard($('#boardView'), {
-  onChange: () => changed('board'),
-  active: () => isBoard() && modal.hidden,
-  pickImage,
-  saveAsset: d => saveAsset(d),
-  toast
-});
+const isText = p => !!p.page && kindOf(p.page) === 'text';
+const isDraw = p => !!p.page && kindOf(p.page) === 'board';
+const isSplit = () => P.every(p => p.page);
+let A = P[0];   // ngăn đang dùng
+let T = P[0];   // ngăn ghi chú mà thanh công cụ tác động: ngăn đang dùng, hoặc ngăn kia nếu ngăn đang dùng là bảng vẽ
+const finishEdits = () => P.forEach(p => p.bd.finishEdit());
+// Vừa chép chữ ở ghi chú thì Ctrl+V ở bảng vẽ phải dán chữ đó, không dán lại hình đã chép trước
+for (const t of ['copy', 'cut']) document.addEventListener(t, () => { bdClip = null; });
 
 const tasksWrap = $('#tasksWrap');
 const tk = createTasks(tasksWrap, {
@@ -249,7 +264,7 @@ function renderToday() {
 todayEl.onclick = () => { tk.goToday(); openTasks(); };
 setInterval(renderToday, 60000);
 async function openTasks() {
-  bd.finishEdit();
+  finishEdits();
   await saveNow();
   if (cur) back = isSplit() ? pairIds() : null;   // bấm lại một trong hai trang thì mở lại cả cặp
   clearSlots();
@@ -268,59 +283,60 @@ const leaveTasks = () => { tasksWrap.hidden = true; $('#tasksBtn').classList.rem
 $('#tasksBtn').onclick = openTasks;
 
 function setStatus(s) { $('#status').textContent = s; }
-function changed(k) {
-  const s = slots[k];
-  if (!s.page) return;
-  s.dirty = true;
+function changed(p, k) {
+  if (!p.page || kindOf(p.page) !== k) return;   // hẹn giờ của trang cũ, ngăn đã chuyển sang trang khác loại
+  p.dirty = true;
   setStatus(_t('Đang lưu…'));
-  clearTimeout(s.t);
-  s.t = setTimeout(() => saveSlot(k), 700);
-  if (k === 'board') { if (isSplit()) ls.set('peek', bd.peeking()); return; }
-  clearTimeout(changed.w);
-  changed.w = setTimeout(() => { updateWords(); renderToc(); }, 300);
+  clearTimeout(p.t);
+  p.t = setTimeout(() => saveSlot(p), 700);
+  if (k === 'board') { notePeek(); return; }
+  clearTimeout(p.w);
+  p.w = setTimeout(() => { updateWords(); renderToc(p); }, 300);
   requestAnimationFrame(refreshImg);
 }
 // Nội dung được lấy ngay khi gọi (trước await đầu tiên), nên gọi xong có thể nạp trang khác vào ngăn
-async function saveSlot(k) {
-  const s = slots[k], m = s.page;
-  clearTimeout(s.t);
-  if (!m || !s.dirty) return;
-  s.dirty = false;
-  const board = k === 'board';
-  m.title = (board ? bTitle : titleEl).value.trim();
+async function saveSlot(p) {
+  const m = p.page;
+  clearTimeout(p.t);
+  if (!m || !p.dirty) return;
+  p.dirty = false;
+  const board = kindOf(m) === 'board';
+  m.title = (board ? p.bTitle : p.title).value.trim();
   m.updated = Date.now();
-  m.text = (board ? bd.text() : ed.text()).slice(0, 20000);
-  const content = board ? bd.serialize() : ed.html();
-  try { await db.save(m, content); if (m === s.page && !KINDS.some(x => slots[x].dirty)) setStatus(_t('Đã lưu')); }
-  catch (e) { if (m === s.page) s.dirty = true; setStatus(_t('Lỗi khi lưu!')); toast(_t('Không lưu được: {e}', { e: e.message })); }
+  m.text = (board ? p.bd : p.ed).text().slice(0, 20000);
+  const content = board ? p.bd.serialize() : p.ed.html();
+  try { await db.save(m, content); if (m === p.page && !P.some(x => x.dirty)) setStatus(_t('Đã lưu')); }
+  catch (e) { if (m === p.page) p.dirty = true; setStatus(_t('Lỗi khi lưu!')); toast(_t('Không lưu được: {e}', { e: e.message })); }
 }
-const saveNow = () => Promise.all(KINDS.map(saveSlot));
+const saveNow = () => Promise.all(P.map(saveSlot));
 const saveMeta = m => db.save(m).catch(e => toast(_t('Không lưu được: {e}', { e: e.message })));
 function updateWords() {
-  const n = slots.text.page ? (ed.text().match(/[\p{L}\p{N}]+/gu) || []).length : 0;
+  const n = isText(T) ? (T.ed.text().match(/[\p{L}\p{N}]+/gu) || []).length : 0;
   $('#words').textContent = n ? _t('{n} từ', { n }) : '';
 }
 
 // ---------- Mục lục: các tiêu đề H1–H3 của trang, ở bên phải ----------
 // dock: khung ghim cố định (khi đủ chỗ); mini: cột vạch nhỏ ở mép phải, rê chuột vào mới bung ra.
-const toc = $('#toc'), tocBtn = $('#tocBtn');
-let tocHeads = [], tocOn = -1;
+const tocBtn = $('#tocBtn');
 const tocDock = () => ls.get('toc', false);   // mặc định chỉ hiện vạch nhỏ như Notion; Ctrl+Shift+L để ghim
-function renderToc() {
-  tocHeads = slots.text.page ? [...$('#editor').querySelectorAll('h1,h2,h3')].filter(h => h.textContent.trim()) : [];
-  const show = tocHeads.length >= 2;
-  toc.hidden = tocBtn.hidden = !show;
-  if (!show) { scroller.classList.remove('withtoc'); return; }
-  const min = Math.min(...tocHeads.map(h => +h.tagName[1]));
+function renderToc(p) {
+  const { toc } = p;
+  p.heads = isText(p) ? [...p.editor.querySelectorAll('h1,h2,h3')].filter(h => h.textContent.trim()) : [];
+  const hs = p.heads, show = hs.length >= 2;
+  toc.hidden = !show;
+  tocBtn.hidden = T.toc.hidden;
+  if (!show) { p.scroller.classList.remove('withtoc'); return; }
+  const min = Math.min(...hs.map(h => +h.tagName[1]));
   const lv = h => +h.tagName[1] - min + 1;
-  toc.innerHTML = `<div class="dashes">${tocHeads.map((h, i) => `<i data-k="${i}" style="width:${[16, 11, 7][lv(h) - 1]}px"></i>`).join('')}</div>` +
+  toc.innerHTML = `<div class="dashes">${hs.map((h, i) => `<i data-k="${i}" style="width:${[16, 11, 7][lv(h) - 1]}px"></i>`).join('')}</div>` +
     `<div class="panel"><div class="hd"><span>${_t('Mục lục')}</span><button class="pinb"></button></div>` +
-    `<div class="items">${tocHeads.map((h, i) => `<a data-k="${i}" class="l${lv(h)}" title="${esc(h.textContent.trim())}">${esc(h.textContent.trim())}</a>`).join('')}</div></div>`;
-  tocOn = -1;
-  layoutToc();
-  trackToc();
+    `<div class="items">${hs.map((h, i) => `<a data-k="${i}" class="l${lv(h)}" title="${esc(h.textContent.trim())}">${esc(h.textContent.trim())}</a>`).join('')}</div></div>`;
+  p.tocOn = -1;
+  layoutToc(p);
+  trackToc(p);
 }
-function layoutToc() {
+function layoutToc(p) {
+  const { toc, scroller } = p;
   if (toc.hidden) return;
   const want = tocDock(), dock = want && scroller.offsetWidth >= 940;
   toc.className = dock ? 'dock' : 'mini';
@@ -334,32 +350,35 @@ function layoutToc() {
   toc.style.right = innerWidth - r.right + 22 + 'px';
   toc.querySelector('.items').style.maxHeight = Math.max(120, innerHeight - r.top - 90) + 'px';
 }
-function trackToc() {
+function trackToc(p) {
+  const { toc, scroller, heads } = p;
   if (toc.hidden) return;
   const line = scroller.getBoundingClientRect().top + 90;
   let a = -1;
-  tocHeads.forEach((h, i) => { if (h.getBoundingClientRect().top <= line) a = i; });
-  if (a === -1 && tocHeads.length && scroller.scrollTop < 40) a = 0;
-  if (a === tocOn) return;
-  tocOn = a;
+  heads.forEach((h, i) => { if (h.getBoundingClientRect().top <= line) a = i; });
+  if (a === -1 && heads.length && scroller.scrollTop < 40) a = 0;
+  if (a === p.tocOn) return;
+  p.tocOn = a;
   toc.querySelectorAll('[data-k]').forEach(x => x.classList.toggle('on', +x.dataset.k === a));
   const it = toc.querySelector('.items a.on');
   if (it) { const box = it.parentElement; if (it.offsetTop < box.scrollTop || it.offsetTop + it.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = it.offsetTop - box.clientHeight / 2; }
 }
-const jumpToc = i => jumpTo(tocHeads[i]);
-function jumpTo(h) {
+function jumpTo({ scroller }, h) {
   if (!h || !h.isConnected) return;
   scroller.scrollTo({ top: scroller.scrollTop + h.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 28, behavior: Motion.reduced() ? 'auto' : 'smooth' });
 }
-const toggleToc = () => { ls.set('toc', !tocDock()); layoutToc(); };
-toc.addEventListener('click', e => {
-  if (e.target.closest('.pinb')) return toggleToc();
-  const k = e.target.closest('[data-k]');
-  if (k) jumpToc(+k.dataset.k);
-});
+const toggleToc = () => { ls.set('toc', !tocDock()); P.forEach(layoutToc); };
 tocBtn.onclick = toggleToc;
-scroller.addEventListener('scroll', () => { if (!trackToc.f) trackToc.f = requestAnimationFrame(() => { trackToc.f = 0; trackToc(); }); });
-new ResizeObserver(() => { layoutToc(); if (barTable) placeBar(tblbar, barTable); refreshImg(); }).observe(scroller, { box: 'border-box' });
+for (const p of P) {
+  p.toc.addEventListener('click', e => {
+    if (e.target.closest('.pinb')) return toggleToc();
+    const k = e.target.closest('[data-k]');
+    if (k) jumpTo(p, p.heads[+k.dataset.k]);
+  });
+  let f = 0;
+  p.scroller.addEventListener('scroll', () => { if (!f) f = requestAnimationFrame(() => { f = 0; trackToc(p); }); });
+  new ResizeObserver(() => { layoutToc(p); if (p !== T) return; if (barTable) placeBar(tblbar, barTable); refreshImg(); }).observe(p.scroller, { box: 'border-box' });
+}
 
 async function newPage(parent = null, { go = true, type = 'text' } = {}) {
   await saveNow();
@@ -372,85 +391,101 @@ async function newPage(parent = null, { go = true, type = 'text' } = {}) {
   return m;
 }
 
-// ---------- Hai trang cạnh nhau: một ghi chú + một bảng vẽ ----------
-const panes = $('#panes'), paneBar = $('#paneBar'), paneOf = { text: $('#paneText'), board: $('#paneBoard') };
+// ---------- Hai trang cạnh nhau: ghi chú hay bảng vẽ đều được ----------
+const panes = $('#panes'), paneBar = $('#paneBar');
 const TIGHT = 740;              // hẹp hơn thì chỉ hiện ngăn đang dùng
-let leftKind = 'text';          // ngăn nằm bên trái
+let left = P[0];                // ngăn nằm bên trái
 let back = null;                // cặp trang đang mở trước khi sang Việc cần làm
-const pairIds = () => [slots[leftKind].page.id, slots[other(leftKind)].page.id];
-const canBeside = p => !!cur && !isSplit() && kindOf(p) !== kindOf(cur);
+const other = p => P.find(x => x !== p);
+const paneWith = pg => P.find(p => p.page === pg);
+const pairIds = () => [left, other(left)].map(p => p.page.id);
+// Bảng vẽ nào đang được thu nhỏ cho vừa khung (nhớ lại cho lần mở sau)
+const notePeek = () => { if (isSplit()) ls.set('peek', [left, other(left)].map(p => isDraw(p) && p.bd.peeking())); };
+const emptyPane = p => { clearTimeout(p.t); p.page = null; p.dirty = false; };
+function setCur(p) {
+  A = p;
+  cur = p.page;
+  const t = isText(p) ? p : P.find(isText) || T;
+  if (t !== T) { hideBars(); T = t; }
+}
 function clearSlots() {
-  for (const k of KINDS) { clearTimeout(slots[k].t); Object.assign(slots[k], { page: null, dirty: false }); }
+  P.forEach(emptyPane);
   cur = null;
 }
 function layoutPanes() {
   const two = isSplit(), tight = two && $('#main').clientWidth < TIGHT;
   panes.hidden = !cur;
-  for (const k of KINDS) {
-    paneOf[k].hidden = !slots[k].page || (tight && slots[k].page !== cur);
-    paneOf[k].classList.toggle('on', slots[k].page === cur);
-    paneOf[k].classList.toggle('first', k === leftKind);
+  for (const p of P) {
+    p.el.hidden = !p.page || (tight && p !== A);
+    p.scroller.hidden = !isText(p);
+    p.boardWrap.hidden = !isDraw(p);
+    p.el.classList.toggle('on', p === A);
+    p.el.classList.toggle('first', p === left);
   }
   panes.classList.toggle('split', two && !tight);
   panes.classList.toggle('pair', two);
   paneBar.hidden = !two || tight;
-  $('#toolbar').hidden = paneOf.text.hidden;
-  layoutToc();
+  $('#toolbar').hidden = !P.some(p => isText(p) && !p.el.hidden);
+  P.forEach(layoutToc);
 }
 new ResizeObserver(() => { if (isSplit()) layoutPanes(); }).observe($('#main'));
-// Vẽ lại những phần phụ thuộc trang đang dùng: đường dẫn, nút ghim, dòng sáng ở thanh bên
+// Vẽ lại những phần phụ thuộc trang đang dùng: đường dẫn, nút ghim, mục lục, dòng sáng ở thanh bên
 function paintCur() {
   $('#acts').hidden = !cur;
   $('#copyImg').hidden = !isBoard();
   $('#pin').classList.toggle('on', !!cur?.pinned);
   layoutPanes();
+  tocBtn.hidden = !isText(T) || T.toc.hidden;
+  updateWords();
   renderCrumbs();
   renderNav();
   if (!cur) return;
   ls.set('last', cur.id);
   ls.set('pair', isSplit() ? pairIds() : null);
 }
-// Bỏ con trỏ khỏi ghi chú, nếu không phím Delete hay Ctrl+V ở bảng vẽ lại sửa vào ghi chú
-function leaveText() {
-  if (paneOf.text.contains(document.activeElement)) document.activeElement.blur();
-  if ($('#editor').contains(getSelection().anchorNode)) getSelection().removeAllRanges();
-  hideBars();
+// Bỏ con trỏ khỏi mọi ghi chú trừ ngăn keep, nếu không phím gõ ở bảng vẽ (Delete, Ctrl+V…) lại sửa vào ghi chú
+function leaveText(keep) {
+  for (const p of P) {
+    if (p === keep) continue;
+    if (p.el.contains(document.activeElement)) document.activeElement.blur();
+    if (p.editor.contains(getSelection().anchorNode)) getSelection().removeAllRanges();
+  }
 }
-// Bấm vào ngăn nào thì phím tắt, nút trên cùng theo ngăn đó
-function activate(k) {
-  const p = slots[k].page;
-  if (!p || p === cur) return;
-  cur = p;
-  if (k === 'board') {
-    leaveText();
-  } else bd.finishEdit();
+// Bấm vào ngăn nào thì phím tắt, nút trên cùng, thanh công cụ theo ngăn đó
+function activate(p) {
+  if (!p.page || p.page === cur) return;
+  other(p).bd.finishEdit();
+  leaveText(isText(p) ? p : null);
+  hideBars();
+  setCur(p);
   paintCur();
 }
-for (const k of KINDS) {
-  const go = e => { if (!e.target.closest('.pane-x')) activate(k); };
-  paneOf[k].addEventListener('pointerdown', go, true);
-  paneOf[k].addEventListener('focusin', go);
-  paneOf[k].querySelector('.pane-x').onclick = () => closePane(k);
+for (const p of P) {
+  const go = e => { if (!e.target.closest('.pane-x')) activate(p); };
+  p.el.addEventListener('pointerdown', go, true);
+  p.el.addEventListener('focusin', go);
+  p.el.querySelector('.pane-x').onclick = () => closePane(p);
 }
-async function closePane(k) {
+async function closePane(p) {
   if (!isSplit()) return;
-  if (k === 'board') bd.finishEdit();
-  await saveSlot(k);
-  if (!isSplit() || slots[k].dirty) return;   // lưu lỗi thì giữ lại, không đóng mất chữ
-  slots[k].page = null;
-  cur = slots[other(k)].page;
+  finishEdits();
+  await saveSlot(p);
+  if (!isSplit() || p.dirty) return;   // lưu lỗi thì giữ lại, không đóng mất chữ
+  const q = other(p);
   hideBars();
-  updateWords();
-  renderToc();
+  emptyPane(p);
+  setCur(q);
   paintCur();
-  if (k === 'text') bd.unpeek();
-  if (k === 'board') ed.focusBack();
+  if (isDraw(q)) q.bd.unpeek(); else q.ed.focusBack();
 }
 async function openPair(l, r, act) {
+  const peek = ls.get('peek', null) || [];
   await open(l, { noBack: true });
   await open(r, { side: true, noBack: true });
-  if (isSplit() && ls.get('peek', false)) bd.showAll();   // lần trước đang để vừa khung
-  if (pages[act] && slots[kindOf(pages[act])].page === pages[act]) activate(kindOf(pages[act]));
+  if (isSplit()) [left, other(left)].forEach((p, i) => { if (isDraw(p) && peek[i]) p.bd.showAll(); });   // lần trước đang để vừa khung
+  notePeek();
+  const p = paneWith(pages[act]);
+  if (p) activate(p);
 }
 const setPane = v => panes.style.setProperty('--pw', v * 100 + '%');
 setPane(ls.get('panew', 0.5));
@@ -466,48 +501,51 @@ paneBar.addEventListener('pointerdown', e => {
 });
 paneBar.addEventListener('dblclick', () => { setPane(0.5); ls.set('panew', 0.5); });
 
-// Đang mở hai bên: trang cùng loại thay vào đúng ngăn của nó, bên kia giữ nguyên. o.side: mở thêm bên cạnh trang hiện tại
+// o.side: mở ở bên kia, cạnh trang đang dùng.
+// Đang mở hai bên mà bấm một trang: nếu chỉ bên kia cùng loại (ghi chú / bảng vẽ) thì thay vào bên kia, còn lại thay vào bên đang dùng
+function targetPane(pg, side) {
+  if (!cur) return P[0];
+  const b = other(A);
+  if (side) return b;
+  return isSplit() && kindOf(b.page) === kindOf(pg) && kindOf(A.page) !== kindOf(pg) ? b : A;
+}
 async function open(id, o = {}) {
-  const p = pages[id];
-  if (!p) return;
+  const pg = pages[id];
+  if (!pg) return;
   if (!cur && back && !o.noBack) {
     const b = back;
     back = null;
     if (b.includes(id) && b.every(x => pages[x])) return openPair(...b, id);
   }
-  const k = kindOf(p), s = slots[k];
-  if (s.page === p) { activate(k); if (k === 'text' && !o.focusTitle) ed.focusBack(); return; }
-  bd.finishEdit();
+  const has = paneWith(pg);
+  if (has) { activate(has); if (isText(has) && !o.focusTitle) has.ed.focusBack(); return; }
+  finishEdits();
   await saveNow();
   let data;
   try { data = await db.load(id); } catch (e) { toast(_t('Không mở được trang')); return; }
-  if (pages[id] !== p) return;
+  if (pages[id] !== pg || paneWith(pg)) return;   // bị xóa, hoặc bấm đúp nên lần trước đã mở rồi
   saveNow();   // chữ vừa gõ trong lúc chờ đọc file
-  const was = slots[other(k)];
-  const join = o.side && cur && !isSplit() && was.page;
-  if (join) leftKind = other(k);
-  else if (!isSplit()) { clearTimeout(was.t); was.page = null; was.dirty = false; }
-  clearTimeout(s.t);
-  s.page = cur = p;
-  s.dirty = false;
+  const p = targetPane(pg, o.side), join = !!cur && !isSplit() && p !== A, board = kindOf(pg) === 'board';
+  if (join) left = A;
+  leaveText(null);
+  hideBars();
+  emptyPane(p);
+  p.page = pg;
+  setCur(p);
   $('#empty').hidden = true;
   leaveTasks();
-  (k === 'board' ? bTitle : titleEl).value = p.title || '';
-  hideBars();
-  ancestors(p).forEach(a => expanded.add(a.id));
+  (board ? p.bTitle : p.title).value = pg.title || '';
+  ancestors(pg).forEach(a => expanded.add(a.id));
   saveExp();
-  paintCur();   // ngăn phải hiện trước khi nạp: bảng vẽ cần biết kích thước để canh giữa
-  if (k === 'board') bd.load(data.content); else { ed.load(data.content); scroller.scrollTop = 0; }
-  if (isSplit() && (join || k === 'board') && !o.noBack) { bd.showAll(); ls.set('peek', bd.peeking()); }
-  showView(k === 'board' ? boardWrap : $('.docwrap'));
+  layoutPanes();   // khung phải hiện trước khi nạp: bảng vẽ cần biết kích thước để canh giữa
+  if (board) p.bd.load(data.content); else { p.ed.load(data.content); p.scroller.scrollTop = 0; }
+  if (isSplit() && !o.noBack) { P.forEach(x => { if (isDraw(x) && (join || x === p)) x.bd.showAll(); }); notePeek(); }
+  showView(board ? p.boardWrap : p.scroller.querySelector('.docwrap'));
   setStatus('');
-  updateWords();
-  renderToc();
-  if (k === 'board') {
-    leaveText();
-    if (o.focusTitle || !p.title) { bTitle.focus(); bTitle.select(); }
-  } else if (o.focusTitle || !p.title) { titleEl.focus(); titleEl.select(); }
-  else ed.focusStart();
+  renderToc(p);
+  paintCur();
+  if (o.focusTitle || !pg.title) { const t = board ? p.bTitle : p.title; t.focus(); t.select(); }
+  else if (!board) p.ed.focusStart();
 }
 function showEmpty() {
   clearSlots();
@@ -538,20 +576,19 @@ async function deletePages(rootIds) {
   if (!r) return;
   const curWas = cur;
   // Trang đang mở mà bị xóa: gỡ khỏi ngăn trước, để hẹn giờ lưu không ghi nó trở lại
-  for (const k of KINDS) if (slots[k].page && ids.includes(slots[k].page.id)) { clearTimeout(slots[k].t); Object.assign(slots[k], { page: null, dirty: false }); }
+  P.forEach(p => { if (p.page && ids.includes(p.page.id)) emptyPane(p); });
   await db.remove(ids);
   const up = curWas && [...ancestors(curWas)].reverse().find(a => !ids.includes(a.id));
   ids.forEach(i => { delete pages[i]; picked.delete(i); });
   updatePick();
-  const rest = KINDS.find(k => slots[k].page);
+  const rest = P.find(p => p.page);
   if (curWas && !rest) {
     cur = null;
     const next = up?.id || kids(null)[0]?.id;
     if (next) open(next, { noBack: true }); else showEmpty();
   } else {
-    if (curWas && !pages[curWas.id]) cur = slots[rest].page;
-    if (cur) { hideBars(); updateWords(); renderToc(); paintCur(); } else renderNav();
-    if (slots.text.page) ed.refreshLinks();
+    if (cur) { hideBars(); setCur(pages[curWas.id] ? A : rest); paintCur(); if (!isSplit() && isDraw(rest)) rest.bd.unpeek(); } else renderNav();
+    P.forEach(p => { if (isText(p)) p.ed.refreshLinks(); });
   }
   toast(ids.length > 1 ? _t('Đã chuyển {n} trang vào Thùng rác', { n: ids.length }) : _t('Đã chuyển vào Thùng rác'));
 }
@@ -601,7 +638,7 @@ function togglePin(id) {
 function row(p, d, flat, withPath) {
   const has = !flat && kids(p.id).length > 0;
   const path = withPath ? ancestors(p).map(titleOf).join(' / ') : '';
-  return `<div class="row${p === cur ? ' on' : p === slots.text.page || p === slots.board.page ? ' on2' : ''}${picked.has(p.id) ? ' picked' : ''}" data-id="${p.id}" style="--d:${d}"${flat ? '' : ' draggable="true"'}>` +
+  return `<div class="row${p === cur ? ' on' : paneWith(p) ? ' on2' : ''}${picked.has(p.id) ? ' picked' : ''}" data-id="${p.id}" style="--d:${d}"${flat ? '' : ' draggable="true"'}>` +
     (flat ? '<span style="width:4px"></span>' : `<button class="tw${has ? '' : ' leaf'}" data-act="tog" tabindex="-1">${icon(expanded.has(p.id) ? 'chevD' : 'chevR')}</button>`) +
     `<span class="pi">${icon(p.type === 'board' ? 'board' : 'page')}</span>` +
     `<span class="nm">${esc(titleOf(p))}${path ? `<small>${esc(path)}</small>` : ''}</span>` +
@@ -655,11 +692,11 @@ function pageMenu(id, anchor) {
   const p = pages[id];
   menu(anchor, [
     { t: _t('Mở'), i: 'open', run: () => open(id) },
-    ...(canBeside(p) ? [{ t: _t('Mở bên cạnh'), i: 'split', run: () => open(id, { side: true }) }] : []),
+    ...(cur && !paneWith(p) ? [{ t: _t('Mở bên cạnh'), i: 'split', run: () => open(id, { side: true }) }] : []),
     { t: _t('Thêm trang con'), i: 'plus', run: () => newPage(id) },
     { t: _t('Thêm trang vẽ con'), i: 'board', run: () => newPage(id, { type: 'board' }) },
     { t: p.pinned ? _t('Bỏ ghim') : _t('Ghim lên đầu'), i: 'pin', run: () => togglePin(id) },
-    { t: _t('Xuất file…'), i: 'download', run: async () => { if (cur?.id !== id) await open(id); exportDialog(); } },
+    { t: _t('Xuất file…'), i: 'download', run: async () => { if (cur?.id !== id) await open(id); if (cur?.id === id) exportDialog(); } },
     '-',
     { t: _t('Xóa trang'), i: 'trash', danger: true, run: () => deletePage(id) }
   ]);
@@ -745,18 +782,19 @@ function movePage(id, tid, pos) {
 
 // ---------- Tiêu đề trang ----------
 let titleT;
-for (const t of [titleEl, bTitle]) t.addEventListener('input', () => {
-  const k = t === bTitle ? 'board' : 'text', p = slots[k].page;
-  if (!p) return;
-  p.title = t.value.replace(/\n/g, ' ');
-  changed(k);
-  clearTimeout(titleT);
-  titleT = setTimeout(() => { renderNav(); renderCrumbs(); if (isSplit()) ed.refreshLinks(); }, 150);
-});
-bTitle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); bTitle.blur(); } });
-titleEl.addEventListener('keydown', e => {
-  if (e.key === 'Enter' || (e.key === 'ArrowDown' && titleEl.selectionStart === titleEl.value.length)) { e.preventDefault(); ed.focusStart(); }
-});
+for (const p of P) {
+  for (const t of [p.title, p.bTitle]) t.addEventListener('input', () => {
+    if (!p.page) return;
+    p.page.title = t.value.replace(/\n/g, ' ');
+    changed(p, t === p.bTitle ? 'board' : 'text');
+    clearTimeout(titleT);
+    titleT = setTimeout(() => { renderNav(); renderCrumbs(); if (isSplit()) P.forEach(x => { if (isText(x)) x.ed.refreshLinks(); }); }, 150);
+  });
+  p.bTitle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); p.bTitle.blur(); } });
+  p.title.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || (e.key === 'ArrowDown' && p.title.selectionStart === p.title.value.length)) { e.preventDefault(); p.ed.focusStart(); }
+  });
+}
 
 // ---------- Thanh công cụ ----------
 const toolbar = $('#toolbar');
@@ -764,11 +802,11 @@ toolbar.addEventListener('mousedown', e => { if (e.target.closest('button')) e.p
 toolbar.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
-  activate('text');
-  if (b.dataset.cmd) { ed.exec(b.dataset.cmd); syncToolbar(); }
+  activate(T);
+  if (b.dataset.cmd) { T.ed.exec(b.dataset.cmd); syncToolbar(); }
   if (b.dataset.pop) colorPop(b, b.dataset.pop);
 });
-$('#block').addEventListener('change', e => { activate('text'); ed.setBlock(e.target.value); });
+$('#block').addEventListener('change', e => { activate(T); T.ed.setBlock(e.target.value); });
 const FG = [[_t('Mặc định'), null], [_t('Xám'), '#8b8d98'], [_t('Đỏ'), '#e5484d'], [_t('Cam'), '#f76b15'], [_t('Vàng'), '#c98a00'], [_t('Xanh lá'), '#2f9e5b'], [_t('Xanh dương'), '#0b84e0'], [_t('Tím'), '#8e4ec6'], [_t('Hồng'), '#d6409f']];
 const HL = [[_t('Không tô'), null], [_t('Xám'), 'rgba(139,141,152,.28)'], [_t('Đỏ'), 'rgba(229,72,77,.25)'], [_t('Cam'), 'rgba(247,107,21,.25)'], [_t('Vàng'), 'rgba(255,214,10,.4)'], [_t('Xanh lá'), 'rgba(48,164,108,.26)'], [_t('Xanh dương'), 'rgba(11,132,224,.24)'], [_t('Tím'), 'rgba(142,78,198,.26)'], [_t('Hồng'), 'rgba(214,64,159,.25)']];
 function colorPop(btn, kind) {
@@ -780,12 +818,12 @@ function colorPop(btn, kind) {
     if (!b) return;
     const c = list[b.dataset.k][1];
     hidePop();
-    ed.color(kind, c);
+    T.ed.color(kind, c);
     if (c) $(kind === 'fg' ? '#fgBar' : '#hlBar').style.background = c;
   };
 }
 function syncToolbar() {
-  const s = ed.state();
+  const s = T.ed.state();
   if (!s.ok) { hideTblBar(); return; }
   $('#block').value = s.block;
   toolbar.querySelectorAll('[data-cmd]').forEach(b => {
@@ -799,7 +837,7 @@ function syncToolbar() {
 const tblbar = $('#tblbar'), imgbar = $('#imgbar');
 let barTable = null, barImg = null;
 function placeBar(bar, target) {
-  const r = target.getBoundingClientRect(), sr = scroller.getBoundingClientRect();
+  const r = target.getBoundingClientRect(), sr = T.scroller.getBoundingClientRect();
   bar.hidden = false;
   let top = r.top - bar.offsetHeight - 6;
   if (top < sr.top + 4) top = Math.min(r.bottom + 6, sr.bottom - bar.offsetHeight - 4);
@@ -822,7 +860,7 @@ function refreshImg() {
   placeBar(imgbar, barImg);
   placeBox();
 }
-scroller.addEventListener('scroll', () => { if (barTable) placeBar(tblbar, barTable); refreshImg(); ed.closeSlash(); });
+for (const p of P) p.scroller.addEventListener('scroll', () => { p.ed.closeSlash(); if (p !== T) return; if (barTable) placeBar(tblbar, barTable); refreshImg(); });
 addEventListener('resize', () => { if (barTable) placeBar(tblbar, barTable); refreshImg(); });
 
 // Khung chọn ảnh với 4 tay kéo ở góc: kéo để đổi kích thước tự do, luôn giữ tỉ lệ
@@ -833,7 +871,7 @@ imgbox.innerHTML = ['nw', 'ne', 'sw', 'se'].map(c => `<i data-c="${c}"></i>`).jo
 document.body.append(imgbox);
 function placeBox() {
   if (!barImg || !barImg.isConnected) { imgbox.hidden = true; return; }
-  const r = barImg.getBoundingClientRect(), sr = scroller.getBoundingClientRect();
+  const r = barImg.getBoundingClientRect(), sr = T.scroller.getBoundingClientRect();
   if (r.bottom < sr.top || r.top > sr.bottom) { imgbox.hidden = true; return; }
   imgbox.hidden = false;
   Object.assign(imgbox.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
@@ -851,7 +889,7 @@ imgbox.addEventListener('pointerdown', e => {
   const startW = img.getBoundingClientRect().width;
   const x0 = e.clientX;
   const fromLeft = h.dataset.c.includes('w');
-  const maxW = $('#editor').clientWidth;
+  const maxW = T.editor.clientWidth;
   const size = $('#imgsize');
   imgbox.classList.add('drag');
   const move = ev => {
@@ -871,7 +909,7 @@ imgbox.addEventListener('pointerdown', e => {
     const w = img.style.width;
     // Trả về kiểu cũ rồi ghi kích thước mới qua editor để Ctrl+Z hoàn tác được
     if (orig === null) img.removeAttribute('style'); else img.setAttribute('style', orig);
-    ed.imageWidth(img, w);
+    T.ed.imageWidth(img, w);
     refreshImg();
   };
   h.addEventListener('pointermove', move);
@@ -879,13 +917,13 @@ imgbox.addEventListener('pointerdown', e => {
   h.addEventListener('lostpointercapture', up, { once: true });
 });
 tblbar.addEventListener('mousedown', e => e.preventDefault());
-tblbar.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) { ed.tableAct(b.dataset.t); syncToolbar(); } });
+tblbar.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) { T.ed.tableAct(b.dataset.t); syncToolbar(); } });
 imgbar.addEventListener('mousedown', e => e.preventDefault());
 imgbar.addEventListener('click', e => {
   const b = e.target.closest('[data-w]');
   if (!b || !barImg) return;
-  if (b.dataset.w === 'del') { ed.removeNode(barImg); showImgBar(null); return; }
-  ed.imageWidth(barImg, b.dataset.w);
+  if (b.dataset.w === 'del') { T.ed.removeNode(barImg); showImgBar(null); return; }
+  T.ed.imageWidth(barImg, b.dataset.w);
   refreshImg();
 });
 
@@ -918,7 +956,7 @@ async function inlineAssets(html) {
   return html;
 }
 async function exportHtml() {
-  return inlineAssets(`<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>${esc(titleOf(cur))}</title><style>${EXPORT_CSS}</style></head><body><h1 class="title">${esc(titleOf(cur))}</h1>${ed.html()}</body></html>`);
+  return inlineAssets(`<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>${esc(titleOf(cur))}</title><style>${EXPORT_CSS}</style></head><body><h1 class="title">${esc(titleOf(cur))}</h1>${A.ed.html()}</body></html>`);
 }
 function toMarkdown(root) {
   const inl = n => [...n.childNodes].map(c => {
@@ -976,7 +1014,7 @@ async function exportDialog() {
     });
     if (!r) return;
     try {
-      const data = r.v === 'png' ? await bd.exportPNG() : await bd.exportSVG();
+      const data = r.v === 'png' ? await A.bd.exportPNG() : await A.bd.exportSVG();
       const path = await db.exportFile({ name: titleOf(cur), ext: r.v, data, label: r.v === 'png' ? _t('Ảnh PNG') : _t('Ảnh vector SVG') });
       if (path) toast(_t('Đã xuất: {p}', { p: typeof path === 'string' ? path : r.v.toUpperCase() }));
     } catch (e) { toast(_t('Xuất file lỗi: {e}', { e: e.message })); }
@@ -994,7 +1032,7 @@ async function exportDialog() {
   });
   if (!r) return;
   const ext = r.v;
-  const data = ext === 'txt' ? titleOf(cur) + '\n\n' + ed.text() : ext === 'md' ? `# ${titleOf(cur)}\n\n` + toMarkdown($('#editor')) : await exportHtml();
+  const data = ext === 'txt' ? titleOf(cur) + '\n\n' + A.ed.text() : ext === 'md' ? `# ${titleOf(cur)}\n\n` + toMarkdown(A.editor) : await exportHtml();
   try {
     const path = await db.exportFile({ name: titleOf(cur), ext, data, label: { pdf: 'PDF', html: _t('Trang web'), txt: _t('Văn bản'), md: 'Markdown' }[ext] });
     if (path) toast(_t('Đã xuất: {p}', { p: typeof path === 'string' ? path : ext.toUpperCase() }));
@@ -1089,7 +1127,7 @@ resizer.addEventListener('pointerdown', e => {
 // ---------- Nút & phím tắt chung ----------
 $('#newPage').onclick = () => newPage(null);
 $('#newBoard').onclick = () => newPage(null, { type: 'board' });
-$('#copyImg').onclick = async () => { if (!isBoard()) return; try { await db.copyImage(await bd.exportPNG()); toast(_t('Đã sao chép ảnh bảng vẽ, dán vào đâu cũng được')); } catch (e) { toast(_t('Không sao chép được: {e}', { e: e.message })); } };
+$('#copyImg').onclick = async () => { if (!isBoard()) return; try { await db.copyImage(await A.bd.exportPNG()); toast(_t('Đã sao chép ảnh bảng vẽ, dán vào đâu cũng được')); } catch (e) { toast(_t('Không sao chép được: {e}', { e: e.message })); } };
 $('#emptyNew').onclick = () => newPage(null);
 $('#openDir').onclick = () => db.openDir();
 $('#pin').onclick = () => cur && togglePin(cur.id);
@@ -1115,8 +1153,8 @@ document.addEventListener('keydown', e => {
   if (k === 'n') { e.preventDefault(); newPage(e.shiftKey && cur ? cur.id : null); }
   else if (k === 'd' && e.shiftKey) { e.preventDefault(); newPage(null, { type: 'board' }); }
   else if (k === 't' && !e.shiftKey) { e.preventDefault(); openTasks(); }
-  else if (k === 'p' || (k === 'f' && document.activeElement !== $('#editor'))) { e.preventDefault(); setCollapsed(false); $('#q').focus(); $('#q').select(); }
-  else if (k === 's') { e.preventDefault(); if (cur) { KINDS.forEach(x => { slots[x].dirty = !!slots[x].page; }); saveNow().then(() => { if (!KINDS.some(x => slots[x].dirty)) toast(_t('Đã lưu')); }); } }
+  else if (k === 'p' || (k === 'f' && !P.some(p => p.editor === document.activeElement))) { e.preventDefault(); setCollapsed(false); $('#q').focus(); $('#q').select(); }
+  else if (k === 's') { e.preventDefault(); if (cur) { P.forEach(p => { p.dirty = !!p.page; }); saveNow().then(() => { if (!P.some(p => p.dirty)) toast(_t('Đã lưu')); }); } }
   else if (k === 'e' && e.shiftKey) { e.preventDefault(); exportDialog(); }
   else if (k === 'l' && e.shiftKey) { e.preventDefault(); if (!tocBtn.hidden) toggleToc(); }
   else if (k === ',') { e.preventDefault(); Profile.openSettings(); }
@@ -1196,6 +1234,6 @@ const WELCOME = I18N_WELCOME[I18N.lang] || I18N_WELCOME.vi;
   await tk.init();
   const last = ls.get('last', null);
   const first = pages[last] || kids(null)[0];
-  const pair = (ls.get('pair', null) || []).filter(id => pages[id]), two = pair.length === 2 && kindOf(pages[pair[0]]) !== kindOf(pages[pair[1]]);
+  const pair = (ls.get('pair', null) || []).filter(id => pages[id]), two = pair.length === 2 && pair[0] !== pair[1];
   if (last === '@tasks') { if (two) back = pair; openTasks(); } else if (two && pair.includes(last)) openPair(...pair, last); else if (first) open(first.id); else showEmpty();
 })();

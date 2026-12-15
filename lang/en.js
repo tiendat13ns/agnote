@@ -229,11 +229,11 @@ I18N_HELP.en = [
   <li><b>Pin</b> pages you use often so they stay in "Pinned" at the top.</li>
   <li>The path at the top shows which page the current one is inside; click it to go back to the parent.</li>
 </ul>
-<h4>Open a note and a board side by side</h4>
+<h4>Open two pages side by side</h4>
 <ul>
-  <li>While in a note, <b>right-click</b> a board in the sidebar → <b>Open beside</b>, or <kbd>Alt</kbd> + click it. From a board, do the same with a note.</li>
-  <li>Click a side to work in it. Shortcuts follow that side, and the colored line at the top shows which one is active.</li>
-  <li>Drag the middle line to resize, click <b>×</b> in the corner to close a side. Clicking another page in the sidebar replaces the side of the same type.</li>
+  <li>With a page open, <b>right-click</b> another page in the sidebar → <b>Open beside</b>, or <kbd>Alt</kbd> + click it. Any mix of notes and boards works.</li>
+  <li>Click a side to work in it. The toolbar and shortcuts follow that side, and the colored line at the top shows which one is active.</li>
+  <li>Drag the middle line to resize, click <b>×</b> in the corner to close a side. Clicking another page in the sidebar replaces the side you are using; with a note next to a board, it replaces the side of the same type.</li>
 </ul>
 <h4>Selecting and deleting several pages</h4>
 <ul>

@@ -229,11 +229,11 @@ I18N_HELP.es = [
   <li><b>Fija</b> las páginas que más usas para que estén siempre en "Fijadas", arriba.</li>
   <li>La ruta de arriba muestra dentro de qué página está la actual; púlsala para volver a la página padre.</li>
 </ul>
-<h4>Abrir una nota y una pizarra lado a lado</h4>
+<h4>Abrir dos páginas lado a lado</h4>
 <ul>
-  <li>En una nota, haz <b>clic derecho</b> en una pizarra de la barra lateral → <b>Abrir al lado</b>, o <kbd>Alt</kbd> + clic. Desde una pizarra, haz lo mismo con una nota.</li>
-  <li>Haz clic en un lado para trabajar en él. Los atajos siguen ese lado y la línea de color de arriba indica cuál está activo.</li>
-  <li>Arrastra la línea central para cambiar el ancho y pulsa <b>×</b> en la esquina para cerrar un lado. Al hacer clic en otra página de la barra lateral, se reemplaza el lado del mismo tipo.</li>
+  <li>Con una página abierta, haz <b>clic derecho</b> en otra de la barra lateral → <b>Abrir al lado</b>, o <kbd>Alt</kbd> + clic. Puedes combinar notas y pizarras como quieras.</li>
+  <li>Haz clic en un lado para trabajar en él. La barra de herramientas y los atajos siguen ese lado, y la línea de color de arriba indica cuál está activo.</li>
+  <li>Arrastra la línea central para cambiar el ancho y pulsa <b>×</b> en la esquina para cerrar un lado. Al hacer clic en otra página de la barra lateral, se reemplaza el lado que estás usando; si tienes una nota junto a una pizarra, se reemplaza el del mismo tipo.</li>
 </ul>
 <h4>Seleccionar y eliminar varias páginas</h4>
 <ul>
