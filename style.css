@@ -177,7 +177,7 @@ select option::checkmark{content:"";order:1;margin-left:auto;width:12px;height:1
 #toc .items a.l2{padding-left:24px}
 #toc .items a.l3{padding-left:36px;font-size:12.5px}
 .docwrap{position:relative;max-width:860px;margin:0 auto;padding:44px 64px 45vh}
-#title{display:block;width:100%;border:0;outline:none;resize:none;background:none;font:700 38px/1.15 var(--font);color:var(--strong);padding:0;margin:0 0 14px;overflow:hidden;field-sizing:content;user-select:text}
+#title{display:block;width:100%;border:0;outline:none;resize:none;background:none;font:700 38px/1.15 var(--font);color:var(--strong);padding:6px 0 10px;margin:-6px 0 4px;overflow:hidden;field-sizing:content;user-select:text}
 #title::placeholder{color:var(--mut);opacity:.45}
 #editor{outline:none;font-size:16px;line-height:1.7;color:var(--ink);user-select:text;white-space:pre-wrap;tab-size:4;word-wrap:break-word;caret-color:var(--acc)}
 #editor ::selection,#title::selection{background:color-mix(in oklab,var(--acc) 28%,transparent)}
