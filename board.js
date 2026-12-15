@@ -38,6 +38,9 @@ function createBoard(host, hooks) {
   const layer = host.querySelector('.bd-items'), ui = host.querySelector('.bd-ui');
   const insp = host.querySelector('.bd-insp'), toolsEl = host.querySelector('.bd-tools'), zv = host.querySelector('.bd-zv'), hint = host.querySelector('.bd-hint');
 
+  // Khung hẹp: thanh công cụ gọn lại, ô phóng to lên trên để không đè nhau
+  new ResizeObserver(([e]) => { if (e.contentRect.width) host.classList.toggle('narrow', e.contentRect.width < 860); }).observe(host);
+
   // ---------- Hình học ----------
   const byId = id => items.find(i => i.id === id);
   const canAttach = it => it && it.t !== 'line' && it.t !== 'stroke';

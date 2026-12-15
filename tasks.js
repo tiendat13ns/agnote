@@ -27,6 +27,10 @@ function createTasks(host, hooks) {
   let showLunar = localStorage.getItem('np_lunar') !== '0';
   let mview = parse(today.slice(0, 8) + '01');
   let openId = null;
+  // Việc của những ngày trước chưa xong: nhắc lại ở đầu trang hôm nay. Vừa tick ở đó thì vẫn nằm yên tại chỗ tới khi rời trang
+  const lateDone = new Set();
+  let lateAll = false;
+  const LATE_MAX = 5;
   let hist = [], hi = -1, saveT = null;
 
   // ---------- Khung giao diện ----------
@@ -148,10 +152,10 @@ function createTasks(host, hooks) {
     const lm = x => _t('{m}{leap}', { m: x.m, leap: x.leap ? _t(' (nhuận)') : '' });
     $('.tk-mlunar').textContent = _t('Âm lịch: tháng {m}, năm {y}', { m: lm(la) + (la.m !== lb.m || la.leap !== lb.leap ? ' – ' + lm(lb) : ''), y: Lunar.yearName(lb.y) });
     let g = DOW.slice(1).concat(DOW[0]).map(d => `<span class="dw">${d}</span>`).join('');
-    const start = monday(mview);
+    const start = monday(mview), selWk = key(monday(parse(sel))), sameMonth = sel.slice(0, 7) === key(mview).slice(0, 7);
     for (let i = 0; i < 42; i++) {
       const d = add(start, i), k = key(d), ts = onDay(k), lu = Lunar.info(d);
-      const cls = ['tk-cell', d.getMonth() !== mview.getMonth() && 'out', k === today && 'today', k === sel && 'sel', inR.has(k) && 'rng', lu.off && 'off', lu.holiday && 'hol', (lu.d === 1 || lu.d === 15) && 'l1'].filter(Boolean).join(' ');
+      const cls = ['tk-cell', sameMonth && key(monday(d)) === selWk && 'wk', d.getMonth() !== mview.getMonth() && 'out', k === today && 'today', k === sel && 'sel', inR.has(k) && 'rng', lu.off && 'off', lu.holiday && 'hol', (lu.d === 1 || lu.d === 15) && 'l1'].filter(Boolean).join(' ');
       // Một vạch ngắn dưới ngày: còn việc = vạch màu nhấn, xong hết = vạch mờ (số việc xem ở chú thích khi rê chuột)
       const cnt = !ts.length ? '' : `<span class="tk-mark${ts.some(t => !t.done) ? '' : ' ok'}"></span>`;
       const tip = `${F.full(d)}${showLunar ? '\n' + _t('Âm lịch {x}', { x: lu.full }) : ''}${lu.holiday ? '\n' + lu.holiday : ''}${ts.length ? '\n' + _t('{a} việc chưa xong / {b}', { a: ts.filter(t => !t.done).length, b: ts.length }) : ''}`;
@@ -176,19 +180,38 @@ function createTasks(host, hooks) {
       const d = parse(k), done = ts.filter(t => t.done).length, lu = Lunar.info(d);
       html += `<section class="tk-day${k === sel && mode !== 'day' ? ' sel' : ''}${k === today ? ' today' : ''}" data-day="${k}">`;
       if (mode !== 'day') html += `<div class="tk-dh" data-pick="${k}"><b>${DOWL[d.getDay()]}</b><span class="dt">${dm(d)}</span><span class="lu" title="${esc(_t('Âm lịch {x}', { x: lu.full }))}">${esc(_t('{x} ÂL', { x: lu.short }))}</span>${k === today ? `<em>${_t('Hôm nay')}</em>` : ''}${lu.holiday ? `<em class="hol">${esc(lu.holiday)}</em>` : ''}<span class="cnt">${ts.length ? `${done}/${ts.length}` : ''}</span></div>`;
-      html += ts.map(rowHtml).join('') || (mode === 'week' ? `<div class="tk-none">${_t('Trống')}</div>` : '');
+      html += ts.map(t => rowHtml(t)).join('') || (mode === 'week' ? `<div class="tk-none">${_t('Trống')}</div>` : '');
       html += '</section>';
     }
     if (!html || (mode === 'day' && !onDay(sel).length)) html = `<div class="tk-empty">${mode === 'month' ? _t('Tháng này chưa có việc nào.') : _t('Chưa có việc nào cho {d}.', { d: dayLabel(sel) })}<br><span>${_t('Gõ vào ô phía trên rồi nhấn Enter để thêm.')}</span></div>` + (mode === 'day' ? '' : html);
-    list.innerHTML = html;
+    list.innerHTML = lateHtml() + html;
   }
-  function rowHtml(t) {
+  const late = () => tasks.filter(t => t.date < today && (!t.done || lateDone.has(t.id))).sort((a, b) => b.date.localeCompare(a.date) || order(a, b));
+  function lateHtml() {
+    if (mode !== 'day' || sel !== today) return '';
+    const l = late(), left = l.filter(t => !t.done).length;
+    if (!l.length) return '';
+    const show = lateAll ? l : l.filter((t, i) => i < LATE_MAX || t.id === openId);
+    return `<section class="tk-late"><div class="tk-lh"><b>${_t('Chưa xong từ trước')}</b><span class="cnt">${left}</span>${left ? `<button data-late="move" title="${_t('Chuyển mọi việc còn dở sang hôm nay (Ctrl+Z để hoàn tác)')}">${_t('Dời hết sang hôm nay')}</button>` : ''}</div>` +
+      show.map(t => rowHtml(t, true)).join('') +
+      (show.length < l.length ? `<button class="tk-more" data-late="all">${_t('Xem thêm {n} việc', { n: l.length - show.length })}</button>` : '') + '</section>';
+  }
+  function moveLate() {
+    const l = late().filter(t => !t.done);
+    l.forEach(t => (t.date = today));
+    commit();
+    render();
+    fadeList();
+    hooks.toast(_t('Đã dời {n} việc sang hôm nay — Ctrl+Z để hoàn tác', { n: l.length }));
+  }
+  function rowHtml(t, withDay) {
     const time = t.start ? (t.end ? `${t.start}–${t.end}` : t.start) : '';
     let h = `<div class="tk-row${t.done ? ' done' : ''}${t.id === openId ? ' open' : ''}" data-id="${t.id}" draggable="true" style="--c:${colorOf(t.color)}">` +
       `<button class="tk-chk" title="${t.done ? _t('Bỏ đánh dấu xong') : _t('Đánh dấu đã xong')}">${CHECK}</button>` +
       (time ? `<span class="tk-time">${time}</span>` : '') +
       `<span class="tk-tt">${esc(t.title)}</span>` +
       (t.imp ? `<span class="tk-imp" title="${_t('Quan trọng')}">!</span>` : '') +
+      (withDay ? `<span class="tk-when">${cap(dayLabel(t.date))}</span>` : '') +
       `<button class="tk-editbtn" title="${_t('Sửa việc (chuột phải)')}">${PEN}</button></div>`;
     if (t.id === openId) {
       h += `<div class="tk-edit" data-id="${t.id}">
@@ -212,6 +235,7 @@ function createTasks(host, hooks) {
 
   // ---------- Thao tác ----------
   function select(k, { keepMonth = false } = {}) {
+    if (k !== sel) { lateDone.clear(); lateAll = false; }
     const moved = k !== sel && !(mode !== 'day' && range().includes(k));
     sel = k;
     if (!keepMonth) mview = parse(k.slice(0, 8) + '01');
@@ -279,6 +303,8 @@ function createTasks(host, hooks) {
       else if (k === 'lunar') { showLunar = !showLunar; localStorage.setItem('np_lunar', showLunar ? '1' : '0'); render(); count(); }
       return;
     }
+    const lt = e.target.closest('[data-late]');
+    if (lt) { if (lt.dataset.late === 'move') moveLate(); else { lateAll = true; render(); } return; }
     const m = e.target.closest('[data-m]');
     if (m) return setMode(m.dataset.m);
     const cell = e.target.closest('.tk-cell');
@@ -290,6 +316,7 @@ function createTasks(host, hooks) {
     if (row) {
       if (e.target.closest('.tk-editbtn')) return toggleOpen(row.dataset.id);
       const t = byId(row.dataset.id);
+      if (row.closest('.tk-late')) lateDone.add(t.id);
       update(t.id, { done: !t.done, doneAt: t.done ? null : Date.now() });
       if (t.done) Motion.pop(list.querySelector(`.tk-row[data-id="${t.id}"] .tk-chk`));
       return;
@@ -388,6 +415,9 @@ function createTasks(host, hooks) {
     else if (k === 'escape' && openId) { openId = null; render(); }
   });
 
+  // Khung hẹp (cửa sổ nhỏ): lịch lên trên và chỉ còn tuần đang chọn, danh sách chiếm trọn bề ngang
+  new ResizeObserver(([e]) => { if (e.contentRect.width) host.classList.toggle('narrow', e.contentRect.width < 700); }).observe(host);
+
   // Qua nửa đêm thì cập nhật "hôm nay"
   setInterval(() => { if (key(new Date()) !== today) { const was = sel === today; today = key(new Date()); if (was) sel = today; render(); count(); } }, 30000);
 
@@ -397,7 +427,7 @@ function createTasks(host, hooks) {
       hist = [JSON.stringify(tasks)]; hi = 0;
       count();
     },
-    show() { render(); addIn.focus(); },
+    show() { lateDone.clear(); lateAll = false; render(); addIn.focus(); },
     // Cho thẻ "Hôm nay" ở thanh bên: việc của hôm nay (kèm màu), và nhảy về hôm nay
     today: () => tasks.filter(t => t.date === key(new Date())).map(t => ({ ...t, c: colorOf(t.color) })),
     goToday() { today = key(new Date()); sel = today; mview = parse(today.slice(0, 8) + '01'); },

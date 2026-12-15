@@ -113,7 +113,7 @@ I18N_HELP.vi = [
   <li>Bấm <b>vòng tròn</b> để đánh dấu xong.</li>
   <li>Bấm vào bất kỳ đâu trên một việc để tick xong / bỏ tick. Muốn sửa thì bấm nút bút chì ở cuối dòng (hiện khi rê chuột) hoặc bấm chuột phải: tên, ngày, giờ, màu, quan trọng, xóa.</li>
   <li><b>Kéo</b> một việc thả vào ngày khác trên lịch (hoặc trong danh sách) để dời ngày.</li>
-  <li>Việc chưa xong cứ nằm ở ngày cũ cho tới khi bạn xóa hoặc dời nó.</li>
+  <li>Việc chưa xong vẫn nằm ở ngày cũ. Khi mở <b>Hôm nay</b>, chúng được nhắc lại ở trên cùng: tick xong, hoặc bấm <b>Dời hết sang hôm nay</b>.</li>
   <li>Lỡ xóa thì <kbd>Ctrl</kbd>+<kbd>Z</kbd> để lấy lại.</li>
 </ul>
 <h4>Lịch</h4>

@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, dialog, shell, clipboard, nativeImage, Menu, protocol } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, shell, clipboard, nativeImage, Menu, protocol, screen } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
@@ -39,6 +39,8 @@ let win;
 
 function createWindow() {
   const b = { width: 1280, height: 820, ...readJson(BOUNDS, {}) };
+  // Lần trước để app ở màn hình phụ, giờ đã rút ra → bỏ vị trí cũ, mở lại ở màn hình chính
+  if (b.x !== undefined && !screen.getAllDisplays().some(({ workArea: d }) => b.x < d.x + d.width - 80 && b.x + b.width > d.x + 80 && b.y >= d.y - 20 && b.y < d.y + d.height - 40)) delete b.x, delete b.y;
   const icon = path.join(__dirname, 'agnote.png');
   // Lần đầu (chưa có hồ sơ) app mở bằng màn hình chào nền tối → thanh tiêu đề tối luôn từ đầu, khỏi chớp trắng
   const first = !readJson(SETTINGS, {}).profile;
