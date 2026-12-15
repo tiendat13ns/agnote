@@ -122,6 +122,8 @@ App đã cài sẽ tự thấy bản mới và hiện thẻ báo ở thanh bên.
 
 </details>
 
-## Ghi công
+## Giấy phép
 
-Thuật toán đổi âm lịch dựa trên công trình của Hồ Ngọc Đức.
+Mã nguồn agnote phát hành theo [giấy phép MIT](LICENSE), trừ `lunar.js`.
+
+Phần đổi âm lịch trong `lunar.js` viết theo thuật toán và mã của **Hồ Ngọc Đức**. Phần này không thuộc giấy phép MIT của agnote; ai muốn dùng lại, nhất là cho mục đích thương mại, cần theo điều kiện của tác giả gốc.

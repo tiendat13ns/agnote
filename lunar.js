@@ -1,4 +1,5 @@
-// Âm lịch Việt Nam (múi giờ +7), theo thuật toán của Hồ Ngọc Đức.
+// Âm lịch Việt Nam (múi giờ +7), theo thuật toán và mã của Hồ Ngọc Đức.
+// File này KHÔNG thuộc giấy phép MIT của agnote: dùng lại thì theo điều kiện của tác giả gốc (xem README, mục Giấy phép).
 const Lunar = (() => {
   const INT = Math.floor, PI = Math.PI, dr = PI / 180, TZ = 7;
 

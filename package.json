@@ -15,6 +15,7 @@
     "electron-builder": "^26.18.0"
   },
   "author": "agnote",
+  "license": "MIT",
   "build": {
     "appId": "agnote",
     "productName": "agnote",
