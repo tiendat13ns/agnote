@@ -45,7 +45,21 @@ function createEditor(root, hooks) {
   }
   function record(now) { clearTimeout(H.timer); if (now) push(); else H.timer = setTimeout(push, 400); }
   function flushRec() { if (H.timer) { clearTimeout(H.timer); push(); } }
-  function restore(s) { root.innerHTML = s.html; root.focus(); setSel(s.sel); changed(); }
+  // Chỉ thay những khối khác với bản cũ: trang dài không phải dựng lại từ đầu, ảnh không nháy
+  function patch(html) {
+    const t = document.createElement('template');
+    t.innerHTML = html;
+    const was = [...root.childNodes], now = [...t.content.childNodes];
+    let a = 0, z = 0;
+    while (a < was.length && a < now.length && was[a].isEqualNode(now[a])) a++;
+    while (z < was.length - a && z < now.length - a && was[was.length - 1 - z].isEqualNode(now[now.length - 1 - z])) z++;
+    const after = z ? was[was.length - z] : null;
+    was.slice(a, was.length - z).forEach(n => n.remove());
+    const f = document.createDocumentFragment();
+    f.append(...now.slice(a, now.length - z));
+    root.insertBefore(f, after);
+  }
+  function restore(s) { patch(s.html); root.focus(); setSel(s.sel); changed(); }
   function undo() { flushRec(); if (H.i > 0) restore(H.stack[--H.i]); }
   function redo() { if (H.i < H.stack.length - 1) restore(H.stack[++H.i]); }
 
@@ -777,9 +791,15 @@ function createEditor(root, hooks) {
   const ph = document.createElement('div');
   ph.className = 'ph';
   root.parentElement.append(ph);
+  // Dừng ngay ở chữ đầu tiên, không gom chữ của cả trang
+  function hasText() {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) if (w.currentNode.data.trim()) return true;
+    return false;
+  }
   function updatePh() {
     const s = sel();
-    const blank = !root.textContent.trim() && !hasMedia(root);
+    const blank = !hasText() && !hasMedia(root);
     let b = s.rangeCount && inside(s.anchorNode) ? blockOf(s.anchorNode) : null;
     if (blank && !b) b = root.firstElementChild;
     const show = b && /^(P|H1|H2|H3)$/.test(b.tagName) && !b.textContent && !hasMedia(b) && (document.activeElement === root || blank);
