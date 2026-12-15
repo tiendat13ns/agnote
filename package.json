@@ -1,7 +1,7 @@
 {
   "name": "agnote",
   "productName": "agnote",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "agnote — ghi chú, bảng vẽ và việc cần làm",
   "main": "main.js",
   "private": true,
