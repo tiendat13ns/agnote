@@ -2,6 +2,19 @@
 // hooks: onChange(), active() -> bool, pickImage() -> Promise<File|null>, toast(msg)
 // Đồ đã chép, dùng chung cho mọi bảng vẽ đang mở: chép ở bảng này dán được sang bảng kia
 let bdClip = null, bdCount = 0;
+// Chấm nền: một lựa chọn chung cho mọi bảng vẽ, nhớ cho lần sau
+const bdDots = {
+  on: localStorage.getItem('np_bdots') !== '0',
+  set(v) {
+    this.on = v;
+    try { localStorage.setItem('np_bdots', v ? '1' : '0'); } catch {}
+    this.paint();
+  },
+  paint() {
+    document.documentElement.classList.toggle('bd-plain', !this.on);
+    document.querySelectorAll('[data-dots]').forEach(b => { b.classList.toggle('on', this.on); b.setAttribute('aria-pressed', this.on); b.title = this.on ? _t('Ẩn chấm nền') : _t('Hiện chấm nền'); });
+  }
+};
 function createBoard(host, hooks) {
   const SHADOW = 'bdShadow' + ++bdCount;   // mỗi bảng một id, bảng đang ẩn không làm mất bóng của bảng kia
   const NS = 'http://www.w3.org/2000/svg';
@@ -36,13 +49,13 @@ function createBoard(host, hooks) {
     <div class="bd-hint">${_t('Chọn công cụ ở thanh bên dưới để bắt đầu. Nhấp đúp vào chỗ trống để gõ chữ.')}<br>${_t('Giữ <b>Space</b> rồi kéo (hoặc lăn chuột) để di chuyển, <b>Ctrl + lăn chuột</b> để phóng to.')}</div>
     <div class="bd-insp" hidden></div>
     <div class="bd-tools">${TOOLS.map(t => (t === '|' ? '<span class="sep"></span>' : `<button data-tool="${t[0]}" title="${t[2]}">${icon(t[1])}</button>`)).join('')}</div>
-    <div class="bd-zoom"><button data-z="out" title="${_t('Thu nhỏ (Ctrl+-)')}">${icon('minus')}</button><button data-z="fit" class="bd-zv" title="${_t('Vừa màn hình (Ctrl+0)')}">100%</button><button data-z="in" title="${_t('Phóng to (Ctrl+=)')}">${icon('plus')}</button></div>`;
+    <div class="bd-zoom"><button data-dots>${icon('dots')}</button><span class="sep"></span><button data-z="out" title="${_t('Thu nhỏ (Ctrl+-)')}">${icon('minus')}</button><button data-z="fit" class="bd-zv" title="${_t('Vừa màn hình (Ctrl+0)')}">100%</button><button data-z="in" title="${_t('Phóng to (Ctrl+=)')}">${icon('plus')}</button></div>`;
   const svg = host.querySelector('.bd-svg'), world = host.querySelector('.bd-world');
   const layer = host.querySelector('.bd-items'), ui = host.querySelector('.bd-ui');
   const insp = host.querySelector('.bd-insp'), toolsEl = host.querySelector('.bd-tools'), zv = host.querySelector('.bd-zv'), hint = host.querySelector('.bd-hint');
 
   // Khung hẹp: thanh công cụ gọn lại, ô phóng to lên trên để không đè nhau
-  new ResizeObserver(([e]) => { const w = e.contentRect.width; if (w) { host.classList.toggle('narrow', w < 860); host.classList.toggle('tiny', w < 500); } }).observe(host);
+  new ResizeObserver(([e]) => { const w = e.contentRect.width; if (w) { host.classList.toggle('narrow', w < 960); host.classList.toggle('tiny', w < 500); } }).observe(host);
 
   // ---------- Hình học ----------
   const byId = id => items.find(i => i.id === id);
@@ -509,6 +522,8 @@ function createBoard(host, hooks) {
     renderInsp();
   }
   toolsEl.addEventListener('click', e => { const b = e.target.closest('[data-tool]'); if (b) setTool(b.dataset.tool); });
+  host.querySelector('[data-dots]').onclick = () => bdDots.set(!bdDots.on);
+  bdDots.paint();
   host.querySelector('.bd-zoom').addEventListener('click', e => {
     const b = e.target.closest('[data-z]');
     if (!b) return;

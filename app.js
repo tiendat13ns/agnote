@@ -65,13 +65,14 @@ const ICONS = {
   ahBoth: 'M5 12h14 M14 7l5 5-5 5 M10 7l-5 5 5 5',
   x: 'M6 6l12 12 M18 6L6 18',
   split: 'M4 5h16v14H4z M12 5v14',
+  dots: 'M6 6h.01 M12 6h.01 M18 6h.01 M6 12h.01 M12 12h.01 M18 12h.01 M6 18h.01 M12 18h.01 M18 18h.01',
   help: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M9.4 9.2a2.7 2.7 0 0 1 5.2.9c0 1.8-2.6 2.3-2.6 3.9 M12 17.2h.01',
   calendar: 'M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z M4 10h16 M8 3v4 M16 3v4 M8 14h2 M14 14h2 M8 17.5h2'
 };
 const GLYPH = { h1: 'H1', h2: 'H2', h3: 'H3', text: 'T' };
 function icon(n) {
   if (GLYPH[n]) return `<span class="gl">${GLYPH[n]}</span>`;
-  return `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${n === 'more' ? 3 : 1.8}" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONS[n] || ''}"/></svg>`;
+  return `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${n === 'more' ? 3 : n === 'dots' ? 2.6 : 1.8}" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONS[n] || ''}"/></svg>`;
 }
 document.querySelectorAll('[data-i]').forEach(e => e.insertAdjacentHTML('afterbegin', icon(e.dataset.i)));
 
@@ -1235,5 +1236,6 @@ const WELCOME = I18N_WELCOME[I18N.lang] || I18N_WELCOME.vi;
   const last = ls.get('last', null);
   const first = pages[last] || kids(null)[0];
   const pair = (ls.get('pair', null) || []).filter(id => pages[id]), two = pair.length === 2 && pair[0] !== pair[1];
-  if (last === '@tasks') { if (two) back = pair; openTasks(); } else if (two && pair.includes(last)) openPair(...pair, last); else if (first) open(first.id); else showEmpty();
+  if (last === '@tasks') { if (two) back = pair; openTasks(); } else if (two && pair.includes(last)) openPair(...pair, last); else if (first) await open(first.id); else showEmpty();
+  if (!s.profile) setTimeout(Tour.start, 700);   // người mới: chỉ từng chỗ sau khi đã thấy app
 })();

@@ -99,7 +99,7 @@ Bản chạy từ mã nguồn dùng chung dữ liệu với bản đã cài. Đ�
 | `board.js` | Bảng vẽ |
 | `tasks.js`, `lunar.js` | Việc cần làm và âm lịch |
 | `theme.js`, `motion.js`, `style.css` | Màu sắc, chuyển động, giao diện |
-| `profile.js`, `help.js` | Màn hình chào, cài đặt, hướng dẫn F1 |
+| `profile.js`, `tour.js`, `help.js` | Màn hình chào, gợi ý cho người mới, cài đặt, hướng dẫn F1 |
 | `i18n.js`, `lang/` | Đa ngôn ngữ |
 
 </details>

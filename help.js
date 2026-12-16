@@ -15,7 +15,7 @@ I18N_HELP.vi = [
   <li>Trang bị xóa được chuyển vào <b>Thùng rác</b> của Windows nên vẫn khôi phục được.</li>
 </ul>
 <h4>Hồ sơ và Cài đặt</h4>
-<p>Ảnh đại diện và tên của bạn nằm ở góc dưới thanh bên. Bấm vào đó (hoặc <kbd>Ctrl</kbd>+<kbd>,</kbd>) để mở <b>Cài đặt</b>: đổi tên, đổi hoặc xóa ảnh đại diện (ảnh được cắt vuông tự động), chỉnh giao diện, ngôn ngữ, và xem lại màn hình chào.</p>
+<p>Ảnh đại diện và tên của bạn nằm ở góc dưới thanh bên. Bấm vào đó (hoặc <kbd>Ctrl</kbd>+<kbd>,</kbd>) để mở <b>Cài đặt</b>: đổi tên, đổi hoặc xóa ảnh đại diện (ảnh được cắt vuông tự động), chỉnh giao diện, ngôn ngữ, và xem lại màn hình chào kèm các gợi ý cho người mới.</p>
 <h4>Giao diện</h4>
 <p>Nút <b>Giao diện</b> (biểu tượng bảng màu) ở góc dưới thanh bên: chọn Sáng / Tối / Theo Windows, bật <b>Dịu mắt</b> cho đỡ chói, đổi <b>màu nhấn</b> (chọn ô màu có sẵn hoặc nhập mã màu).</p>
 <h4>Ngôn ngữ</h4>
@@ -94,6 +94,7 @@ I18N_HELP.vi = [
 <ul>
   <li>Giữ <kbd>Space</kbd> rồi kéo, kéo bằng chuột giữa, hoặc lăn chuột để di chuyển bảng.</li>
   <li><kbd>Ctrl</kbd> + lăn chuột để phóng to, thu nhỏ. <kbd>Ctrl</kbd>+<kbd>0</kbd> xem toàn bộ, <kbd>Ctrl</kbd>+<kbd>1</kbd> về 100%.</li>
+  <li>Nút chấm cạnh cụm phóng to để ẩn hoặc hiện chấm nền.</li>
 </ul>
 <h4>Xuất bảng vẽ</h4>
 <p>Nút tải xuống ở góc trên để xuất PNG hoặc SVG. Nút sao chép bên cạnh chép cả bảng thành ảnh để dán sang chỗ khác.</p>` },

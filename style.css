@@ -343,7 +343,7 @@ body:has(#imgbox.drag){cursor:nwse-resize}
 :is(#bTitle,#bTitle2):focus{border-color:var(--ring);background:var(--page)}
 :is(#bTitle,#bTitle2)::placeholder{color:var(--mut);font-weight:500}
 :is(#boardView,#boardView2){position:absolute;inset:0;overflow:hidden;background-color:var(--page);background-image:radial-gradient(circle,var(--line) 1.1px,transparent 1.4px);user-select:none}
-:is(#boardView,#boardView2).nodots{background-image:none}
+:is(#boardView,#boardView2).nodots,.bd-plain :is(#boardView,#boardView2){background-image:none}
 .bd-svg{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
 .bd-items{pointer-events:none}
 .bd-tx[contenteditable="plaintext-only"]{pointer-events:auto;cursor:text;user-select:text;-webkit-user-select:text}
@@ -364,6 +364,8 @@ body:has(#imgbox.drag){cursor:nwse-resize}
 .bd-tools .sep{height:24px;margin:0 4px}
 .bd-zoom{bottom:16px;right:16px;border-radius:12px}
 .bd-zoom button{height:32px;min-width:32px;padding:0 6px;color:var(--ink)}
+.bd-zoom [data-dots]:not(.on){color:var(--mut)}
+.bd-zoom .sep{margin:0 2px}
 .bd-zv{font-size:12px;font-variant-numeric:tabular-nums;min-width:52px!important}
 .board.narrow .bd-tools{padding:4px}
 .board.narrow .bd-tools button{width:34px;height:34px}
@@ -755,10 +757,32 @@ body:has(#imgbox.drag){cursor:nwse-resize}
 .ob-dots i.on{width:22px;background:#fff}
 @media (prefers-reduced-motion:reduce){#onboard *,#onboard{animation:none!important;transition:none!important}}
 
+/* ---------- Gợi ý cho người mới (tour.js) ---------- */
+#tour{position:fixed;inset:0;z-index:60;opacity:0;transition:opacity .2s ease;-webkit-app-region:no-drag}
+#tour.in{opacity:1}
+.tr-hole{position:absolute;border-radius:12px;box-shadow:0 0 0 2px var(--acc),0 0 0 200vmax rgba(10,6,16,.62);transition:left .34s,top .34s,width .34s,height .34s;transition-timing-function:cubic-bezier(.2,.8,.2,1)}
+.tr-card{position:absolute;width:min(320px,calc(100vw - 24px));padding:16px;border-radius:14px;background:var(--page);border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.32)}
+.tr-card>b{display:block;font-size:15px;line-height:1.35;color:var(--strong)}
+.tr-card p{margin:6px 0 14px;font-size:13.5px;line-height:1.55;color:var(--ink)}
+.tr-card p b{font-weight:600;color:var(--strong)}
+/* Mũi tên vẽ tay: nét chạy dần tới nơi rồi mới hiện đầu mũi tên */
+.tr-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 5px rgba(0,0,0,.35))}
+.tr-svg .dashed{stroke-dasharray:9 9}
+.tr-svg .solid{fill:#fff}
+.tr-svg.draw .ink{stroke-dasharray:1 2;animation:trDraw .75s cubic-bezier(.45,.05,.3,1) .16s backwards}
+.tr-svg.draw .tip{animation:trTip .16s ease-out .82s backwards}
+@keyframes trDraw{from{stroke-dashoffset:1.02}to{stroke-dashoffset:0}}
+@keyframes trTip{from{opacity:0}to{opacity:1}}
+.tr-foot{display:flex;align-items:center;gap:6px}
+.tr-n{flex:1;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.tr-foot button{font-size:13px;padding:0 12px}
+.tr-foot button:not(.primary){color:var(--mut)}
+
 /* ---------- Giảm chuyển động (cài đặt của hệ điều hành) ---------- */
 @media (prefers-reduced-motion:reduce){
   button:active:not(:disabled){scale:1}
-  #app.anim,#app.anim #side{transition:none}
+  #app.anim,#app.anim #side,.tr-hole{transition:none}
+  .tr-svg.draw path{animation:none!important}
   :is(#toc,#toc2).mini:hover .panel{animation:none}
   ::view-transition-old(root),::view-transition-new(root){animation:none}
 }

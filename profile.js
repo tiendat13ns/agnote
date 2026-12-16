@@ -186,7 +186,7 @@ const Profile = (() => {
       else if (r.state === 'fail') toast(_t('Không kiểm tra được cập nhật, thử lại sau'));
       else { updHidden.delete(r.version); renderUpdate(r); if (r.state === 'available') toast(_t('Có bản mới {v}', { v: r.version })); }
     };
-    body.querySelector('.st-replay').onclick = () => { $('#mBtns').lastElementChild.click(); setTimeout(() => onboard(), 50); };
+    body.querySelector('.st-replay').onclick = () => { $('#mBtns').lastElementChild.click(); setTimeout(() => onboard().then(Tour.start), 50); };
     await p;
     clearTimeout(t);
     if (nameIn.value.trim() !== prof.name || t) await save({ name: nameIn.value.trim() });
