@@ -1,0 +1,47 @@
+// Nội dung "Có gì mới" (nút trong Cài đặt, và thẻ ở thanh bên sau khi cập nhật).
+// Mỗi lần ra bản: thêm một mục LÊN ĐẦU, v trùng với version trong package.json, đủ 4 ngôn ngữ.
+// Viết cho người dùng đọc: mỗi dòng một thay đổi họ thấy được, không ghi chuyện trong mã nguồn.
+const CHANGELOG = [
+  {
+    v: '1.2.1', date: '2026-12-16',
+    vi: ['<b>Có gì mới:</b> xem thay đổi của từng bản trong Cài đặt. Sau khi cập nhật, thanh bên cũng có thẻ báo để bạn bấm xem.'],
+    en: ['<b>What’s new:</b> see the changes in each version from Settings. After an update, a card in the sidebar lets you open it too.'],
+    es: ['<b>Novedades:</b> consulta los cambios de cada versión en Ajustes. Tras actualizar, también aparece una tarjeta en la barra lateral.'],
+    ja: ['<b>新着情報:</b> 各バージョンの変更点を設定から確認できます。アップデート後は、サイドバーのカードからも開けます。']
+  },
+  {
+    v: '1.2.0', date: '2026-12-16',
+    vi: ['<b>Logo mới:</b> tờ note mặt cười.', '<b>Nền gradient:</b> 5 bộ màu nhạt phủ cả cửa sổ, bật trong Cài đặt.', '<b>Giao diện gọn hơn:</b> bỏ các đường kẻ phân chia. Ảnh đại diện nằm ở thanh trên, bấm vào để mở Cài đặt.', '<b>Bảng vẽ:</b> nút bật/tắt chấm nền, cạnh phần phóng to, thu nhỏ.', '<b>Người mới dùng:</b> màn hình chào màu sáng và gợi ý từng bước khi vào app lần đầu.'],
+    en: ['<b>New logo:</b> a smiling sticky note.', '<b>Gradient background:</b> 5 soft color sets across the whole window. Turn it on in Settings.', '<b>Cleaner look:</b> no more divider lines. Your profile picture is in the top bar; click it to open Settings.', '<b>Boards:</b> a button to show or hide the background dots, next to the zoom controls.', '<b>New users:</b> a light welcome screen and step-by-step tips the first time you open the app.'],
+    es: ['<b>Nuevo logo:</b> una nota adhesiva sonriente.', '<b>Fondo degradado:</b> 5 combinaciones suaves en toda la ventana. Actívalo en Ajustes.', '<b>Aspecto más limpio:</b> sin líneas divisorias. Tu foto está en la barra superior; haz clic en ella para abrir Ajustes.', '<b>Pizarras:</b> un botón para mostrar u ocultar los puntos del fondo, junto al zoom.', '<b>Usuarios nuevos:</b> pantalla de bienvenida clara y consejos paso a paso la primera vez que abres la app.'],
+    ja: ['<b>新しいロゴ:</b> 笑顔の付箋になりました。', '<b>グラデーション背景:</b> ウィンドウ全体に広がる淡い 5 種類の配色。設定でオンにできます。', '<b>すっきりした外観:</b> 区切り線をなくしました。上部バーのプロフィール画像をクリックすると設定が開きます。', '<b>ボード:</b> 背景のドットの表示を切り替えるボタンをズームの横に追加しました。', '<b>はじめての方へ:</b> 明るいようこそ画面と、初回起動時の使い方ガイドを追加しました。']
+  },
+  {
+    v: '1.1.0', date: '2026-12-16',
+    vi: ['<b>Hai trang cạnh nhau:</b> giữ Alt rồi bấm vào trang ở thanh bên, hoặc chuột phải → Mở bên cạnh. Kéo vạch giữa để đổi độ rộng.', 'Copy hình từ bảng vẽ này dán sang bảng vẽ kia.', 'Sửa lỗi: tiêu đề trang bị cắt đuôi chữ g, y, ạ.'],
+    en: ['<b>Two pages side by side:</b> hold Alt and click a page in the sidebar, or right-click → Open beside. Drag the middle bar to change the width.', 'Copy shapes from one board and paste them into another.', 'Fixed: the bottoms of letters like g and y were cut off in page titles.'],
+    es: ['<b>Dos páginas lado a lado:</b> mantén Alt y haz clic en una página de la barra lateral, o clic derecho → Abrir al lado. Arrastra la barra central para cambiar el ancho.', 'Copia figuras de una pizarra y pégalas en otra.', 'Corregido: en los títulos se cortaba la parte inferior de letras como g e y.'],
+    ja: ['<b>2 ページを並べて表示:</b> サイドバーのページを Alt を押しながらクリックするか、右クリック → 横に並べて開く。中央のバーをドラッグして幅を変えられます。', 'ボードの図形をコピーして、別のボードに貼り付けられます。', '修正: ページタイトルの g や y などの下側が切れる問題を直しました。']
+  },
+  {
+    v: '1.0.4', date: '2026-12-15',
+    vi: ['Sửa lỗi: bấm Mở ở liên kết mà trình duyệt không mở.'],
+    en: ['Fixed: clicking Open on a link did not open the browser.'],
+    es: ['Corregido: al pulsar Abrir en un enlace no se abría el navegador.'],
+    ja: ['修正: リンクの「開く」を押してもブラウザーが開かない問題を直しました。']
+  },
+  {
+    v: '1.0.3', date: '2026-12-15',
+    vi: ['Hoàn tác (Ctrl+Z) nhanh hơn nhiều ở ghi chú dài.', 'Ảnh không còn trang nào dùng được tự dọn vào Thùng rác khi mở app.', 'Bảo mật chặt hơn: nội dung trong ghi chú không đọc được file trên máy, app không dùng camera, micro, vị trí.'],
+    en: ['Undo (Ctrl+Z) is much faster in long notes.', 'Pictures no page uses anymore are moved to the Recycle Bin when the app starts.', 'Tighter security: note content can’t read files on your PC, and the app never uses your camera, microphone or location.'],
+    es: ['Deshacer (Ctrl+Z) es mucho más rápido en notas largas.', 'Las imágenes que ya no usa ninguna página van a la Papelera al abrir la app.', 'Más seguridad: el contenido de las notas no puede leer archivos del equipo y la app no usa cámara, micrófono ni ubicación.'],
+    ja: ['長いノートでの元に戻す (Ctrl+Z) が大幅に速くなりました。', 'どのページでも使われていない画像は、起動時にごみ箱へ移動します。', 'セキュリティを強化: ノートの内容から PC のファイルは読み取れず、カメラ、マイク、位置情報も使いません。']
+  },
+  {
+    v: '1.0.2', date: '2026-12-15',
+    vi: ['<b>Lịch tháng dạng lưới lớn:</b> gõ việc ngay trong ô ngày, bấm để tick, kéo sang ngày khác để dời.', 'Trang Hôm nay nhắc lại việc chưa xong từ trước.', 'Bố cục gọn hơn khi thu nhỏ cửa sổ.'],
+    en: ['<b>Large month grid:</b> type a task right in a day, click to check it off, drag it to another day to move it.', 'The Today page reminds you of unfinished tasks from earlier days.', 'Better layout in small windows.'],
+    es: ['<b>Cuadrícula mensual grande:</b> escribe una tarea en el propio día, haz clic para marcarla y arrástrala a otro día para moverla.', 'La página Hoy te recuerda las tareas pendientes de días anteriores.', 'Mejor diseño en ventanas pequeñas.'],
+    ja: ['<b>大きな月表示:</b> 日付のマスに直接タスクを入力し、クリックで完了、ドラッグで別の日に移動できます。', '「今日」のページで、前の日から残っているタスクをお知らせします。', '小さいウィンドウでのレイアウトを改善しました。']
+  }
+];

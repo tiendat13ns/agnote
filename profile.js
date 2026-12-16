@@ -161,7 +161,7 @@ const Profile = (() => {
           </div>
         </section>
         <div class="st-theme"></div>
-        <div class="st-foot"><span class="st-ver"></span><button class="st-upd">${icon('update')}${_t('Kiểm tra cập nhật')}</button><button class="st-replay">${_t('Xem lại màn hình chào')}</button></div>
+        <div class="st-foot"><span class="st-ver"></span><button class="st-news">${icon('list')}${_t('Có gì mới')}</button><button class="st-upd">${icon('update')}${_t('Kiểm tra cập nhật')}</button><button class="st-replay">${_t('Xem lại màn hình chào')}</button></div>
       </div>`,
       buttons: [[_t('Đóng'), null, 'primary']]
     });
@@ -189,6 +189,7 @@ const Profile = (() => {
       else if (r.state === 'fail') toast(_t('Không kiểm tra được cập nhật, thử lại sau'));
       else { updHidden.delete(r.version); renderUpdate(r); if (r.state === 'available') toast(_t('Có bản mới {v}', { v: r.version })); }
     };
+    body.querySelector('.st-news').onclick = () => { $('#mBtns').lastElementChild.click(); setTimeout(openNews, 50); };
     body.querySelector('.st-replay').onclick = () => { $('#mBtns').lastElementChild.click(); setTimeout(() => onboard().then(Tour.start), 50); };
     await p;
     clearTimeout(t);

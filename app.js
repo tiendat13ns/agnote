@@ -1104,6 +1104,34 @@ function openHelp(tab) {
 }
 $('#helpBtn').onclick = () => openHelp();
 
+// ---------- Có gì mới (nội dung ở changelog.js) ----------
+async function openNews() {
+  if (!modal.hidden) return;
+  hidePop();
+  const ver = (await db.appVersion?.())?.version;
+  seenNews();
+  const box = modal.querySelector('.box'), day = d => I18N.lang === 'vi' ? d.split('-').reverse().join('/') : new Intl.DateTimeFormat(I18N.lang, { dateStyle: 'medium' }).format(new Date(d + 'T00:00'));
+  box.classList.add('wide', 'set');
+  ask({
+    msg: _t('Có gì mới'),
+    html: `<div class="news">${CHANGELOG.map(c => `<section${c.v === ver ? ' class="now"' : ''}><h4>${c.v}<small>${day(c.date)}</small>${c.v === ver ? `<em>${_t('Bản đang dùng')}</em>` : ''}</h4><ul>${(c[I18N.lang] || c.vi).map(t => `<li>${t}</li>`).join('')}</ul></section>`).join('')}</div>`,
+    buttons: [[_t('Đóng'), null, 'primary']]
+  }).then(() => box.classList.remove('wide', 'set'));
+}
+// Lên bản mới thì báo một lần; người mới cài thì không báo
+async function checkNews(isNew) {
+  const v = (await db.appVersion?.())?.version;
+  if (!v || ls.get('seenVer', '') === v) return;
+  if (isNew || !CHANGELOG.some(c => c.v === v)) return ls.set('seenVer', v);
+  newsVer = v;
+  renderUpdate();
+}
+async function seenNews() {
+  const v = (await db.appVersion?.())?.version;
+  if (v) ls.set('seenVer', v);
+  if (newsVer) { newsVer = ''; renderUpdate(); }
+}
+
 // ---------- Thanh bên: thu gọn, đổi độ rộng ----------
 function setCollapsed(v, anim = true) {
   $('#app').classList.toggle('anim', anim && !Motion.reduced());
@@ -1166,6 +1194,7 @@ db.onFlush(async () => { await saveNow(); await tk.flush(); });
 const updCard = $('#updCard');
 const updHidden = new Set();   // bấm "Để sau": ẩn thẻ của phiên bản đó tới lần mở app sau
 let upd = { state: 'idle' };
+let newsVer = '';   // vừa lên bản này mà chưa xem "Có gì mới" → hiện thẻ khi không có thông báo cập nhật nào khác
 function renderUpdate(s = upd) {
   upd = s || { state: 'idle' };
   const v = upd.version || '', p = upd.percent || 0;
@@ -1180,13 +1209,16 @@ function renderUpdate(s = upd) {
   else if (upd.state === 'downloading') h = head('download', esc(_t('Đang tải bản cập nhật… {p}%', { p }))) + `<div class="up-bar"><i style="width:${p}%"></i></div>`;
   else if (upd.state === 'ready') h = head('tick', esc(_t('Đã sẵn sàng bản {v}', { v }))) + `<button class="primary up-restart">${_t('Khởi động lại để cập nhật')}</button>`;
   else if (upd.state === 'error') h = head('update', esc(_t('Không tải được bản cập nhật')), true) + `<button class="up-go">${_t('Thử lại')}</button>`;
+  else if (newsVer) h = head('tick', esc(_t('Đã cập nhật lên {v}', { v: newsVer })), true) + `<button class="up-news">${_t('Xem có gì mới')}</button>`;
   const was = updCard.hidden;
   updCard.innerHTML = h;
   updCard.hidden = !h;
   if (h && was) Motion.enter(updCard, { y: 10, scale: 0.97, origin: 'bottom', duration: 260 });
 }
 updCard.onclick = async e => {
-  if (e.target.closest('.up-x')) { updHidden.add(upd.version); renderUpdate(upd.state === 'error' ? { state: 'available', version: upd.version } : upd); }
+  if (e.target.closest('.up-news')) openNews();
+  else if (e.target.closest('.up-x') && updCard.querySelector('.up-news')) seenNews();
+  else if (e.target.closest('.up-x')) { updHidden.add(upd.version); renderUpdate(upd.state === 'error' ? { state: 'available', version: upd.version } : upd); }
   else if (e.target.closest('.up-go')) { renderUpdate({ state: 'downloading', version: upd.version, percent: 0 }); db.updateDownload?.(); }
   else if (e.target.closest('.up-restart')) {
     e.target.closest('.up-restart').disabled = true;
@@ -1235,5 +1267,6 @@ const WELCOME = I18N_WELCOME[I18N.lang] || I18N_WELCOME.vi;
   const first = pages[last] || kids(null)[0];
   const pair = (ls.get('pair', null) || []).filter(id => pages[id]), two = pair.length === 2 && pair[0] !== pair[1];
   if (last === '@tasks') { if (two) back = pair; openTasks(); } else if (two && pair.includes(last)) openPair(...pair, last); else if (first) await open(first.id); else showEmpty();
+  checkNews(!s.profile);
   if (!s.profile) setTimeout(Tour.start, 700);   // người mới: chỉ từng chỗ sau khi đã thấy app
 })();

@@ -9,7 +9,7 @@ Chạy offline, không cần tài khoản, dữ liệu nằm ngay trên máy b�
 
 [![Phiên bản](https://img.shields.io/github/v/release/tiendat13ns/agnote?label=phi%C3%AAn%20b%E1%BA%A3n&color=7c3aed)](https://github.com/tiendat13ns/agnote/releases/latest) [![Lượt tải](https://img.shields.io/github/downloads/tiendat13ns/agnote/total?label=l%C6%B0%E1%BB%A3t%20t%E1%BA%A3i&color=d946ef)](https://github.com/tiendat13ns/agnote/releases) ![Windows x64](https://img.shields.io/badge/Windows-x64-2563eb) ![Electron](https://img.shields.io/badge/Electron-45-47848f?logo=electron&logoColor=white)
 
-[**Tải về**](https://github.com/tiendat13ns/agnote/releases/latest) · [Tính năng](#tính-năng) · [Phím tắt](#phím-tắt) · [Dành cho lập trình viên](#dành-cho-lập-trình-viên)
+[**Tải về**](https://github.com/tiendat13ns/agnote/releases/latest) · [Tính năng](#tính-năng) · [Có gì mới](https://github.com/tiendat13ns/agnote/releases) · [Phím tắt](#phím-tắt) · [Dành cho lập trình viên](#dành-cho-lập-trình-viên)
 
 <img src="docs/lich-thang.png" alt="Lịch tháng của agnote, có ngày âm và việc cần làm trong từng ô" width="880">
 
@@ -106,6 +106,7 @@ Bản chạy từ mã nguồn dùng chung dữ liệu với bản đã cài. Đ�
 | `tasks.js`, `lunar.js` | Việc cần làm và âm lịch |
 | `theme.js`, `motion.js`, `style.css` | Màu sắc, chuyển động, giao diện |
 | `profile.js`, `tour.js`, `help.js` | Màn hình chào, gợi ý cho người mới, cài đặt, hướng dẫn F1 |
+| `changelog.js` | Nội dung mục "Có gì mới" trong app |
 | `i18n.js`, `lang/` | Đa ngôn ngữ |
 
 </details>
@@ -120,7 +121,7 @@ Tiếng Việt là ngôn ngữ gốc: mọi chữ hiển thị được viết d
 <details>
 <summary><b>Phát hành bản mới</b></summary>
 
-1. Tăng `version` trong `package.json`.
+1. Tăng `version` trong `package.json` và thêm mục cùng số phiên bản lên đầu `changelog.js` (đủ 4 ngôn ngữ).
 2. Chạy `npm run dist`.
 3. Tạo Release với tag `v<phiên bản>` và đính kèm 3 file trong `dist/`: `agnote-Setup-<phiên bản>.exe`, file `.blockmap` cùng tên, và `latest.yml`.
 
