@@ -35,6 +35,12 @@ Xem theo ngày, tuần hoặc lưới tháng, kèm **âm lịch Việt Nam** và
 
 <img src="docs/hom-nay.png" alt="Trang Hôm nay ở giao diện tối, có phần nhắc việc chưa xong từ trước" width="880">
 
+### Hai trang cạnh nhau
+
+Mở hai trang cùng lúc, ghi chú hay bảng vẽ đều được: giữ <kbd>Alt</kbd> rồi bấm vào trang ở thanh bên, hoặc chọn **Mở bên cạnh** trong menu chuột phải. Kéo vạch ở giữa để chỉnh độ rộng.
+
+<img src="docs/hai-trang.png" alt="Ghi chú và bảng vẽ mở cạnh nhau trên nền gradient" width="880">
+
 ### Và còn
 
 - Giao diện sáng, tối hoặc theo Windows, chế độ dịu mắt, tự chọn màu nhấn, bật nền gradient nếu thích.

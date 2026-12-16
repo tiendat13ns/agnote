@@ -42,7 +42,7 @@ function createWindow() {
   const b = { width: 1280, height: 820, ...readJson(BOUNDS, {}) };
   // Lần trước để app ở màn hình phụ, giờ đã rút ra → bỏ vị trí cũ, mở lại ở màn hình chính
   if (b.x !== undefined && !screen.getAllDisplays().some(({ workArea: d }) => b.x < d.x + d.width - 80 && b.x + b.width > d.x + 80 && b.y >= d.y - 20 && b.y < d.y + d.height - 40)) delete b.x, delete b.y;
-  const icon = path.join(__dirname, 'logo.ico');
+  const icon = app.isPackaged ? path.join(path.dirname(process.execPath), 'logo-note.ico') : path.join(__dirname, 'logo.ico');
   // Lần đầu (chưa có hồ sơ) app mở bằng màn hình chào nền pastel → cửa sổ và thanh tiêu đề cùng tông từ đầu, khỏi chớp tối
   const first = !readJson(SETTINGS, {}).profile;
   win = new BrowserWindow({
@@ -67,7 +67,7 @@ function createWindow() {
   // Bản cài đặt: icon nằm cạnh agnote.exe (tên riêng để Windows không lấy icon cũ đã lưu đệm, xem build/installer.nsh); bản chạy từ mã nguồn: electron.exe + thư mục app
   if (process.platform === 'win32') win.setAppDetails({
     appId: 'agnote',
-    appIconPath: app.isPackaged ? path.join(path.dirname(process.execPath), 'logo-note.ico') : path.join(__dirname, 'logo.ico'),
+    appIconPath: icon,
     relaunchCommand: app.isPackaged ? `"${process.execPath}"` : `"${process.execPath}" "${__dirname}"`,
     relaunchDisplayName: 'agnote'
   });
