@@ -119,7 +119,7 @@ const Theme = (() => {
     bar = { color: g ? '#00000000' : p.card, symbolColor: p.foreground, back: p.card };   // có gradient thì thanh nút cửa sổ trong suốt
     pushBar();
   }
-  // Thanh tiêu đề (3 nút cửa sổ) theo màu giao diện; màn hình chào nền tối thì tạm ghi đè màu riêng
+  // Thanh tiêu đề (3 nút cửa sổ) theo màu giao diện; màn hình chào luôn sáng nên tạm ghi đè màu riêng
   let bar = null, barOverride = null;
   const pushBar = () => window.store?.setTitleBar?.(barOverride || bar);
   // Đổi sáng ↔ tối: chụp màn hình cũ rồi hòa dần sang màu mới (tránh chớp sáng đột ngột)

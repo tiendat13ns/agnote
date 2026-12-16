@@ -57,7 +57,7 @@ const Profile = (() => {
     ['board', _t('Bảng vẽ'), _t('Vẽ tay, sơ đồ, giấy note')],
     ['calendar', _t('Việc cần làm'), _t('Lịch ngày, tuần, tháng')]
   ];
-  const OB_BAR = { color: '#0e0918', symbolColor: '#f1ecf8' }; // trùng nền #onboard trong style.css
+  const OB_BAR = { color: '#00000000', symbolColor: '#3b2f4d', back: '#f1e6ff' }; // trong suốt để thấy nền pastel của #onboard
   function onboard() {
     return new Promise(done => {
       const ob = document.createElement('div');
@@ -78,6 +78,7 @@ const Profile = (() => {
           </section>
           <section class="ob-step" data-s="1">
             <div class="ob-avwrap"><span class="ob-av"></span><button class="ob-cam" title="${esc(_t('Chọn ảnh đại diện'))}">${icon('image')}</button></div>
+            <div class="ob-avbtns"><button class="ob-pick"></button><button class="ob-rm">${_t('Xóa ảnh')}</button></div>
             <h1>${_t('Bạn tên là gì?')}</h1>
             <p class="ob-sub">${_t('Tên hiện ở lời chào, ảnh đại diện ở thanh trên cùng. Bạn đổi lại được bất cứ lúc nào trong Cài đặt.')}</p>
             <input class="ob-name" maxlength="40" autocomplete="off" spellcheck="false" placeholder="${esc(_t('Nhập tên của bạn'))}">
@@ -101,6 +102,8 @@ const Profile = (() => {
         ob.querySelectorAll('.ob-step').forEach(s => { const n = +s.dataset.s; s.classList.toggle('on', n === step); s.classList.toggle('left', n < step); });
         ob.querySelectorAll('.ob-dots i').forEach((d, i) => d.classList.toggle('on', i === step));
         $o('.ob-av').innerHTML = avatarHtml(draft, 'xl');
+        $o('.ob-pick').textContent = draft.avatar ? _t('Đổi ảnh đại diện') : _t('Chọn ảnh đại diện');
+        $o('.ob-rm').hidden = !draft.avatar;
         $o('.ob-hi').textContent = draft.name.trim() ? _t('Rất vui được gặp bạn, {n}!', { n: draft.name.trim() }) : _t('Rất vui được gặp bạn!');
         const c = Theme.cfg;
         ob.style.setProperty('--ob', c.accent);
@@ -125,7 +128,8 @@ const Profile = (() => {
         if (e.target.closest('[data-next]')) return go(step + 1);
         if (e.target.closest('[data-back]')) return go(step - 1);
         if (e.target.closest('[data-finish]')) return finish();
-        if (e.target.closest('.ob-cam') || e.target.closest('.ob-av')) { const a = await pickAvatar(); if (a) { draft.avatar = a; paintStep(); } return; }
+        if (e.target.closest('.ob-rm')) { draft.avatar = ''; return paintStep(); }
+        if (e.target.closest('.ob-cam, .ob-av, .ob-pick')) { const a = await pickAvatar(); if (a) { draft.avatar = a; paintStep(); } return; }
         const m = e.target.closest('[data-mode]'), h = e.target.closest('[data-hex]');
         if (m) { Theme.set({ mode: m.dataset.mode }); paintStep(); }
         if (h) { Theme.set({ accent: h.dataset.hex }); paintStep(); }
