@@ -11,13 +11,13 @@ I18N_HELP.vi = [
 <h4>Lưu dữ liệu</h4>
 <ul>
   <li>Mọi thứ <b>tự lưu</b> khi bạn gõ hay vẽ, không cần bấm lưu. Góc trên hiện chữ "Đã lưu".</li>
-  <li>Dữ liệu nằm trong thư mục <code>%APPDATA%\\agnote\\data</code> trên máy bạn, gỡ hay cài lại app cũng không mất. Muốn sao lưu thì chép cả thư mục này đi. Biểu tượng thư mục ở góc dưới thanh bên mở thẳng thư mục <code>pages</code> chứa các trang, ảnh nằm trong <code>assets</code>.</li>
+  <li>Dữ liệu nằm trong thư mục <code>%APPDATA%\\agnote\\data</code> trên máy bạn, gỡ hay cài lại app cũng không mất. Muốn sao lưu thì chép cả thư mục này đi. Biểu tượng thư mục ở thanh trên cùng mở thẳng thư mục <code>pages</code> chứa các trang, ảnh nằm trong <code>assets</code>.</li>
   <li>Trang bị xóa được chuyển vào <b>Thùng rác</b> của Windows nên vẫn khôi phục được.</li>
 </ul>
 <h4>Hồ sơ và Cài đặt</h4>
-<p>Ảnh đại diện và tên của bạn nằm ở góc dưới thanh bên. Bấm vào đó (hoặc <kbd>Ctrl</kbd>+<kbd>,</kbd>) để mở <b>Cài đặt</b>: đổi tên, đổi hoặc xóa ảnh đại diện (ảnh được cắt vuông tự động), chỉnh giao diện, ngôn ngữ, và xem lại màn hình chào kèm các gợi ý cho người mới.</p>
+<p>Ảnh đại diện và tên của bạn nằm ở thanh trên cùng. Bấm vào đó (hoặc <kbd>Ctrl</kbd>+<kbd>,</kbd>) để mở <b>Cài đặt</b>: đổi tên, đổi hoặc xóa ảnh đại diện (ảnh được cắt vuông tự động), chỉnh giao diện, ngôn ngữ, và xem lại màn hình chào kèm các gợi ý cho người mới.</p>
 <h4>Giao diện</h4>
-<p>Nút <b>Giao diện</b> (biểu tượng bảng màu) ở góc dưới thanh bên: chọn Sáng / Tối / Theo Windows, bật <b>Dịu mắt</b> cho đỡ chói, đổi <b>màu nhấn</b> (chọn ô màu có sẵn hoặc nhập mã màu).</p>
+<p>Nút <b>Giao diện</b> (biểu tượng bảng màu) ở thanh trên cùng: chọn Sáng / Tối / Theo Windows, bật <b>Dịu mắt</b> cho đỡ chói, đổi <b>màu nhấn</b> (chọn ô màu có sẵn hoặc nhập mã màu).</p>
 <h4>Ngôn ngữ</h4>
 <p>Cũng trong nút <b>Giao diện</b>, mục <b>Ngôn ngữ</b>: chọn Tiếng Việt, English, Español hoặc 日本語. App tự tải lại sau khi đổi, ghi chú của bạn giữ nguyên.</p>` },
   {

@@ -16,7 +16,7 @@ const Profile = (() => {
     ? `<img class="avatar ${cls}" src="${esc(p.avatar)}" alt="" draggable="false">`
     : `<span class="avatar ${cls}">${esc(initials(p.name)) || '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21a8 8 0 0 1 16 0"/></svg>'}</span>`;
 
-  // Vẽ lại ảnh + tên ở góc dưới thanh bên
+  // Vẽ lại ảnh + tên ở thanh trên cùng
   function paint() {
     if (typeof renderToday === 'function') renderToday();
     const b = $('#meBtn');
@@ -80,7 +80,7 @@ const Profile = (() => {
           <section class="ob-step" data-s="1">
             <div class="ob-avwrap"><span class="ob-av"></span><button class="ob-cam" title="${esc(_t('Chọn ảnh đại diện'))}">${icon('image')}</button></div>
             <h1>${_t('Bạn tên là gì?')}</h1>
-            <p class="ob-sub">${_t('Tên và ảnh đại diện hiện ở góc thanh bên. Bạn đổi lại được bất cứ lúc nào trong Cài đặt.')}</p>
+            <p class="ob-sub">${_t('Tên và ảnh đại diện hiện ở thanh trên cùng. Bạn đổi lại được bất cứ lúc nào trong Cài đặt.')}</p>
             <input class="ob-name" maxlength="40" autocomplete="off" spellcheck="false" placeholder="${esc(_t('Nhập tên của bạn'))}">
             <div class="ob-acts"><button class="ob-back" data-back>${_t('Quay lại')}</button><button class="ob-go" data-next>${_t('Tiếp tục')}<span class="ob-arrow">→</span></button></div>
           </section>

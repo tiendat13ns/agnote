@@ -12,8 +12,8 @@ button{transition:background-color .12s,color .12s,box-shadow .15s,scale .16s cu
 button:hover{background:var(--hov)}
 /* Bấm là thấy ngay: nút co nhẹ khi đang nhấn (nút dạng dòng trong danh sách thì chỉ đậm nền) */
 button:active:not(:disabled){scale:.96;transition-duration:.06s}
-:is(.menu,.slash,.hnav,.colors,.seg,.langs,.tk-seg,.st-foot,.ob-modes) button:active,#meBtn:active,.newpage:active,#tasksBtn:active,#helpBtn:active,.tk-cell:active{scale:1}
-:is(.menu,.slash,.hnav,.colors) button:active,#meBtn:active,.newpage:active,#tasksBtn:active,#helpBtn:active{background:color-mix(in oklab,var(--hov) 55%,var(--line))}
+:is(.menu,.slash,.hnav,.colors,.seg,.langs,.tk-seg,.st-foot,.ob-modes) button:active,.newpage:active,#tasksBtn:active,.tk-cell:active{scale:1}
+:is(.menu,.slash,.hnav,.colors) button:active,.newpage:active,#tasksBtn:active{background:color-mix(in oklab,var(--hov) 55%,var(--line))}
 button.on{background:var(--accs);color:var(--acc)}
 :focus-visible{outline:2px solid var(--ring);outline-offset:1px}
 /* Thanh cuộn mảnh, theo màu giao diện (thay cho loại xám có mũi tên của Windows) */
@@ -82,18 +82,22 @@ svg.i{width:18px;height:18px;flex:none}
 .row.drop-in{box-shadow:inset 0 0 0 2px var(--acc)}
 .row.drop-before::before,.row.drop-after::after{content:"";position:absolute;left:calc(8px + var(--d,0) * 16px);right:4px;height:2px;background:var(--acc);border-radius:2px}
 .row.drop-before::before{top:-1px}.row.drop-after::after{bottom:-1px}
-.sidefoot{display:flex;align-items:center;gap:4px;border-top:1px solid var(--line);padding-top:6px;flex:none}
-.sidefoot button{color:var(--mut)}
-.sidefoot button:hover{color:var(--ink)}
-#meBtn{flex:1;min-width:0;justify-content:flex-start;gap:9px;padding-left:6px;color:var(--ink)!important}
-#meBtn .me-nm{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:600}
-#themeBtn,#openDir{width:32px;padding:0;flex:none}
 #resizer{position:absolute;top:0;right:-3px;width:6px;height:100%;cursor:col-resize;z-index:2}
 #resizer:hover,#resizer.on{background:var(--ring);opacity:.5}
 
 /* ---------- Khu chính ---------- */
 #main{display:flex;flex-direction:column;min-height:0;background:var(--page)}
-#top{height:44px;display:flex;align-items:center;gap:6px;padding:0 150px 0 12px;flex:none}
+#top{height:44px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(max-content,1fr);align-items:center;gap:10px;padding:0 150px 0 12px;flex:none;container:top/inline-size}
+.top-l,.top-r{display:flex;align-items:center;gap:6px;min-width:0}
+/* Khung giữa thanh trên: hồ sơ, hướng dẫn, giao diện, thư mục. Cửa sổ hẹp thì bỏ chữ, chỉ còn biểu tượng */
+#topbar{display:flex;align-items:center;gap:2px;height:36px;padding:2px;border:1px solid var(--line);border-radius:11px;background:var(--bg)}
+#topbar button{height:30px;padding:0 11px;gap:7px;border-radius:8px;color:var(--mut);font-size:13.5px}
+#topbar button:hover{color:var(--ink)}
+#topbar .sep{height:18px;margin:0 2px}
+#topbar #meBtn{padding:0 11px 0 4px;gap:8px;color:var(--ink)}
+#meBtn .me-nm{max-width:150px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:600}
+@container top (max-width:800px){#topbar .lb{display:none}#topbar button:not(#meBtn){width:32px;padding:0}}
+@container top (max-width:640px){#topbar .me-nm{display:none}#topbar #meBtn{padding:0 4px}#topbar .sep{margin:0}}
 #crumbs{display:flex;align-items:center;min-width:0;overflow:hidden;flex:0 1 auto}
 #crumbs button{height:28px;padding:0 6px;color:var(--mut);max-width:200px;overflow:hidden;text-overflow:ellipsis;display:block;line-height:28px}
 #crumbs button:last-child{color:var(--ink)}
@@ -582,9 +586,6 @@ body:has(#imgbox.drag){cursor:nwse-resize}
 .nolunar .tk-cell{height:48px}
 
 /* Hướng dẫn sử dụng */
-#helpBtn{justify-content:flex-start;color:var(--mut);flex:none;height:32px}
-#helpBtn svg.i{width:16px;height:16px}
-#helpBtn:hover{color:var(--ink)}
 #modal .box.wide{width:min(900px,calc(100vw - 48px));max-width:none}
 .help{display:grid;grid-template-columns:170px minmax(0,1fr);gap:18px;height:min(600px,calc(100vh - 200px));margin-top:4px}
 .hnav{display:flex;flex-direction:column;gap:2px;border-right:1px solid var(--line);padding-right:12px}

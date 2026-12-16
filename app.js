@@ -684,7 +684,8 @@ const emptyNav = () => `<div class="nav-empty">
 </div>`;
 function renderCrumbs() {
   if (!cur) return;
-  const list = [...ancestors(cur), cur];
+  // Trang ngoài cùng thì tên đã có ở tiêu đề, chỉ trang con mới cần đường dẫn để quay lại trang cha
+  const up = ancestors(cur), list = up.length ? [...up, cur] : [];
   $('#crumbs').innerHTML = list.map(p => `<button data-id="${p.id}" title="${esc(titleOf(p))}">${esc(titleOf(p))}</button>`).join('<span class="crumb-sep">/</span>');
 }
 $('#crumbs').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b && b.dataset.id !== cur?.id) open(b.dataset.id); });
@@ -1070,7 +1071,7 @@ function bindThemePanel(box, rerender) {
   hexPick.oninput = e => { hexIn.value = e.target.value; setHex(e.target.value); };
 }
 function themePop() {
-  showPop($('#themeBtn'), `<div class="tpop">${themePanelHtml()}</div>`, { up: true, align: 'right' });
+  showPop($('#themeBtn'), `<div class="tpop">${themePanelHtml()}</div>`, { align: 'right' });
   bindThemePanel(pop, themePop);
 }
 async function setLang(l) {
@@ -1211,7 +1212,7 @@ I18N_WELCOME.vi = { title: 'Chào mừng đến agnote', html: `<p>Đây là nơ
 <ul class="todo"><li class="done">Mở agnote lần đầu</li><li>Tạo trang đầu tiên của bạn</li><li>Kéo thả trang ở thanh bên để sắp xếp hoặc lồng vào nhau</li></ul>
 <h2>Phím tắt</h2>
 <table><tbody><tr><th>Phím</th><th>Tác dụng</th></tr><tr><td>Ctrl+N</td><td>Trang mới (Ctrl+Shift+N: trang con)</td></tr><tr><td>Ctrl+P</td><td>Tìm trang, gõ không dấu cũng được</td></tr><tr><td>Ctrl+K</td><td>Chèn liên kết</td></tr><tr><td>Ctrl+Shift+8 / 7 / 9</td><td>Danh sách gạch / số / checklist</td></tr><tr><td>Ctrl+Alt+1, 2, 3</td><td>Tiêu đề cấp 1, 2, 3 (Ctrl+Alt+0: văn bản)</td></tr><tr><td>Ctrl+L / E / R / J</td><td>Căn trái / giữa / phải / đều hai bên</td></tr><tr><td>Ctrl+Shift+E</td><td>Xuất PDF, HTML, Markdown, TXT</td></tr><tr><td>Ctrl+T</td><td>Mở Việc cần làm (lịch ngày / tuần / tháng)</td></tr><tr><td>Ctrl+\\</td><td>Ẩn hoặc hiện thanh bên</td></tr></tbody></table>
-<p>Đổi màu nhấn, sáng/tối và chế độ dịu mắt ở nút <b>Giao diện</b> góc dưới bên trái.</p>` };
+<p>Đổi màu nhấn, sáng/tối và chế độ dịu mắt ở nút <b>Giao diện</b> trên thanh trên cùng.</p>` };
 const WELCOME = I18N_WELCOME[I18N.lang] || I18N_WELCOME.vi;
 
 // ---------- Khởi động ----------
