@@ -57,7 +57,7 @@ const Profile = (() => {
     ['board', _t('Bảng vẽ'), _t('Vẽ tay, sơ đồ, giấy note')],
     ['calendar', _t('Việc cần làm'), _t('Lịch ngày, tuần, tháng')]
   ];
-  const OB_BAR = { color: '#00000000', symbolColor: '#3b2f4d', back: '#f1e6ff' }; // trong suốt để thấy nền pastel của #onboard
+  const OB_BAR = { color: '#00000000', symbolColor: '#2c2c2e', back: '#f0f0f2' }; // trong suốt để thấy nền của #onboard
   function onboard() {
     return new Promise(done => {
       const ob = document.createElement('div');

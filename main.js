@@ -43,16 +43,16 @@ function createWindow() {
   // Lần trước để app ở màn hình phụ, giờ đã rút ra → bỏ vị trí cũ, mở lại ở màn hình chính
   if (b.x !== undefined && !screen.getAllDisplays().some(({ workArea: d }) => b.x < d.x + d.width - 80 && b.x + b.width > d.x + 80 && b.y >= d.y - 20 && b.y < d.y + d.height - 40)) delete b.x, delete b.y;
   const icon = app.isPackaged ? path.join(path.dirname(process.execPath), 'logo-lines.ico') : path.join(__dirname, 'logo.ico');
-  // Lần đầu (chưa có hồ sơ) app mở bằng màn hình chào nền pastel → cửa sổ và thanh tiêu đề cùng tông từ đầu, khỏi chớp tối
+  // Lần đầu (chưa có hồ sơ) app mở bằng màn hình chào nền xám sáng → cửa sổ và thanh tiêu đề cùng tông từ đầu, khỏi chớp tối
   const first = !readJson(SETTINGS, {}).profile;
   win = new BrowserWindow({
     x: b.x, y: b.y, width: b.width, height: b.height,
     minWidth: 780, minHeight: 520,
     title: 'agnote',
     icon: fs.existsSync(icon) ? icon : undefined,
-    backgroundColor: first ? '#f1e6ff' : '#1d1726',
+    backgroundColor: first ? '#f0f0f2' : '#1d1726',
     titleBarStyle: 'hidden',
-    titleBarOverlay: first ? { color: '#00000000', symbolColor: '#3b2f4d', height: 40 } : { color: '#fdfcfe', symbolColor: '#3b2f4d', height: 40 },
+    titleBarOverlay: first ? { color: '#00000000', symbolColor: '#2c2c2e', height: 40 } : { color: '#fdfcfe', symbolColor: '#3b2f4d', height: 40 },
     show: false,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),

@@ -4,10 +4,10 @@
 const CHANGELOG = [
   {
     v: '1.2.2', date: '2026-12-16',
-    vi: ['<b>Logo mới:</b> tờ note trắng trên nền đen, gọn và rõ hơn ở cỡ nhỏ.'],
-    en: ['<b>New logo:</b> a white note on a dark background, cleaner and easier to read at small sizes.'],
-    es: ['<b>Nuevo logo:</b> una nota blanca sobre fondo oscuro, más limpio y legible en tamaños pequeños.'],
-    ja: ['<b>新しいロゴ:</b> 黒い背景に白い付箋。よりすっきりして、小さいサイズでも見やすくなりました。']
+    vi: ['<b>Logo mới:</b> tờ note trắng trên nền đen, gọn và rõ hơn ở cỡ nhỏ.', '<b>Màu Đen trắng:</b> tông màu mới hợp với logo, chọn ở mục Màu nhấn trong Cài đặt. Đây là màu mặc định cho người mới; màu bạn đang dùng giữ nguyên.', 'Màn hình chào đổi sang tông xám sáng.'],
+    en: ['<b>New logo:</b> a white note on a dark background, cleaner and easier to read at small sizes.', '<b>Black and white:</b> a new color to match the logo. Pick it under Accent color in Settings. It is the default for new users; your current color stays as it is.', 'The welcome screen now has a light gray look.'],
+    es: ['<b>Nuevo logo:</b> una nota blanca sobre fondo oscuro, más limpio y legible en tamaños pequeños.', '<b>Blanco y negro:</b> un nuevo color a juego con el logo. Elígelo en Color de acento, en Ajustes. Es el predeterminado para usuarios nuevos; tu color actual no cambia.', 'La pantalla de bienvenida ahora es gris claro.'],
+    ja: ['<b>新しいロゴ:</b> 黒い背景に白い付箋。よりすっきりして、小さいサイズでも見やすくなりました。', '<b>モノクロ:</b> ロゴに合わせた新しい色です。設定のアクセントカラーから選べます。新しいユーザーの標準になり、今お使いの色はそのままです。', 'ようこそ画面が明るいグレーになりました。']
   },
   {
     v: '1.2.1', date: '2026-12-16',

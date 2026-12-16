@@ -1,7 +1,7 @@
 // Español
 I18N_DICT.es = {
   // Apariencia, colores
-  'Mặc định devopags': 'Devopags predeterminado', 'Tím': 'Morado', 'Xanh dương': 'Azul', 'Xanh lơ': 'Cian', 'Xanh ngọc': 'Turquesa', 'Xanh lá': 'Verde',
+  "Đen trắng": "Blanco y negro", "Tím đậm": "Morado oscuro", 'Tím': 'Morado', 'Xanh dương': 'Azul', 'Xanh lơ': 'Cian', 'Xanh ngọc': 'Turquesa', 'Xanh lá': 'Verde',
   'Hổ phách': 'Ámbar', 'Cam': 'Naranja', 'Hồng': 'Rosa', 'Xám': 'Gris', 'Đỏ': 'Rojo', 'Vàng': 'Amarillo', 'Mặc định': 'Predeterminado', 'Không tô': 'Sin relleno',
   // Editor
   'Chèn liên kết': 'Insertar enlace', 'Địa chỉ': 'Dirección', 'Không tiêu đề': 'Sin título', 'Văn bản': 'Texto', 'Đoạn văn thường': 'Párrafo normal',

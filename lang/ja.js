@@ -1,7 +1,7 @@
 // 日本語
 I18N_DICT.ja = {
   // 外観・色
-  'Mặc định devopags': 'Devopags 標準', 'Tím': '紫', 'Xanh dương': '青', 'Xanh lơ': 'シアン', 'Xanh ngọc': 'ティール', 'Xanh lá': '緑',
+  "Đen trắng": "モノクロ", "Tím đậm": "濃い紫", 'Tím': '紫', 'Xanh dương': '青', 'Xanh lơ': 'シアン', 'Xanh ngọc': 'ティール', 'Xanh lá': '緑',
   'Hổ phách': '琥珀', 'Cam': 'オレンジ', 'Hồng': 'ピンク', 'Xám': 'グレー', 'Đỏ': '赤', 'Vàng': '黄', 'Mặc định': '標準', 'Không tô': '塗りなし',
   // エディター
   'Chèn liên kết': 'リンクを挿入', 'Địa chỉ': 'URL', 'Không tiêu đề': '無題', 'Văn bản': 'テキスト', 'Đoạn văn thường': '普通の段落',

@@ -1050,7 +1050,7 @@ function themePanelHtml() {
     <label class="tog"><input type="checkbox" class="softChk" ${c.soft ? 'checked' : ''}><span>${_t('Dịu mắt')}<small>${_t('Nền bớt chói, chữ bớt gắt')}</small></span></label>
     <h4>${_t('Màu nhấn')}</h4>
     <div class="accents">${Theme.PRESETS.map(p => `<button data-hex="${p.hex}" title="${esc(p.label)} ${p.hex}" style="background:${p.hex}" class="${c.accent.toLowerCase() === p.hex ? 'on' : ''}"></button>`).join('')}</div>
-    <div class="hexrow"><input type="text" class="hexIn" value="${esc(c.accent)}" maxlength="7" spellcheck="false" placeholder="#7b2cbf"><input type="color" class="hexPick" value="${esc(c.accent)}" title="${_t('Chọn màu bất kỳ')}"></div>
+    <div class="hexrow"><input type="text" class="hexIn" value="${esc(c.accent)}" maxlength="7" spellcheck="false" placeholder="${Theme.DEFAULT}"><input type="color" class="hexPick" value="${esc(c.accent)}" title="${_t('Chọn màu bất kỳ')}"></div>
     <h4>${_t('Nền gradient')}</h4>
     <div class="grads"><button data-grad="" class="${c.grad ? '' : 'on'}">${_t('Tắt')}</button>${Theme.GRADS.map(g => `<button data-grad="${g.id}" title="${esc(g.label)}" aria-label="${esc(g.label)}" style="background:${Theme.dark ? g.dark : g.light}" class="${c.grad === g.id ? 'on' : ''}"></button>`).join('')}</div>
     <h4>${_t('Ngôn ngữ')}</h4>
@@ -1248,7 +1248,7 @@ const WELCOME = I18N_WELCOME[I18N.lang] || I18N_WELCOME.vi;
 (async () => {
   const s = await db.getSettings().catch(() => ({}));
   if (!s.profile) Theme.overrideBar(Profile.OB_BAR);
-  Theme.init(s.theme);
+  Theme.init(s.theme || (s.profile ? { accent: Theme.CLASSIC } : null));   // người dùng cũ chưa từng đổi màu thì giữ màu tím quen thuộc
   const sw = ls.get('sw', null);
   if (sw) document.documentElement.style.setProperty('--sw', sw);
   setCollapsed(ls.get('collapsed', false), false);

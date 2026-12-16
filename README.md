@@ -7,7 +7,7 @@
 **Notes, whiteboards and to-dos in one Windows app.**<br>
 Works offline, needs no account, and keeps your data on your own PC.
 
-[![Version](https://img.shields.io/github/v/release/tiendat13ns/agnote?label=version&color=7c3aed)](https://github.com/tiendat13ns/agnote/releases/latest) [![Downloads](https://img.shields.io/github/downloads/tiendat13ns/agnote/total?label=downloads&color=d946ef)](https://github.com/tiendat13ns/agnote/releases) ![Windows x64](https://img.shields.io/badge/Windows-x64-2563eb) ![Electron](https://img.shields.io/badge/Electron-45-47848f?logo=electron&logoColor=white)
+[![Version](https://img.shields.io/github/v/release/tiendat13ns/agnote?label=version&color=262626)](https://github.com/tiendat13ns/agnote/releases/latest) [![Downloads](https://img.shields.io/github/downloads/tiendat13ns/agnote/total?label=downloads&color=525252)](https://github.com/tiendat13ns/agnote/releases) ![Windows x64](https://img.shields.io/badge/Windows-x64-737373) ![Electron](https://img.shields.io/badge/Electron-45-737373?logo=electron&logoColor=white)
 
 [**Download**](https://github.com/tiendat13ns/agnote/releases/latest) · [Features](#features) · [What's new](https://github.com/tiendat13ns/agnote/releases) · [Shortcuts](#shortcuts) · [For developers](#for-developers)
 

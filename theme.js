@@ -2,9 +2,11 @@
 // Một màu nhấn (hex) -> hue + chroma trong OKLCH -> toàn bộ màu giao diện.
 const Theme = (() => {
   const MAX_CHROMA = 0.19;
-  const DEFAULT = '#7b2cbf';
+  const DEFAULT = '#262626';   // đen trắng, cùng tông logo
+  const CLASSIC = '#7b2cbf';   // màu mặc định trước 1.2.2
   const PRESETS = [
-    { hex: DEFAULT, label: _t('Mặc định devopags') },
+    { hex: DEFAULT, label: _t('Đen trắng') },
+    { hex: CLASSIC, label: _t('Tím đậm') },
     { hex: '#7c3aed', label: _t('Tím') },
     { hex: '#2563eb', label: _t('Xanh dương') },
     { hex: '#0891b2', label: _t('Xanh lơ') },
@@ -58,19 +60,19 @@ const Theme = (() => {
     return `#${rgb.join('')}`;
   }
   function palette({ hue: H, chroma: C }, dark, soft) {
-    const k = n => C * n;
+    const k = n => C * n, mono = C < 0.012;   // màu nhấn không có sắc → dùng gần đen (sáng) / gần trắng (tối) thay cho xám lửng
     if (!dark) return {
       background: oklch(soft ? 0.95 : 0.975, k(0.07), H),
       foreground: oklch(soft ? 0.38 : 0.34, k(0.17), H),
       card: oklch(soft ? 0.965 : 0.995, k(soft ? 0.05 : 0.02), H),
-      primary: oklch(0.52, C, H),
+      primary: oklch(mono ? 0.29 : 0.52, C, H),
       primaryForeground: '#ffffff',
-      primaryDark: oklch(0.42, k(0.9), H),
+      primaryDark: oklch(mono ? 0.41 : 0.42, k(0.9), H),
       primarySoft: oklch(soft ? 0.925 : 0.955, k(0.14), H),
       muted: oklch(soft ? 0.93 : 0.955, k(0.08), H),
       mutedForeground: oklch(0.5, k(0.16), H),
       border: oklch(soft ? 0.87 : 0.9, k(0.16), H),
-      ring: oklch(0.62, C, H),
+      ring: oklch(mono ? 0.5 : 0.62, C, H),
       surface: oklch(soft ? 0.94 : 0.965, k(0.09), H),
       ink: oklch(soft ? 0.3 : 0.24, k(0.2), H)
     };
@@ -78,9 +80,9 @@ const Theme = (() => {
       background: oklch(soft ? 0.22 : 0.18, k(0.13), H),
       foreground: oklch(soft ? 0.88 : 0.96, k(0.05), H),
       card: oklch(soft ? 0.245 : 0.215, k(0.16), H),
-      primary: oklch(soft ? 0.72 : 0.76, k(0.85), H),
+      primary: oklch(mono ? (soft ? 0.87 : 0.93) : soft ? 0.72 : 0.76, k(0.85), H),
       primaryForeground: oklch(0.2, k(0.25), H),
-      primaryDark: oklch(0.85, k(0.55), H),
+      primaryDark: oklch(mono ? 0.78 : 0.85, k(0.55), H),
       primarySoft: oklch(soft ? 0.32 : 0.29, k(0.3), H),
       muted: oklch(soft ? 0.29 : 0.26, k(0.18), H),
       mutedForeground: oklch(soft ? 0.74 : 0.8, k(0.13), H),
@@ -115,6 +117,7 @@ const Theme = (() => {
     for (const k in vars) root.style.setProperty(k, vars[k]);
     root.style.colorScheme = dark ? 'dark' : 'light';
     root.dataset.mode = dark ? 'dark' : 'light';
+    root.toggleAttribute('data-mono', accentFromHex(isHex(cfg.accent) ? cfg.accent : DEFAULT).chroma < 0.012);
     if (g) { root.dataset.grad = g.id; root.style.setProperty('--grad', dark ? g.dark : g.light); } else delete root.dataset.grad;
     bar = { color: g ? '#00000000' : p.card, symbolColor: p.foreground, back: p.card };   // có gradient thì thanh nút cửa sổ trong suốt
     pushBar();
@@ -131,7 +134,7 @@ const Theme = (() => {
   mq.addEventListener('change', () => cfg.mode === 'system' && smooth());
 
   return {
-    PRESETS, GRADS, DEFAULT, isHex,
+    PRESETS, GRADS, DEFAULT, CLASSIC, isHex,
     get dark() { return isDark(cfg); },
     get cfg() { return cfg; },
     init(c) { cfg = { ...cfg, ...(c || {}) }; apply(); },
