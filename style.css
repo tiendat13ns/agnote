@@ -42,7 +42,8 @@ svg.i{width:18px;height:18px;flex:none}
 #app.anim #side > :not(#resizer){min-width:calc(var(--sw) - 16px)}
 
 /* ---------- Thanh bên ---------- */
-#side{position:relative;background:linear-gradient(180deg,color-mix(in oklab,var(--acc) 7%,var(--bg)) 0,var(--bg) 260px);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px;padding:0 8px 6px;min-height:0;overflow:hidden}
+/* Không kẻ đường phân chia: mép phải thanh bên tan dần vào nền trang */
+#side{position:relative;background:linear-gradient(90deg,transparent calc(100% - 16px),var(--page)),linear-gradient(180deg,color-mix(in oklab,var(--acc) 7%,var(--bg)) 0,var(--bg) 260px);display:flex;flex-direction:column;gap:6px;padding:0 8px 6px;min-height:0;overflow:hidden}
 .sidetop{height:44px;display:flex;align-items:center;gap:9px;padding:0 2px 0 6px;flex:none}
 .sidetop b{flex:1;font-size:15px;color:var(--strong)}
 .logo{width:26px;height:26px;flex:none;display:block}
@@ -103,7 +104,7 @@ svg.i{width:18px;height:18px;flex:none}
 #acts button:hover{color:var(--ink)}
 #acts button.on{color:var(--acc)}
 
-.tools{display:flex;flex-wrap:wrap;align-items:center;gap:1px;padding:4px 12px;border-bottom:1px solid var(--line);border-top:1px solid var(--line);background:var(--page);flex:none}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:1px;padding:4px 12px;background:var(--page);flex:none}
 .tools button{min-width:32px;padding:0 7px;color:var(--ink)}
 .tools button svg.i{color:var(--mut)}
 .tools button.on svg.i,.tools button:hover svg.i{color:currentColor}
@@ -139,6 +140,9 @@ select option::checkmark{content:"";order:1;margin-left:auto;width:12px;height:1
 /* Hai trang cạnh nhau: --pw là độ rộng ngăn bên trái */
 #panes{flex:1;min-height:0;display:flex}
 .pane{position:relative;order:2;flex:1 1 0;min-width:0;min-height:0;display:flex;flex-direction:column}
+/* Nội dung cuộn lên thì nhòe và mờ dần ở mép trên, thay cho đường kẻ dưới thanh công cụ. Chừa thanh cuộn */
+.pane::after{content:"";position:absolute;z-index:4;inset:0 11px auto 0;height:28px;pointer-events:none;background:linear-gradient(var(--page),transparent);
+  backdrop-filter:blur(5px);-webkit-mask:linear-gradient(#000 35%,transparent);mask:linear-gradient(#000 35%,transparent)}
 .split .pane.first{flex:0 0 calc(var(--pw,50%) - 4px);order:0}
 .split .pane::before{content:"";position:absolute;z-index:7;inset:0 0 auto;height:2px;background:var(--acc);opacity:0;transition:opacity .15s;pointer-events:none}
 .split .pane.on::before{opacity:1}
@@ -333,7 +337,7 @@ body:has(#imgbox.drag){cursor:nwse-resize}
 
 /* ---------- Trang vẽ (bảng trắng vô hạn) ---------- */
 .newrow{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:none}
-:is(#boardWrap,#boardWrap2){flex:1;position:relative;min-height:0;border-top:1px solid var(--line)}
+:is(#boardWrap,#boardWrap2){flex:1;position:relative;min-height:0}
 :is(#bTitle,#bTitle2){position:absolute;z-index:6;top:12px;left:14px;max-width:min(360px,40%);height:36px;border:1px solid transparent;border-radius:9px;background:color-mix(in oklab,var(--page) 88%,transparent);backdrop-filter:blur(6px);padding:0 10px;font:600 15px var(--font);color:var(--strong);outline:none;user-select:text}
 :is(#bTitle,#bTitle2):hover{border-color:var(--line)}
 :is(#bTitle,#bTitle2):focus{border-color:var(--ring);background:var(--page)}
@@ -400,9 +404,9 @@ body:has(#imgbox.drag){cursor:nwse-resize}
 #tasksBtn.on svg.i{color:var(--acc)}
 #tasksBadge{min-width:20px;height:18px;padding:0 6px;border-radius:9px;background:var(--acc);color:var(--acc-ink);font-size:11px;font-weight:700;display:grid;place-items:center}
 .crumb-static{padding:0 8px;color:var(--ink);font-size:13px}
-#tasksWrap{flex:1;min-height:0;border-top:1px solid var(--line);display:grid;grid-template-columns:clamp(330px,30vw,440px) minmax(0,1fr)}
+#tasksWrap{flex:1;min-height:0;display:grid;grid-template-columns:clamp(330px,30vw,440px) minmax(0,1fr)}
 
-.tk-side{border-right:1px solid var(--line);background:var(--bg);padding:18px 16px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.tk-side{background:var(--bg);padding:18px 16px;overflow:auto;display:flex;flex-direction:column;gap:10px}
 .tk-mhead{display:flex;align-items:center;justify-content:space-between;padding:0 2px}
 .tk-mt{text-align:center;display:grid}
 .tk-mhead b{font-size:16px;color:var(--strong)}
@@ -550,7 +554,7 @@ body:has(#imgbox.drag){cursor:nwse-resize}
 
 /* Khung hẹp: lịch nằm trên, chỉ hiện tuần đang chọn (lật sang tháng khác thì hiện đủ tháng để chọn ngày) */
 #tasksWrap.narrow{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
-.narrow .tk-side{border-right:0;border-bottom:1px solid var(--line);padding:8px 16px 10px;gap:4px;max-height:55vh;position:relative}
+.narrow .tk-side{padding:8px 16px 10px;gap:4px;max-height:55vh;position:relative}
 .narrow .tk-sum{display:none}
 .narrow .tk-grid:has(.wk) .tk-cell:not(.wk){display:none}
 .narrow .tk-head{padding:14px 20px 10px}
@@ -754,7 +758,7 @@ body:has(#imgbox.drag){cursor:nwse-resize}
 @media (prefers-reduced-motion:reduce){#onboard *,#onboard{animation:none!important;transition:none!important}}
 
 /* ---------- Gradient: thanh bên đổ màu, chữ trắng. Trang viết và bảng vẽ giữ nền phẳng cho dễ đọc ---------- */
-[data-grad] #side{color-scheme:dark;color:#fff;background:var(--grad);border-right-color:transparent;
+[data-grad] #side{color-scheme:dark;color:#fff;background:var(--grad);
   --ink:#fff;--strong:#fff;--mut:rgba(255,255,255,.92);--line:rgba(255,255,255,.22);--hov:rgba(255,255,255,.13);--page:rgba(255,255,255,.13);--surface:rgba(255,255,255,.1);
   --acc:#fff;--acc-ink:#3a1d5c;--acc-dark:#fff;--accs:rgba(255,255,255,.24);--ring:rgba(255,255,255,.75)}
 [data-grad][data-mode=dark] #side{background:linear-gradient(rgba(9,6,18,.42),rgba(9,6,18,.42)),var(--grad)}
