@@ -64,10 +64,10 @@ function createWindow() {
   });
   if (b.max) win.maximize();
   // Để ghim vào taskbar từ cửa sổ đang chạy mở lại đúng agnote (không phải Electron trống)
-  // Bản cài đặt: agnote.exe tự chứa icon; bản chạy từ mã nguồn: electron.exe + thư mục app
+  // Bản cài đặt: icon nằm cạnh agnote.exe (tên riêng để Windows không lấy icon cũ đã lưu đệm, xem build/installer.nsh); bản chạy từ mã nguồn: electron.exe + thư mục app
   if (process.platform === 'win32') win.setAppDetails({
     appId: 'agnote',
-    appIconPath: app.isPackaged ? process.execPath : path.join(__dirname, 'logo.ico'),
+    appIconPath: app.isPackaged ? path.join(path.dirname(process.execPath), 'logo-note.ico') : path.join(__dirname, 'logo.ico'),
     relaunchCommand: app.isPackaged ? `"${process.execPath}"` : `"${process.execPath}" "${__dirname}"`,
     relaunchDisplayName: 'agnote'
   });

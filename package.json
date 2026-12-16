@@ -33,6 +33,12 @@
       "logo.ico",
       "package.json"
     ],
+    "extraFiles": [
+      {
+        "from": "logo.ico",
+        "to": "logo-note.ico"
+      }
+    ],
     "win": {
       "target": [
         {
