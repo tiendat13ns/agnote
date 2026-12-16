@@ -16,13 +16,12 @@ const Profile = (() => {
     ? `<img class="avatar ${cls}" src="${esc(p.avatar)}" alt="" draggable="false">`
     : `<span class="avatar ${cls}">${esc(initials(p.name)) || '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21a8 8 0 0 1 16 0"/></svg>'}</span>`;
 
-  // Vẽ lại ảnh + tên ở thanh trên cùng
+  // Vẽ lại ảnh đại diện ở thanh trên cùng
   function paint() {
     if (typeof renderToday === 'function') renderToday();
     const b = $('#meBtn');
     if (!b) return;
     b.querySelector('.av').innerHTML = avatarHtml(prof, 'sm');
-    b.querySelector('.me-nm').textContent = prof.name || _t('Bạn');
   }
   function load(p) { prof = { name: '', avatar: '', ...(p || {}) }; paint(); }
   async function save(patch) {
@@ -80,13 +79,13 @@ const Profile = (() => {
           <section class="ob-step" data-s="1">
             <div class="ob-avwrap"><span class="ob-av"></span><button class="ob-cam" title="${esc(_t('Chọn ảnh đại diện'))}">${icon('image')}</button></div>
             <h1>${_t('Bạn tên là gì?')}</h1>
-            <p class="ob-sub">${_t('Tên và ảnh đại diện hiện ở thanh trên cùng. Bạn đổi lại được bất cứ lúc nào trong Cài đặt.')}</p>
+            <p class="ob-sub">${_t('Tên hiện ở lời chào, ảnh đại diện ở thanh trên cùng. Bạn đổi lại được bất cứ lúc nào trong Cài đặt.')}</p>
             <input class="ob-name" maxlength="40" autocomplete="off" spellcheck="false" placeholder="${esc(_t('Nhập tên của bạn'))}">
             <div class="ob-acts"><button class="ob-back" data-back>${_t('Quay lại')}</button><button class="ob-go" data-next>${_t('Tiếp tục')}<span class="ob-arrow">→</span></button></div>
           </section>
           <section class="ob-step" data-s="2">
             <h1 class="ob-hi"></h1>
-            <p class="ob-sub">${_t('Chọn giao diện bạn thích. Đổi lại sau ở nút Giao diện.')}</p>
+            <p class="ob-sub">${_t('Chọn giao diện bạn thích. Đổi lại sau trong Cài đặt.')}</p>
             <div class="ob-modes">${[['light', _t('Sáng')], ['dark', _t('Tối')], ['system', _t('Theo Windows')]].map(([v, t]) => `<button data-mode="${v}"><span class="mk mk-${v}"><i></i><i></i><i></i></span>${t}</button>`).join('')}</div>
             <div class="ob-accents">${Theme.PRESETS.map(p => `<button data-hex="${p.hex}" title="${esc(p.label)}" style="--c:${p.hex}"></button>`).join('')}</div>
             <div class="ob-acts"><button class="ob-back" data-back>${_t('Quay lại')}</button><button class="ob-go" data-finish>${_t('Vào agnote')}<span class="ob-arrow">→</span></button></div>

@@ -16,6 +16,16 @@ const Theme = (() => {
     { hex: '#475569', label: _t('Xám') }
   ];
 
+  // Gradient cho thanh bên. accent: màu nhấn đi kèm cho nút, liên kết… ở phần còn lại của app.
+  // Các màu đều đủ đậm để chữ trắng đè lên vẫn đọc rõ.
+  const GRADS = [
+    { id: 'aurora', label: _t('Tím hồng'), accent: '#8b2fa8', css: 'linear-gradient(155deg,#ad45b9 0%,#92309f 26%,#6f2889 52%,#562d8c 76%,#5f43ab 100%)' },
+    { id: 'blue', label: _t('Xanh dương'), accent: '#2563eb', css: 'linear-gradient(155deg,#2a74d6 0%,#1f5ccb 30%,#2146ab 60%,#2f3590 100%)' },
+    { id: 'ocean', label: _t('Đại dương'), accent: '#0e7490', css: 'linear-gradient(155deg,#0f7d86 0%,#116a90 35%,#1c4f92 68%,#2b3a84 100%)' },
+    { id: 'sunset', label: _t('Hoàng hôn'), accent: '#c2366b', css: 'linear-gradient(155deg,#c44a36 0%,#b93359 32%,#8d2c7c 66%,#59307f 100%)' },
+    { id: 'night', label: _t('Đêm'), accent: '#6d5ae0', css: 'linear-gradient(155deg,#3d3f95 0%,#2a2a6b 38%,#1f1b4a 70%,#3a1f5e 100%)' }
+  ];
+
   function toLinear(c) {
     const v = c / 255;
     return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
@@ -80,7 +90,7 @@ const Theme = (() => {
     };
   }
 
-  let cfg = { mode: 'system', accent: DEFAULT, soft: false };
+  let cfg = { mode: 'system', accent: DEFAULT, soft: false, grad: '' };
   const mq = matchMedia('(prefers-color-scheme: dark)');
   const isHex = s => /^#[0-9a-f]{6}$/i.test(s || '');
 
@@ -97,6 +107,8 @@ const Theme = (() => {
     for (const k in vars) root.style.setProperty(k, vars[k]);
     root.style.colorScheme = dark ? 'dark' : 'light';
     root.dataset.mode = dark ? 'dark' : 'light';
+    const g = GRADS.find(x => x.id === cfg.grad);
+    if (g) { root.dataset.grad = g.id; root.style.setProperty('--grad', g.css); } else delete root.dataset.grad;
     bar = { color: p.card, symbolColor: p.foreground };
     pushBar();
   }
@@ -112,14 +124,15 @@ const Theme = (() => {
   mq.addEventListener('change', () => cfg.mode === 'system' && smooth());
 
   return {
-    PRESETS, DEFAULT, isHex,
+    PRESETS, GRADS, DEFAULT, isHex,
     get cfg() { return cfg; },
     init(c) { cfg = { ...cfg, ...(c || {}) }; apply(); },
     overrideBar(o) { barOverride = o || null; if (barOverride || bar) pushBar(); },
     set(c) {
-      const before = isDark(cfg);
+      const before = isDark(cfg), g0 = cfg.grad;
+      if (c.accent && !c.grad) c = { ...c, grad: '' };   // chọn màu trơn thì thôi gradient
       cfg = { ...cfg, ...c };
-      (isDark(cfg) !== before || c.soft !== undefined ? smooth : apply)();
+      (isDark(cfg) !== before || c.soft !== undefined || cfg.grad !== g0 ? smooth : apply)();
       window.store?.setSettings?.({ theme: cfg });
     }
   };

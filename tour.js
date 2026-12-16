@@ -9,7 +9,7 @@ const Tour = (() => {
     { on: () => [at('#tasksBtn')], side: 'right', look: 'spring', dy: 70, t: _t('Việc cần làm'), d: _t('Ghi việc theo ngày, tuần, tháng, kèm lịch âm.') },
     { on: () => [...document.querySelectorAll('#nav .row[draggable]')].slice(0, 5), side: 'right', look: 'dash', dy: 90, t: _t('Danh sách trang'), d: _t('Kéo thả để sắp xếp hoặc lồng trang vào nhau. <b>Chuột phải</b> vào một trang để ghim, xuất file hoặc mở hai trang cạnh nhau.') },
     { on: () => [at('#toolbar')], side: 'bottom', look: 'wave', t: _t('Trình bày ghi chú'), d: _t('Bôi đen chữ rồi bấm nút ở đây, hoặc gõ <b>/</b> ngay trong trang để chèn bảng, ảnh, checklist. Mọi thứ tự lưu.') },
-    { on: () => [at('#topbar')], side: 'bottom', look: 'sweep', way: -1, t: _t('Khi cần xem lại'), d: _t('Hướng dẫn đầy đủ nằm ở đây, hoặc nhấn <b>F1</b>. Bên cạnh là Cài đặt (bấm vào tên bạn) và nút đổi giao diện.') }
+    { on: () => [at('#helpBtn')], side: 'right', look: 'sweep', dy: -260, t: _t('Khi cần xem lại'), d: _t('Hướng dẫn đầy đủ nằm ở đây, hoặc nhấn <b>F1</b>. Muốn đổi tên, màu sắc hay ngôn ngữ thì bấm ảnh đại diện ở thanh trên cùng.') }
   ];
   const PAD = 6, GAP = 150, EDGE = 12;
   let root = null, stop = null;
@@ -85,7 +85,7 @@ const Tour = (() => {
       } else {
         const left = fit(t.x + 190, innerWidth - w), top = fit(t.b + 132, innerHeight - h);
         Object.assign(card.style, { left: left + 'px', top: top + 'px' });
-        drawArrow(svg, { x: left + 70, y: top - 8 }, { x: Math.max(t.x + 40, left - 40), y: t.b + 9 }, s.way || 1, s.look);
+        drawArrow(svg, { x: left + 70, y: top - 8 }, { x: Math.max(t.x + 40, left - 40), y: t.b + 9 }, 1, s.look);
       }
     }
     function show(n) {

@@ -155,7 +155,7 @@ function hidePop() {
   Motion.leave(pop, { y: pop.dataset.dir === 'up' ? 6 : -6, scale: 0.96 });
   pop.hidden = true; pop.innerHTML = ''; popClose?.(); popClose = null;
 }
-document.addEventListener('mousedown', e => { if (!pop.hidden && !pop.contains(e.target) && !e.target.closest('[data-pop],#themeBtn,#more,.ra')) hidePop(); }, true);
+document.addEventListener('mousedown', e => { if (!pop.hidden && !pop.contains(e.target) && !e.target.closest('[data-pop],#more,.ra')) hidePop(); }, true);
 function menu(anchor, items, opt) {
   showPop(anchor, `<div class="menu">${items.map((it, i) => (it === '-' ? '<div class="sep"></div>' : `<button data-k="${i}" class="${it.danger ? 'dz' : ''}">${icon(it.i)}${esc(it.t)}</button>`)).join('')}</div>`, opt);
   pop.onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; hidePop(); items[b.dataset.k].run(); };
@@ -1042,37 +1042,36 @@ async function exportDialog() {
 }
 
 // ---------- Giao diện (bảng màu Devopags) ----------
-// Bảng chỉnh giao diện + ngôn ngữ: dùng chung cho popover "Giao diện" và hộp Cài đặt
+// Bảng chỉnh giao diện + ngôn ngữ: nằm trong hộp Cài đặt
 function themePanelHtml() {
   const c = Theme.cfg;
   return `<h4>${_t('Chế độ')}</h4>
     <div class="seg">${[['system', _t('Theo Windows')], ['light', _t('Sáng')], ['dark', _t('Tối')]].map(([v, t]) => `<button data-mode="${v}" class="${c.mode === v ? 'on' : ''}">${t}</button>`).join('')}</div>
     <label class="tog"><input type="checkbox" class="softChk" ${c.soft ? 'checked' : ''}><span>${_t('Dịu mắt')}<small>${_t('Nền bớt chói, chữ bớt gắt')}</small></span></label>
     <h4>${_t('Màu nhấn')}</h4>
-    <div class="accents">${Theme.PRESETS.map(p => `<button data-hex="${p.hex}" title="${esc(p.label)} ${p.hex}" style="background:${p.hex}" class="${c.accent.toLowerCase() === p.hex ? 'on' : ''}"></button>`).join('')}</div>
+    <div class="accents">${Theme.PRESETS.map(p => `<button data-hex="${p.hex}" title="${esc(p.label)} ${p.hex}" style="background:${p.hex}" class="${!c.grad && c.accent.toLowerCase() === p.hex ? 'on' : ''}"></button>`).join('')}</div>
     <div class="hexrow"><input type="text" class="hexIn" value="${esc(c.accent)}" maxlength="7" spellcheck="false" placeholder="#7b2cbf"><input type="color" class="hexPick" value="${esc(c.accent)}" title="${_t('Chọn màu bất kỳ')}"></div>
+    <h4>${_t('Gradient thanh bên')}</h4>
+    <div class="grads">${Theme.GRADS.map(g => `<button data-grad="${g.id}" title="${esc(g.label)}" aria-label="${esc(g.label)}" style="background:${g.css}" class="${c.grad === g.id ? 'on' : ''}"></button>`).join('')}</div>
     <h4>${_t('Ngôn ngữ')}</h4>
     <div class="langs">${I18N.LANGS.map(([v, n]) => `<button data-lang="${v}" class="${I18N.lang === v ? 'on' : ''}">${n}</button>`).join('')}</div>`;
 }
 // Gắn thao tác cho bảng trong `box`; rerender() vẽ lại khi đổi chế độ / màu có sẵn
 function bindThemePanel(box, rerender) {
   box.onclick = e => {
-    const m = e.target.closest('button[data-mode]'), h = e.target.closest('button[data-hex]'), l = e.target.closest('button[data-lang]');
+    const m = e.target.closest('button[data-mode]'), h = e.target.closest('button[data-hex]'), l = e.target.closest('button[data-lang]'), g = e.target.closest('button[data-grad]');
     if (l) return setLang(l.dataset.lang);
     if (m) Theme.set({ mode: m.dataset.mode });
     else if (h) Theme.set({ accent: h.dataset.hex });
+    else if (g) Theme.set({ grad: g.dataset.grad, accent: Theme.GRADS.find(x => x.id === g.dataset.grad).accent });
     else return;
     rerender();
   };
   box.querySelector('.softChk').onchange = e => Theme.set({ soft: e.target.checked });
   const hexIn = box.querySelector('.hexIn'), hexPick = box.querySelector('.hexPick');
-  const setHex = v => { v = v.trim().toLowerCase(); if (!v.startsWith('#')) v = '#' + v; if (Theme.isHex(v)) { Theme.set({ accent: v }); box.querySelectorAll('[data-hex]').forEach(b => b.classList.toggle('on', b.dataset.hex === v)); hexPick.value = v; Profile.paint(); } };
+  const setHex = v => { v = v.trim().toLowerCase(); if (!v.startsWith('#')) v = '#' + v; if (Theme.isHex(v)) { Theme.set({ accent: v }); box.querySelectorAll('[data-hex]').forEach(b => b.classList.toggle('on', b.dataset.hex === v)); box.querySelectorAll('button[data-grad]').forEach(b => b.classList.remove('on')); hexPick.value = v; Profile.paint(); } };
   hexIn.oninput = e => setHex(e.target.value);
   hexPick.oninput = e => { hexIn.value = e.target.value; setHex(e.target.value); };
-}
-function themePop() {
-  showPop($('#themeBtn'), `<div class="tpop">${themePanelHtml()}</div>`, { align: 'right' });
-  bindThemePanel(pop, themePop);
 }
 async function setLang(l) {
   if (l === I18N.lang) return;
@@ -1083,7 +1082,6 @@ async function setLang(l) {
   db.reload();
 }
 $('#meBtn').onclick = () => Profile.openSettings();
-$('#themeBtn').addEventListener('click', () => (pop.hidden ? themePop() : hidePop()));
 
 // ---------- Hướng dẫn sử dụng ----------
 let helpTab = 'start';
@@ -1212,7 +1210,7 @@ I18N_WELCOME.vi = { title: 'Chào mừng đến agnote', html: `<p>Đây là nơ
 <ul class="todo"><li class="done">Mở agnote lần đầu</li><li>Tạo trang đầu tiên của bạn</li><li>Kéo thả trang ở thanh bên để sắp xếp hoặc lồng vào nhau</li></ul>
 <h2>Phím tắt</h2>
 <table><tbody><tr><th>Phím</th><th>Tác dụng</th></tr><tr><td>Ctrl+N</td><td>Trang mới (Ctrl+Shift+N: trang con)</td></tr><tr><td>Ctrl+P</td><td>Tìm trang, gõ không dấu cũng được</td></tr><tr><td>Ctrl+K</td><td>Chèn liên kết</td></tr><tr><td>Ctrl+Shift+8 / 7 / 9</td><td>Danh sách gạch / số / checklist</td></tr><tr><td>Ctrl+Alt+1, 2, 3</td><td>Tiêu đề cấp 1, 2, 3 (Ctrl+Alt+0: văn bản)</td></tr><tr><td>Ctrl+L / E / R / J</td><td>Căn trái / giữa / phải / đều hai bên</td></tr><tr><td>Ctrl+Shift+E</td><td>Xuất PDF, HTML, Markdown, TXT</td></tr><tr><td>Ctrl+T</td><td>Mở Việc cần làm (lịch ngày / tuần / tháng)</td></tr><tr><td>Ctrl+\\</td><td>Ẩn hoặc hiện thanh bên</td></tr></tbody></table>
-<p>Đổi màu nhấn, sáng/tối và chế độ dịu mắt ở nút <b>Giao diện</b> trên thanh trên cùng.</p>` };
+<p>Bấm ảnh đại diện ở thanh trên cùng để mở Cài đặt: đổi màu nhấn, gradient, sáng/tối và chế độ dịu mắt.</p>` };
 const WELCOME = I18N_WELCOME[I18N.lang] || I18N_WELCOME.vi;
 
 // ---------- Khởi động ----------

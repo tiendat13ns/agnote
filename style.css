@@ -12,8 +12,8 @@ button{transition:background-color .12s,color .12s,box-shadow .15s,scale .16s cu
 button:hover{background:var(--hov)}
 /* Bấm là thấy ngay: nút co nhẹ khi đang nhấn (nút dạng dòng trong danh sách thì chỉ đậm nền) */
 button:active:not(:disabled){scale:.96;transition-duration:.06s}
-:is(.menu,.slash,.hnav,.colors,.seg,.langs,.tk-seg,.st-foot,.ob-modes) button:active,.newpage:active,#tasksBtn:active,.tk-cell:active{scale:1}
-:is(.menu,.slash,.hnav,.colors) button:active,.newpage:active,#tasksBtn:active{background:color-mix(in oklab,var(--hov) 55%,var(--line))}
+:is(.menu,.slash,.hnav,.colors,.seg,.langs,.tk-seg,.st-foot,.ob-modes) button:active,.newpage:active,#tasksBtn:active,#helpBtn:active,.tk-cell:active{scale:1}
+:is(.menu,.slash,.hnav,.colors) button:active,.newpage:active,#tasksBtn:active,#helpBtn:active{background:color-mix(in oklab,var(--hov) 55%,var(--line))}
 button.on{background:var(--accs);color:var(--acc)}
 :focus-visible{outline:2px solid var(--ring);outline-offset:1px}
 /* Thanh cuộn mảnh, theo màu giao diện (thay cho loại xám có mũi tên của Windows) */
@@ -87,17 +87,12 @@ svg.i{width:18px;height:18px;flex:none}
 
 /* ---------- Khu chính ---------- */
 #main{display:flex;flex-direction:column;min-height:0;background:var(--page)}
-#top{height:44px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(max-content,1fr);align-items:center;gap:10px;padding:0 150px 0 12px;flex:none;container:top/inline-size}
+#top{height:44px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(max-content,1fr);align-items:center;gap:10px;padding:0 150px 0 12px;flex:none}
 .top-l,.top-r{display:flex;align-items:center;gap:6px;min-width:0}
-/* Khung giữa thanh trên: hồ sơ, hướng dẫn, giao diện, thư mục. Cửa sổ hẹp thì bỏ chữ, chỉ còn biểu tượng */
-#topbar{display:flex;align-items:center;gap:2px;height:36px;padding:2px;border:1px solid var(--line);border-radius:11px;background:var(--bg)}
-#topbar button{height:30px;padding:0 11px;gap:7px;border-radius:8px;color:var(--mut);font-size:13.5px}
+/* Giữa thanh trên: ảnh đại diện (mở Cài đặt) và thư mục, chỉ biểu tượng */
+#topbar{display:flex;align-items:center;gap:2px}
+#topbar button{width:32px;padding:0;color:var(--mut)}
 #topbar button:hover{color:var(--ink)}
-#topbar .sep{height:18px;margin:0 2px}
-#topbar #meBtn{padding:0 11px 0 4px;gap:8px;color:var(--ink)}
-#meBtn .me-nm{max-width:150px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:600}
-@container top (max-width:800px){#topbar .lb{display:none}#topbar button:not(#meBtn){width:32px;padding:0}}
-@container top (max-width:640px){#topbar .me-nm{display:none}#topbar #meBtn{padding:0 4px}#topbar .sep{margin:0}}
 #crumbs{display:flex;align-items:center;min-width:0;overflow:hidden;flex:0 1 auto}
 #crumbs button{height:28px;padding:0 6px;color:var(--mut);max-width:200px;overflow:hidden;text-overflow:ellipsis;display:block;line-height:28px}
 #crumbs button:last-child{color:var(--ink)}
@@ -289,8 +284,6 @@ body:has(#imgbox.drag){cursor:nwse-resize}
 .colors{display:grid;grid-template-columns:repeat(3,minmax(84px,max-content));gap:3px}
 .colors button{justify-content:flex-start;gap:8px;font-size:13px;height:32px;padding:0 12px 0 8px}
 .colors .chip{width:20px;height:20px;border-radius:5px;border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
-.tpop{width:300px;padding:6px}
-.tpop h4{margin:4px 0 8px;font-size:12px;color:var(--mut);font-weight:600}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg);border-radius:8px;padding:3px;gap:2px;margin-bottom:12px}
 .seg button{height:30px;font-size:13px}
 .seg button.on{background:var(--page);color:var(--strong);box-shadow:0 1px 3px rgba(0,0,0,.12)}
@@ -303,7 +296,6 @@ body:has(#imgbox.drag){cursor:nwse-resize}
 .hexrow{display:flex;gap:6px;align-items:center}
 .hexrow input[type=text]{flex:1;height:32px;border:1px solid var(--line);border-radius:7px;padding:0 9px;background:var(--page);font-family:var(--mono);font-size:13px;user-select:text}
 .hexrow input[type=color]{width:36px;height:32px;padding:0;border:1px solid var(--line);border-radius:7px;background:none;cursor:pointer}
-.tpop .hexrow{margin-bottom:12px}
 .langs{display:grid;grid-template-columns:repeat(2,1fr);background:var(--bg);border-radius:8px;padding:3px;gap:2px}
 .langs button{height:30px;font-size:13px}
 .langs button.on{background:var(--page);color:var(--strong);box-shadow:0 1px 3px rgba(0,0,0,.12)}
@@ -398,6 +390,9 @@ body:has(#imgbox.drag){cursor:nwse-resize}
 
 /* ---------- Việc cần làm ---------- */
 #tasksBtn{justify-content:flex-start;color:var(--mut);font-weight:500;flex:none;height:32px}
+#helpBtn{justify-content:flex-start;color:var(--mut);flex:none;height:32px}
+#helpBtn svg.i{width:16px;height:16px}
+#helpBtn:hover{color:var(--ink)}
 #tasksBtn svg.i{width:16px;height:16px;color:var(--acc)}
 #tasksBtn .nm{flex:1;text-align:left}
 #tasksBtn:hover{color:var(--ink)}
@@ -757,6 +752,19 @@ body:has(#imgbox.drag){cursor:nwse-resize}
 .ob-dots i{width:7px;height:7px;border-radius:4px;background:rgba(255,255,255,.22);transition:width .3s,background .3s}
 .ob-dots i.on{width:22px;background:#fff}
 @media (prefers-reduced-motion:reduce){#onboard *,#onboard{animation:none!important;transition:none!important}}
+
+/* ---------- Gradient: thanh bên đổ màu, chữ trắng. Trang viết và bảng vẽ giữ nền phẳng cho dễ đọc ---------- */
+[data-grad] #side{color-scheme:dark;color:#fff;background:var(--grad);border-right-color:transparent;
+  --ink:#fff;--strong:#fff;--mut:rgba(255,255,255,.92);--line:rgba(255,255,255,.22);--hov:rgba(255,255,255,.13);--page:rgba(255,255,255,.13);--surface:rgba(255,255,255,.1);
+  --acc:#fff;--acc-ink:#3a1d5c;--acc-dark:#fff;--accs:rgba(255,255,255,.24);--ring:rgba(255,255,255,.75)}
+[data-grad][data-mode=dark] #side{background:linear-gradient(rgba(9,6,18,.42),rgba(9,6,18,.42)),var(--grad)}
+[data-grad] #q::placeholder{color:rgba(255,255,255,.8)}
+[data-grad] #side .primary:hover{color:var(--acc-ink);background:rgba(255,255,255,.88)}
+[data-grad] #side :is(.td-next b,.td-hol,.td-next em,.tk-late){color:#fff}
+[data-grad] #side .td-next i{box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+.grads{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:4px}
+.grads button{height:44px;border-radius:10px;padding:0}
+.grads button.on{box-shadow:0 0 0 2px var(--page),0 0 0 4px var(--ink)}
 
 /* ---------- Gợi ý cho người mới (tour.js) ---------- */
 #tour{position:fixed;inset:0;z-index:60;opacity:0;transition:opacity .2s ease;-webkit-app-region:no-drag}

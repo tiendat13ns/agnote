@@ -37,7 +37,7 @@ Xem theo ngày, tuần hoặc lưới tháng, kèm **âm lịch Việt Nam** và
 
 ### Và còn
 
-- Giao diện sáng, tối hoặc theo Windows, chế độ dịu mắt, tự chọn màu nhấn.
+- Giao diện sáng, tối hoặc theo Windows, chế độ dịu mắt, tự chọn màu nhấn hoặc gradient cho thanh bên.
 - 4 ngôn ngữ: Tiếng Việt, English, Español, 日本語.
 - Tự lưu khi gõ hay vẽ.
 - Báo khi có bản mới, bạn bấm thì app mới cập nhật.
