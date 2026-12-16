@@ -1,83 +1,83 @@
 <div align="center">
 
-<img src="logo.png" alt="Logo agnote" width="128">
+<img src="logo.png" alt="agnote logo" width="128">
 
 # agnote
 
-**Ghi chú, bảng vẽ và việc cần làm, gọn trong một ứng dụng Windows.**<br>
-Chạy offline, không cần tài khoản, dữ liệu nằm ngay trên máy bạn.
+**Notes, whiteboards and to-dos in one Windows app.**<br>
+Works offline, needs no account, and keeps your data on your own PC.
 
-[![Phiên bản](https://img.shields.io/github/v/release/tiendat13ns/agnote?label=phi%C3%AAn%20b%E1%BA%A3n&color=7c3aed)](https://github.com/tiendat13ns/agnote/releases/latest) [![Lượt tải](https://img.shields.io/github/downloads/tiendat13ns/agnote/total?label=l%C6%B0%E1%BB%A3t%20t%E1%BA%A3i&color=d946ef)](https://github.com/tiendat13ns/agnote/releases) ![Windows x64](https://img.shields.io/badge/Windows-x64-2563eb) ![Electron](https://img.shields.io/badge/Electron-45-47848f?logo=electron&logoColor=white)
+[![Version](https://img.shields.io/github/v/release/tiendat13ns/agnote?label=version&color=7c3aed)](https://github.com/tiendat13ns/agnote/releases/latest) [![Downloads](https://img.shields.io/github/downloads/tiendat13ns/agnote/total?label=downloads&color=d946ef)](https://github.com/tiendat13ns/agnote/releases) ![Windows x64](https://img.shields.io/badge/Windows-x64-2563eb) ![Electron](https://img.shields.io/badge/Electron-45-47848f?logo=electron&logoColor=white)
 
-[**Tải về**](https://github.com/tiendat13ns/agnote/releases/latest) · [Tính năng](#tính-năng) · [Có gì mới](https://github.com/tiendat13ns/agnote/releases) · [Phím tắt](#phím-tắt) · [Dành cho lập trình viên](#dành-cho-lập-trình-viên)
+[**Download**](https://github.com/tiendat13ns/agnote/releases/latest) · [Features](#features) · [What's new](https://github.com/tiendat13ns/agnote/releases) · [Shortcuts](#shortcuts) · [For developers](#for-developers)
 
-<img src="docs/lich-thang.png" alt="Lịch tháng của agnote, có ngày âm và việc cần làm trong từng ô" width="880">
+<img src="docs/month.png" alt="Month view with tasks and lunar dates in each day" width="880">
 
 </div>
 
-## Tính năng
+## Features
 
-### Ghi chú
+### Notes
 
-Soạn thảo quen tay như Word: tiêu đề, danh sách, checklist, bảng, ảnh, tô màu, liên kết. Gõ `/` để chèn nhanh. Trang lồng trong trang, có mục lục bên phải. Xuất ra PDF, HTML, Markdown hoặc TXT.
+A familiar, Word-style editor with headings, lists, checklists, tables, images, highlights and links. Type `/` to insert anything quickly. Nest pages inside pages, and jump around with the outline on the right. Export to PDF, HTML, Markdown or TXT.
 
-<img src="docs/ghi-chu.png" alt="Trang ghi chú với tiêu đề, danh sách và checklist" width="880">
+<img src="docs/note.png" alt="A note with headings, lists and a checklist" width="880">
 
-### Bảng vẽ
+### Boards
 
-Bảng trắng không giới hạn để vẽ tay, dựng sơ đồ, dán giấy note và ảnh. Mũi tên tự dính vào hình và đi theo khi bạn di chuyển. Xuất ra PNG hoặc SVG.
+An infinite whiteboard for sketching, drawing diagrams, and placing sticky notes and images. Arrows snap to shapes and follow them when you move things around. Export to PNG or SVG.
 
-<img src="docs/bang-ve.png" alt="Bảng vẽ với sơ đồ và giấy note" width="880">
+<img src="docs/board.png" alt="A board with a diagram and sticky notes" width="880">
 
-### Việc cần làm
+### To-dos
 
-Xem theo ngày, tuần hoặc lưới tháng, kèm **âm lịch Việt Nam** và ngày lễ. Gõ `14:00 Họp nhóm` là app tự hiểu giờ. Bấm vào việc để tick, kéo sang ngày khác để dời. Việc chưa xong từ hôm trước được nhắc lại ở trang Hôm nay.
+Plan by day, by week or on a full month grid, with optional **Vietnamese lunar dates** and holidays. Type `14:00 Team meeting` and agnote picks up the time. Click a task to check it off, or drag it to another day to move it. The Today page reminds you of unfinished tasks from earlier days.
 
-<img src="docs/hom-nay.png" alt="Trang Hôm nay ở giao diện tối, có phần nhắc việc chưa xong từ trước" width="880">
+<img src="docs/today.png" alt="The Today page in dark mode, with a reminder of unfinished tasks" width="880">
 
-### Hai trang cạnh nhau
+### Two pages side by side
 
-Mở hai trang cùng lúc, ghi chú hay bảng vẽ đều được: giữ <kbd>Alt</kbd> rồi bấm vào trang ở thanh bên, hoặc chọn **Mở bên cạnh** trong menu chuột phải. Kéo vạch ở giữa để chỉnh độ rộng.
+Open any two pages together, notes or boards: hold <kbd>Alt</kbd> and click a page in the sidebar, or right-click it and choose **Open beside**. Drag the divider to resize.
 
-<img src="docs/hai-trang.png" alt="Ghi chú và bảng vẽ mở cạnh nhau trên nền gradient" width="880">
+<img src="docs/side-by-side.png" alt="A note and a board open side by side on a gradient background" width="880">
 
-### Và còn
+### And more
 
-- Giao diện sáng, tối hoặc theo Windows, chế độ dịu mắt, tự chọn màu nhấn, bật nền gradient nếu thích.
-- 4 ngôn ngữ: Tiếng Việt, English, Español, 日本語.
-- Tự lưu khi gõ hay vẽ.
-- Báo khi có bản mới, bạn bấm thì app mới cập nhật.
+- Light, dark or follow Windows, a softer low-glare mode, your own accent color, and optional gradient backgrounds.
+- Four languages: Vietnamese, English, Spanish and Japanese. Change it anytime in Settings.
+- Saves automatically as you type and draw.
+- Tells you when a new version is out, and updates only when you click.
 
-## Cài đặt
+## Install
 
-1. Tải file `agnote-Setup-<phiên bản>.exe` ở trang [Releases](https://github.com/tiendat13ns/agnote/releases/latest).
-2. Mở file và làm theo hướng dẫn.
+1. Download `agnote-Setup-<version>.exe` from the [latest release](https://github.com/tiendat13ns/agnote/releases/latest).
+2. Open the file and follow the steps.
 
 > [!NOTE]
-> Bộ cài chưa có chữ ký số nên Windows SmartScreen có thể cảnh báo. Bấm **More info → Run anyway** để tiếp tục.
+> The installer is not code-signed yet, so Windows SmartScreen may show a warning. Click **More info → Run anyway** to continue.
 
-## Dữ liệu của bạn
+## Your data
 
-Ghi chú, bảng vẽ, việc cần làm và ảnh được lưu thành file trong `%APPDATA%\agnote\data`. Không có gì được tải lên mạng; app chỉ kết nối tới GitHub để kiểm tra và tải bản mới.
+Notes, boards, tasks and images are stored as files in `%APPDATA%\agnote\data`. Nothing is uploaded; the app only contacts GitHub to check for and download new versions.
 
-- **Sao lưu:** chép thư mục `data` sang nơi khác.
-- **Gỡ, cài lại hoặc cập nhật app:** dữ liệu vẫn còn nguyên.
+- **Back up:** copy the `data` folder somewhere safe.
+- **Uninstall, reinstall or update:** your data stays where it is.
 
-## Phím tắt
+## Shortcuts
 
-| Phím | Việc |
+| Keys | Action |
 |---|---|
-| <kbd>Ctrl</kbd>+<kbd>N</kbd> | Trang ghi chú mới |
-| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> | Trang vẽ mới |
-| <kbd>Ctrl</kbd>+<kbd>T</kbd> | Việc cần làm |
-| <kbd>Ctrl</kbd>+<kbd>P</kbd> | Tìm trang |
-| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> | Xuất file |
-| <kbd>Ctrl</kbd>+<kbd>&#92;</kbd> | Ẩn / hiện thanh bên |
-| <kbd>F1</kbd> | Hướng dẫn đầy đủ và mọi phím tắt |
+| <kbd>Ctrl</kbd>+<kbd>N</kbd> | New note |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> | New board |
+| <kbd>Ctrl</kbd>+<kbd>T</kbd> | To-dos |
+| <kbd>Ctrl</kbd>+<kbd>P</kbd> | Find a page |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> | Export |
+| <kbd>Ctrl</kbd>+<kbd>&#92;</kbd> | Show or hide the sidebar |
+| <kbd>F1</kbd> | User guide and all shortcuts |
 
-## Dành cho lập trình viên
+## For developers
 
-agnote viết bằng Electron và JavaScript thuần, không dùng framework giao diện. Cần có [Node.js](https://nodejs.org) và Git.
+agnote is built with Electron and plain JavaScript, with no UI framework. You need [Node.js](https://nodejs.org) and Git.
 
 ```bash
 git clone https://github.com/tiendat13ns/agnote.git
@@ -86,51 +86,53 @@ npm install
 npm start
 ```
 
-| Lệnh | Việc |
+| Command | What it does |
 |---|---|
-| `npm start` | Chạy app từ mã nguồn |
-| `npm run dist` | Tạo bộ cài trong `dist/` |
-| `npm run release` | Tạo bộ cài và đăng lên Releases (cần biến môi trường `GH_TOKEN`) |
+| `npm start` | Run the app from source |
+| `npm run dist` | Build the installer into `dist/` |
+| `npm run release` | Build and publish to Releases (needs the `GH_TOKEN` environment variable) |
 
-Bản chạy từ mã nguồn dùng chung dữ liệu với bản đã cài. Đặt biến môi trường `AGNOTE_DATA` để dùng một thư mục dữ liệu khác khi thử nghiệm.
+Running from source uses the same data as the installed app. Set the `AGNOTE_DATA` environment variable to use a different data folder while testing.
 
 <details>
-<summary><b>Cấu trúc mã nguồn</b></summary>
+<summary><b>Source layout</b></summary>
 
-| File | Vai trò |
+Code comments are in Vietnamese.
+
+| File | Role |
 |---|---|
-| `main.js`, `preload.js` | Cửa sổ, đọc ghi file, cập nhật, cầu nối với giao diện |
-| `app.js` | Thanh bên, trang, tìm kiếm, xuất file |
-| `editor.js` | Trình soạn thảo ghi chú |
-| `board.js` | Bảng vẽ |
-| `tasks.js`, `lunar.js` | Việc cần làm và âm lịch |
-| `theme.js`, `motion.js`, `style.css` | Màu sắc, chuyển động, giao diện |
-| `profile.js`, `tour.js`, `help.js` | Màn hình chào, gợi ý cho người mới, cài đặt, hướng dẫn F1 |
-| `changelog.js` | Nội dung mục "Có gì mới" trong app |
-| `i18n.js`, `lang/` | Đa ngôn ngữ |
+| `main.js`, `preload.js` | Window, file access, updates, bridge to the UI |
+| `app.js` | Sidebar, pages, search, export |
+| `editor.js` | Note editor |
+| `board.js` | Whiteboard |
+| `tasks.js`, `lunar.js` | To-dos and the lunar calendar |
+| `theme.js`, `motion.js`, `style.css` | Colors, motion, styling |
+| `profile.js`, `tour.js`, `help.js` | Welcome screen, first-run tips, settings, F1 guide |
+| `changelog.js` | Contents of "What's new" in the app |
+| `i18n.js`, `lang/` | Translations |
 
 </details>
 
 <details>
-<summary><b>Thêm hoặc sửa bản dịch</b></summary>
+<summary><b>Add or fix a translation</b></summary>
 
-Tiếng Việt là ngôn ngữ gốc: mọi chữ hiển thị được viết dạng `_t('chuỗi tiếng Việt')`. Bản dịch nằm trong `lang/en.js`, `lang/es.js` và `lang/ja.js`. Chuỗi nào chưa dịch sẽ hiện tiếng Việt.
+Vietnamese is the source language: every visible string is written as `_t('Vietnamese text')`. Translations live in `lang/en.js`, `lang/es.js` and `lang/ja.js`. Strings without a translation fall back to Vietnamese.
 
 </details>
 
 <details>
-<summary><b>Phát hành bản mới</b></summary>
+<summary><b>Release a new version</b></summary>
 
-1. Tăng `version` trong `package.json` và thêm mục cùng số phiên bản lên đầu `changelog.js` (đủ 4 ngôn ngữ).
-2. Chạy `npm run dist`.
-3. Tạo Release với tag `v<phiên bản>` và đính kèm 3 file trong `dist/`: `agnote-Setup-<phiên bản>.exe`, file `.blockmap` cùng tên, và `latest.yml`.
+1. Bump `version` in `package.json` and add an entry with the same version at the top of `changelog.js`, in all four languages.
+2. Run `npm run dist`.
+3. Create a Release tagged `v<version>` and attach the three files from `dist/`: `agnote-Setup-<version>.exe`, its `.blockmap`, and `latest.yml`.
 
-App đã cài sẽ tự thấy bản mới và hiện thẻ báo ở thanh bên.
+Installed apps will find the new version and show a card in the sidebar.
 
 </details>
 
-## Giấy phép
+## License
 
-Mã nguồn agnote phát hành theo [giấy phép MIT](LICENSE), trừ `lunar.js`.
+agnote is released under the [MIT License](LICENSE), except for `lunar.js`.
 
-Phần đổi âm lịch trong `lunar.js` viết theo thuật toán và mã của **Hồ Ngọc Đức**. Phần này không thuộc giấy phép MIT của agnote; ai muốn dùng lại, nhất là cho mục đích thương mại, cần theo điều kiện của tác giả gốc.
+The lunar calendar conversion in `lunar.js` is based on the algorithm and code by **Hồ Ngọc Đức**. It is not covered by agnote's MIT license; anyone who wants to reuse it, especially commercially, must follow the original author's terms.

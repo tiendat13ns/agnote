@@ -3,6 +3,13 @@
 // Viết cho người dùng đọc: mỗi dòng một thay đổi họ thấy được, không ghi chuyện trong mã nguồn.
 const CHANGELOG = [
   {
+    v: '1.2.2', date: '2026-12-16',
+    vi: ['<b>Logo mới:</b> tờ note trắng trên nền đen, gọn và rõ hơn ở cỡ nhỏ.'],
+    en: ['<b>New logo:</b> a white note on a dark background, cleaner and easier to read at small sizes.'],
+    es: ['<b>Nuevo logo:</b> una nota blanca sobre fondo oscuro, más limpio y legible en tamaños pequeños.'],
+    ja: ['<b>新しいロゴ:</b> 黒い背景に白い付箋。よりすっきりして、小さいサイズでも見やすくなりました。']
+  },
+  {
     v: '1.2.1', date: '2026-12-16',
     vi: ['<b>Có gì mới:</b> xem thay đổi của từng bản trong Cài đặt. Sau khi cập nhật, thanh bên cũng có thẻ báo để bạn bấm xem.'],
     en: ['<b>What’s new:</b> see the changes in each version from Settings. After an update, a card in the sidebar lets you open it too.'],

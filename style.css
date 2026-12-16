@@ -716,9 +716,9 @@ body:has(#imgbox.drag){cursor:nwse-resize}
 .ob-step.on > :nth-child(2){animation-delay:.07s}.ob-step.on > :nth-child(3){animation-delay:.14s}
 .ob-step.on > :nth-child(4){animation-delay:.21s}.ob-step.on > :nth-child(5){animation-delay:.28s}.ob-step.on > :nth-child(6){animation-delay:.35s}
 @keyframes obUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.ob-logo{width:92px;height:92px;border-radius:24px;margin-bottom:18px;filter:drop-shadow(0 10px 26px rgba(126,86,214,.32));animation:obLogo 1s cubic-bezier(.2,.9,.25,1.2) both,obGlow 4s ease-in-out 1s infinite alternate!important}
+.ob-logo{width:92px;height:92px;border-radius:24px;margin-bottom:18px;filter:drop-shadow(0 10px 24px rgba(45,33,64,.28));animation:obLogo 1s cubic-bezier(.2,.9,.25,1.2) both,obGlow 4s ease-in-out 1s infinite alternate!important}
 @keyframes obLogo{from{opacity:0;transform:scale(.6) rotate(-8deg)}to{opacity:1;transform:none}}
-@keyframes obGlow{from{filter:drop-shadow(0 8px 22px rgba(126,86,214,.3))}to{filter:drop-shadow(0 12px 32px rgba(226,104,190,.42))}}
+@keyframes obGlow{from{filter:drop-shadow(0 8px 20px rgba(45,33,64,.24))}to{filter:drop-shadow(0 12px 30px rgba(96,62,160,.34))}}
 #onboard h1{margin:0 0 10px;font-size:32px;line-height:1.2;font-weight:700;letter-spacing:-.02em;
   background:linear-gradient(100deg,#2d2140 30%,color-mix(in oklab,var(--ob,#7b2cbf) 85%,#e0559f));-webkit-background-clip:text;background-clip:text;color:transparent}
 .ob-sub{margin:0 0 22px;max-width:430px;color:#665879;font-size:14.5px;line-height:1.55}
