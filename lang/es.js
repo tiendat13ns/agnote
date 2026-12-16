@@ -109,7 +109,7 @@ I18N_HELP.es = [
 <h4>Guardado</h4>
 <ul>
   <li>Todo se <b>guarda solo</b> mientras escribes o dibujas. Arriba aparece "Guardado".</li>
-  <li>Tus datos están en <code>%APPDATA%\\agnote\\data</code> en tu equipo, así que desinstalar o reinstalar la aplicación no los borra. Copiar esa carpeta es una copia de seguridad completa. El icono de carpeta en la barra superior abre la carpeta <code>pages</code> con tus páginas; las imágenes están en <code>assets</code>.</li>
+  <li>Tus datos están en <code>%APPDATA%\\agnote\\data</code> en tu equipo, así que desinstalar o reinstalar la aplicación no los borra. Copiar esa carpeta es una copia de seguridad completa. Para abrir la carpeta <code>pages</code>, haz clic en <b>…</b> arriba a la derecha y elige <b>Abrir la carpeta de páginas</b>; las imágenes están en <code>assets</code>.</li>
   <li>Las páginas eliminadas van a la <b>Papelera de reciclaje</b> de Windows, así que puedes recuperarlas.</li>
 </ul>
 <h4>Perfil y Ajustes</h4>

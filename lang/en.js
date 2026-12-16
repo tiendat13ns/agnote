@@ -109,7 +109,7 @@ I18N_HELP.en = [
 <h4>Saving</h4>
 <ul>
   <li>Everything <b>saves automatically</b> as you type or draw. The top corner shows "Saved".</li>
-  <li>Your data lives in <code>%APPDATA%\\agnote\\data</code> on your PC, so uninstalling or reinstalling the app keeps it. Copying that folder is a full backup. The folder icon in the top bar opens the <code>pages</code> folder with your pages; images are in <code>assets</code>.</li>
+  <li>Your data lives in <code>%APPDATA%\\agnote\\data</code> on your PC, so uninstalling or reinstalling the app keeps it. Copying that folder is a full backup. To open the <code>pages</code> folder, click <b>…</b> at the top right and choose <b>Open the pages folder</b>; images are in <code>assets</code>.</li>
   <li>Deleted pages go to the Windows <b>Recycle Bin</b>, so you can still restore them.</li>
 </ul>
 <h4>Profile and Settings</h4>

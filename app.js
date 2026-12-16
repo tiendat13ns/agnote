@@ -1129,7 +1129,6 @@ $('#newPage').onclick = () => newPage(null);
 $('#newBoard').onclick = () => newPage(null, { type: 'board' });
 $('#copyImg').onclick = async () => { if (!isBoard()) return; try { await db.copyImage(await A.bd.exportPNG()); toast(_t('Đã sao chép ảnh bảng vẽ, dán vào đâu cũng được')); } catch (e) { toast(_t('Không sao chép được: {e}', { e: e.message })); } };
 $('#emptyNew').onclick = () => newPage(null);
-$('#openDir').onclick = () => db.openDir();
 $('#pin').onclick = () => cur && togglePin(cur.id);
 $('#export').onclick = exportDialog;
 $('#more').onclick = e => cur && menu(e.currentTarget, [

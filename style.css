@@ -89,7 +89,7 @@ svg.i{width:18px;height:18px;flex:none}
 #main{display:flex;flex-direction:column;min-height:0;background:var(--page)}
 #top{height:44px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(max-content,1fr);align-items:center;gap:10px;padding:0 150px 0 12px;flex:none}
 .top-l,.top-r{display:flex;align-items:center;gap:6px;min-width:0}
-/* Giữa thanh trên: ảnh đại diện (mở Cài đặt) và thư mục, chỉ biểu tượng */
+/* Giữa thanh trên: chỉ ảnh đại diện, bấm để mở Cài đặt */
 #topbar{display:flex;align-items:center;gap:2px}
 #topbar button{width:32px;padding:0;color:var(--mut)}
 #topbar button:hover{color:var(--ink)}

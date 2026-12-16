@@ -11,7 +11,7 @@ I18N_HELP.vi = [
 <h4>Lưu dữ liệu</h4>
 <ul>
   <li>Mọi thứ <b>tự lưu</b> khi bạn gõ hay vẽ, không cần bấm lưu. Góc trên hiện chữ "Đã lưu".</li>
-  <li>Dữ liệu nằm trong thư mục <code>%APPDATA%\\agnote\\data</code> trên máy bạn, gỡ hay cài lại app cũng không mất. Muốn sao lưu thì chép cả thư mục này đi. Biểu tượng thư mục ở thanh trên cùng mở thẳng thư mục <code>pages</code> chứa các trang, ảnh nằm trong <code>assets</code>.</li>
+  <li>Dữ liệu nằm trong thư mục <code>%APPDATA%\\agnote\\data</code> trên máy bạn, gỡ hay cài lại app cũng không mất. Muốn sao lưu thì chép cả thư mục này đi. Bấm <b>…</b> ở góc trên bên phải rồi chọn <b>Mở thư mục các trang</b> để mở thẳng thư mục <code>pages</code> chứa các trang, ảnh nằm trong <code>assets</code>.</li>
   <li>Trang bị xóa được chuyển vào <b>Thùng rác</b> của Windows nên vẫn khôi phục được.</li>
 </ul>
 <h4>Hồ sơ và Cài đặt</h4>
