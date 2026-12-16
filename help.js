@@ -17,7 +17,7 @@ I18N_HELP.vi = [
 <h4>Hồ sơ và Cài đặt</h4>
 <p>Ảnh đại diện của bạn nằm ở thanh trên cùng. Bấm vào đó (hoặc <kbd>Ctrl</kbd>+<kbd>,</kbd>) để mở <b>Cài đặt</b>: đổi tên, đổi hoặc xóa ảnh đại diện (ảnh được cắt vuông tự động), chỉnh giao diện, ngôn ngữ, và xem lại màn hình chào kèm các gợi ý cho người mới.</p>
 <h4>Giao diện</h4>
-<p>Trong <b>Cài đặt</b>: chọn Sáng / Tối / Theo Windows, bật <b>Dịu mắt</b> cho đỡ chói, đổi <b>màu nhấn</b> (chọn ô màu có sẵn hoặc nhập mã màu), hoặc chọn một <b>gradient</b> cho thanh bên.</p>
+<p>Trong <b>Cài đặt</b>: chọn Sáng / Tối / Theo Windows, bật <b>Dịu mắt</b> cho đỡ chói, đổi <b>màu nhấn</b> (chọn ô màu có sẵn hoặc nhập mã màu), và bật <b>nền gradient</b> cho cả cửa sổ nếu thích.</p>
 <h4>Ngôn ngữ</h4>
 <p>Cũng trong <b>Cài đặt</b>, mục <b>Ngôn ngữ</b>: chọn Tiếng Việt, English, Español hoặc 日本語. App tự tải lại sau khi đổi, ghi chú của bạn giữ nguyên.</p>` },
   {

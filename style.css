@@ -52,6 +52,7 @@ svg.i{width:18px;height:18px;flex:none}
 .search{display:flex;align-items:center;gap:7px;height:34px;padding:0 9px;border:1px solid var(--line);border-radius:8px;background:var(--page);color:var(--mut);flex:none}
 .search svg.i{width:16px;height:16px}
 .search:focus-within{border-color:var(--ring)}
+#q::placeholder{color:var(--mut);opacity:.85}
 #q{flex:1;border:0;background:none;outline:none;height:100%;color:var(--ink);user-select:text}
 .newpage{justify-content:flex-start;color:var(--ink);font-weight:500;flex:none;height:34px;background:var(--page);box-shadow:inset 0 0 0 1px var(--line),0 1px 2px rgba(0,0,0,.04)}
 .newpage svg.i{width:16px;height:16px;color:var(--acc)}
@@ -757,17 +758,23 @@ body:has(#imgbox.drag){cursor:nwse-resize}
 .ob-dots i.on{width:22px;background:#fff}
 @media (prefers-reduced-motion:reduce){#onboard *,#onboard{animation:none!important;transition:none!important}}
 
-/* ---------- Gradient: thanh bên đổ màu, chữ trắng. Trang viết và bảng vẽ giữ nền phẳng cho dễ đọc ---------- */
-[data-grad] #side{color-scheme:dark;color:#fff;background:var(--grad);
-  --ink:#fff;--strong:#fff;--mut:rgba(255,255,255,.92);--line:rgba(255,255,255,.22);--hov:rgba(255,255,255,.13);--page:rgba(255,255,255,.13);--surface:rgba(255,255,255,.1);
-  --acc:#fff;--acc-ink:#3a1d5c;--acc-dark:#fff;--accs:rgba(255,255,255,.24);--ring:rgba(255,255,255,.75)}
-[data-grad][data-mode=dark] #side{background:linear-gradient(rgba(9,6,18,.42),rgba(9,6,18,.42)),var(--grad)}
-[data-grad] #q::placeholder{color:rgba(255,255,255,.8)}
-[data-grad] #side .primary:hover{color:var(--acc-ink);background:rgba(255,255,255,.88)}
-[data-grad] #side :is(.td-next b,.td-hol,.td-next em,.tk-late){color:#fff}
-[data-grad] #side .td-next i{box-shadow:0 0 0 2px rgba(255,255,255,.85)}
-.grads{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:4px}
-.grads button{height:44px;border-radius:10px;padding:0}
+/* ---------- Nền gradient (tùy chọn) phủ cả cửa sổ: các khung lớn trong suốt, hộp nổi vẫn nền đặc cho dễ đọc ---------- */
+[data-grad] #app{background:var(--grad)}
+[data-grad] :is(#main,.tools,#scroller,#scroller2,#boardView,#boardView2,.tk-main){background-color:transparent}
+[data-grad] .tk-side,[data-grad] :is(#bTitle,#bTitle2):not(:focus){background:none;backdrop-filter:none}
+[data-grad] .pane-x:not(:hover){background:none}
+[data-grad]{--veil:rgba(255,255,255,.3);--glass:rgba(255,255,255,.5)}
+[data-grad][data-mode=dark]{--veil:rgba(0,0,0,.16);--glass:rgba(255,255,255,.07)}
+[data-grad] #side{--page:var(--glass);background:linear-gradient(90deg,var(--veil),transparent)}
+[data-grad] .tools select{background-color:var(--glass)}
+[data-grad] :is(.bd-tools,.bd-insp,.bd-zoom){background:color-mix(in oklab,var(--page) 72%,transparent);backdrop-filter:blur(14px)}
+[data-grad] :is(#editor,#editor2) :is(pre,th){background:var(--glass)}
+[data-grad] .tk-add{background:var(--glass)}
+/* Nền không phải một màu nên mép trên dùng mặt nạ cho chữ mờ dần, thay vì phủ màu nền */
+[data-grad] .pane::after{display:none}
+[data-grad] :is(#scroller,#scroller2){-webkit-mask:linear-gradient(transparent,#000 30px);mask:linear-gradient(transparent,#000 30px)}
+.grads{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:4px}
+.grads button{height:44px;border-radius:10px;padding:0;font-size:12.5px;color:var(--mut);box-shadow:inset 0 0 0 1px var(--line)}
 .grads button.on{box-shadow:0 0 0 2px var(--page),0 0 0 4px var(--ink)}
 
 /* ---------- Gợi ý cho người mới (tour.js) ---------- */

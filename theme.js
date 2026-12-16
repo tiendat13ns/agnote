@@ -16,14 +16,15 @@ const Theme = (() => {
     { hex: '#475569', label: _t('Xám') }
   ];
 
-  // Gradient cho thanh bên. accent: màu nhấn đi kèm cho nút, liên kết… ở phần còn lại của app.
-  // Các màu đều đủ đậm để chữ trắng đè lên vẫn đọc rõ.
+  // Nền gradient phủ cả cửa sổ: tùy chọn, mặc định tắt. Mỗi bộ có màu nhạt cho giao diện sáng, màu trầm cho giao diện tối.
+  // accent: màu nhấn hợp với bộ đó, được chọn kèm (người dùng vẫn đổi lại được).
+  const G = (...c) => `linear-gradient(to bottom right in oklab,${c.join(',')})`;
   const GRADS = [
-    { id: 'aurora', label: _t('Tím hồng'), accent: '#8b2fa8', css: 'linear-gradient(155deg,#ad45b9 0%,#92309f 26%,#6f2889 52%,#562d8c 76%,#5f43ab 100%)' },
-    { id: 'blue', label: _t('Xanh dương'), accent: '#2563eb', css: 'linear-gradient(155deg,#2a74d6 0%,#1f5ccb 30%,#2146ab 60%,#2f3590 100%)' },
-    { id: 'ocean', label: _t('Đại dương'), accent: '#0e7490', css: 'linear-gradient(155deg,#0f7d86 0%,#116a90 35%,#1c4f92 68%,#2b3a84 100%)' },
-    { id: 'sunset', label: _t('Hoàng hôn'), accent: '#c2366b', css: 'linear-gradient(155deg,#c44a36 0%,#b93359 32%,#8d2c7c 66%,#59307f 100%)' },
-    { id: 'night', label: _t('Đêm'), accent: '#6d5ae0', css: 'linear-gradient(155deg,#3d3f95 0%,#2a2a6b 38%,#1f1b4a 70%,#3a1f5e 100%)' }
+    { id: 'aurora', label: _t('Tím hồng'), accent: '#8b2fa8', light: G('#fbe9fb', '#efcdf3', '#dcbcf0', '#c9bff5'), dark: G('#43204a', '#331c47', '#271c44', '#222448') },
+    { id: 'blue', label: _t('Xanh dương'), accent: '#2563eb', light: G('#e6f2ff', '#c9e1ff', '#b8d0fd', '#c6c8fa'), dark: G('#17335a', '#162a50', '#1b2349', '#25224b') },
+    { id: 'ocean', label: _t('Đại dương'), accent: '#0e7490', light: G('#dff8f2', '#c1ebee', '#b9daf5', '#c4cdf7'), dark: G('#113c40', '#133345', '#182b4c', '#20244a') },
+    { id: 'sunset', label: _t('Hoàng hôn'), accent: '#c2366b', light: G('#ffecd9', '#ffd6d0', '#f8cbe2', '#e0cbf5'), dark: G('#4a2a24', '#421f38', '#321e40', '#252041') },
+    { id: 'mist', label: _t('Sương mù'), accent: '#5b6b8c', light: G('#f1f4f9', '#dfe5f1', '#d8dbef', '#e2dcee'), dark: G('#2a2e38', '#24272f', '#252431', '#2b2534') }
   ];
 
   function toLinear(c) {
@@ -103,13 +104,19 @@ const Theme = (() => {
       '--acc': p.primary, '--acc-ink': p.primaryForeground, '--acc-dark': p.primaryDark,
       '--accs': p.primarySoft, '--ring': p.ring
     };
+    const g = GRADS.find(x => x.id === cfg.grad);
+    // Trên nền gradient, các lớp phụ (di chuột, đang chọn, viền) là màu trong suốt để ăn theo màu nền ngay dưới nó
+    if (g) Object.assign(vars, {
+      '--mut': dark ? oklch(0.83, 0.03, 300) : oklch(0.42, 0.04, 300),
+      '--hov': `color-mix(in oklab,${p.primary} 11%,transparent)`, '--surface': `color-mix(in oklab,${p.primary} 8%,transparent)`,
+      '--accs': `color-mix(in oklab,${p.primary} 19%,transparent)`, '--line': `color-mix(in oklab,${p.ink} 16%,transparent)`
+    });
     const root = document.documentElement;
     for (const k in vars) root.style.setProperty(k, vars[k]);
     root.style.colorScheme = dark ? 'dark' : 'light';
     root.dataset.mode = dark ? 'dark' : 'light';
-    const g = GRADS.find(x => x.id === cfg.grad);
-    if (g) { root.dataset.grad = g.id; root.style.setProperty('--grad', g.css); } else delete root.dataset.grad;
-    bar = { color: p.card, symbolColor: p.foreground };
+    if (g) { root.dataset.grad = g.id; root.style.setProperty('--grad', dark ? g.dark : g.light); } else delete root.dataset.grad;
+    bar = { color: g ? '#00000000' : p.card, symbolColor: p.foreground, back: p.card };   // có gradient thì thanh nút cửa sổ trong suốt
     pushBar();
   }
   // Thanh tiêu đề (3 nút cửa sổ) theo màu giao diện; màn hình chào nền tối thì tạm ghi đè màu riêng
@@ -125,12 +132,12 @@ const Theme = (() => {
 
   return {
     PRESETS, GRADS, DEFAULT, isHex,
+    get dark() { return isDark(cfg); },
     get cfg() { return cfg; },
     init(c) { cfg = { ...cfg, ...(c || {}) }; apply(); },
     overrideBar(o) { barOverride = o || null; if (barOverride || bar) pushBar(); },
     set(c) {
       const before = isDark(cfg), g0 = cfg.grad;
-      if (c.accent && !c.grad) c = { ...c, grad: '' };   // chọn màu trơn thì thôi gradient
       cfg = { ...cfg, ...c };
       (isDark(cfg) !== before || c.soft !== undefined || cfg.grad !== g0 ? smooth : apply)();
       window.store?.setSettings?.({ theme: cfg });

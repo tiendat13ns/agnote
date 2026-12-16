@@ -228,9 +228,9 @@ ipcMain.handle('setSettings', (e, patch) => {
   return s;
 });
 
-ipcMain.handle('setTitleBar', (e, { color, symbolColor }) => {
+ipcMain.handle('setTitleBar', (e, { color, symbolColor, back }) => {
   try { win.setTitleBarOverlay({ color, symbolColor, height: 40 }); } catch {}
-  try { win.setBackgroundColor(color); } catch {}
+  try { win.setBackgroundColor(back || color); } catch {}
 });
 
 const cleanName = n => String(n || 'agnote').replace(/[\\/:*?"<>|]/g, '_').trim().slice(0, 120) || 'agnote';
