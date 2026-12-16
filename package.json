@@ -28,8 +28,9 @@
       "*.html",
       "*.css",
       "lang/**",
-      "agnote.png",
-      "agnote.ico",
+      "logo.png",
+      "logo-small.png",
+      "logo.ico",
       "package.json"
     ],
     "win": {
@@ -41,7 +42,7 @@
           ]
         }
       ],
-      "icon": "agnote.ico",
+      "icon": "logo.ico",
       "executableName": "agnote"
     },
     "electronFuses": {
@@ -58,8 +59,8 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "shortcutName": "agnote",
-      "installerIcon": "agnote.ico",
-      "uninstallerIcon": "agnote.ico",
+      "installerIcon": "logo.ico",
+      "uninstallerIcon": "logo.ico",
       "uninstallDisplayName": "agnote",
       "artifactName": "agnote-Setup-${version}.${ext}",
       "deleteAppDataOnUninstall": false,

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="agnote.png" alt="Logo agnote" width="128">
+<img src="logo.png" alt="Logo agnote" width="128">
 
 # agnote
 

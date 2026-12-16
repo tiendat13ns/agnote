@@ -69,7 +69,7 @@ const Profile = (() => {
         <div class="ob-drag"></div>
         <div class="ob-card">
           <section class="ob-step" data-s="0">
-            <img class="ob-logo" src="agnote.png" alt="" draggable="false">
+            <img class="ob-logo" src="logo.png" alt="" draggable="false">
             <h1>${_t('Chào mừng đến agnote')}</h1>
             <p class="ob-sub">${_t('Ghi chú, bảng vẽ và việc cần làm — gọn trong một chỗ, lưu ngay trên máy bạn.')}</p>
             <div class="ob-feats">${FEATS.map(([i, t, d]) => `<div><span class="ob-ic">${icon(i)}</span><b>${t}</b><small>${d}</small></div>`).join('')}</div>
