@@ -30,7 +30,7 @@ function createBoard(host, hooks) {
   const f1 = n => Math.round(n * 10) / 10;
   const clone = o => JSON.parse(JSON.stringify(o));
 
-  let style = { c: INK, pw: 1, hw: 1, lw: 1, fill: 'none', shape: 'rect', fs: 1, sticky: STICKY[0][0], ah: 'end', dash: false };
+  let style = { c: INK, pw: 1, hw: 1, lw: 1, fill: 'none', shape: 'rect', fs: 1, sticky: STICKY[0][0], ah: 'end', dash: false, fold: {} };
   try { style = { ...style, ...JSON.parse(localStorage.getItem('np_bstyle') || '{}') }; } catch {}
   const saveStyle = () => { try { localStorage.setItem('np_bstyle', JSON.stringify(style)); } catch {} };
 
@@ -44,11 +44,13 @@ function createBoard(host, hooks) {
     ['pen', 'pen', _t('Bút (P)')], ['hl', 'marker', _t('Bút dạ quang (M)')], ['eraser', 'eraser', _t('Tẩy nét vẽ (E)')], '|',
     ['shape', 'square', _t('Hình khối (R)')], ['line', 'arrow', _t('Mũi tên nối (L)')], ['sticky', 'sticky', _t('Giấy note (N)')], ['text', 'text', _t('Chữ (T)')], ['image', 'image', _t('Ảnh (I)')], '|',
     ['undo', 'undo', _t('Hoàn tác (Ctrl+Z)')], ['redo', 'redo', _t('Làm lại (Ctrl+Y)')]];
+  // Công cụ có bảng màu phía trên: đang chọn mà bấm lại nút đó thì ẩn / hiện bảng (nhớ riêng từng công cụ)
+  const FOLDS = ['pen', 'hl', 'shape', 'line', 'sticky', 'text'];
   host.classList.add('board');
   host.innerHTML = `<svg class="bd-svg"><defs><filter id="${SHADOW}" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity=".2"/></filter></defs><g class="bd-world"><g class="bd-items"></g><g class="bd-ui"></g></g></svg>
     <div class="bd-hint">${_t('Chọn công cụ ở thanh bên dưới để bắt đầu. Nhấp đúp vào chỗ trống để gõ chữ.')}<br>${_t('Giữ <b>Space</b> rồi kéo (hoặc lăn chuột) để di chuyển, <b>Ctrl + lăn chuột</b> để phóng to.')}</div>
     <div class="bd-insp" hidden></div>
-    <div class="bd-tools">${TOOLS.map(t => (t === '|' ? '<span class="sep"></span>' : `<button data-tool="${t[0]}" title="${t[2]}">${icon(t[1])}</button>`)).join('')}</div>
+    <div class="bd-tools">${TOOLS.map(t => (t === '|' ? '<span class="sep"></span>' : `<button data-tool="${t[0]}" title="${t[2]}${FOLDS.includes(t[0]) ? '\n' + _t('Bấm lại để ẩn hoặc hiện bảng màu') : ''}">${icon(t[1])}</button>`)).join('')}</div>
     <div class="bd-zoom"><button data-dots>${icon('dots')}</button><span class="sep"></span><button data-z="out" title="${_t('Thu nhỏ (Ctrl+-)')}">${icon('minus')}</button><button data-z="fit" class="bd-zv" title="${_t('Vừa màn hình (Ctrl+0)')}">100%</button><button data-z="in" title="${_t('Phóng to (Ctrl+=)')}">${icon('plus')}</button></div>`;
   const svg = host.querySelector('.bd-svg'), world = host.querySelector('.bd-world');
   const layer = host.querySelector('.bd-items'), ui = host.querySelector('.bd-ui');
@@ -516,14 +518,36 @@ function createBoard(host, hooks) {
     eraserPos = null;
     hoverTarget = null;
     toolsEl.querySelectorAll('[data-tool]').forEach(b => b.classList.toggle('on', b.dataset.tool === t));
+    paintFold();
     toolsEl.querySelector('[data-tool=shape]').innerHTML = icon(SHAPES.find(s => s[0] === style.shape)?.[1] || 'square');
     setCursor();
     drawUI();
     renderInsp();
   }
-  toolsEl.addEventListener('click', e => { const b = e.target.closest('[data-tool]'); if (b) setTool(b.dataset.tool); });
+  // Nút công cụ đang ẩn bảng màu có chấm nhỏ mang màu đang dùng, để vẫn biết mình vẽ màu gì
+  function paintFold() {
+    toolsEl.querySelectorAll('[data-tool]').forEach(b => {
+      const k = b.dataset.tool, f = !!style.fold?.[k];
+      b.classList.toggle('fold', f);
+      if (f) b.style.setProperty('--dot', k === 'sticky' ? style.sticky : style.c === INK ? 'var(--strong)' : style.c);
+    });
+  }
+  toolsEl.addEventListener('click', e => {
+    const b = e.target.closest('[data-tool]');
+    if (!b) return;
+    const t = b.dataset.tool;
+    if (t === tool && FOLDS.includes(t) && !sel.size && !editing) {
+      style.fold = { ...style.fold, [t]: !style.fold?.[t] };
+      saveStyle();
+      paintFold();
+      renderInsp();
+      return;
+    }
+    setTool(t);
+  });
   host.querySelector('[data-dots]').onclick = () => bdDots.set(!bdDots.on);
   bdDots.paint();
+  paintFold();
   host.querySelector('.bd-zoom').addEventListener('click', e => {
     const b = e.target.closest('[data-z]');
     if (!b) return;
@@ -548,7 +572,8 @@ function createBoard(host, hooks) {
       on.fill = on.kind = kinds.has('shape');
       on.arrow = kinds.has('line');
       on.font = kinds.has('text') || kinds.has('shape') || kinds.has('sticky');
-    } else if (ctx === 'pen' || ctx === 'hl') on.color = on.width = 1;
+    } else if (style.fold?.[ctx]) { /* người dùng đã ẩn bảng màu của công cụ này */ }
+    else if (ctx === 'pen' || ctx === 'hl') on.color = on.width = 1;
     else if (ctx === 'shape') on.kind = on.color = on.fill = on.width = 1;
     else if (ctx === 'line') on.color = on.width = on.arrow = 1;
     else if (ctx === 'sticky') on.sticky = 1;
@@ -621,6 +646,7 @@ function createBoard(host, hooks) {
       commit();
     }
     if (a === 'kind') toolsEl.querySelector('[data-tool=shape]').innerHTML = icon(SHAPES.find(s => s[0] === v)[1]);
+    paintFold();
     renderInsp();
   });
 
@@ -637,6 +663,7 @@ function createBoard(host, hooks) {
       setCursor('grabbing');
       return;
     }
+    host.classList.add('bd-busy');   // đang vẽ / kéo: bảng màu mờ đi cho khỏi che, nhấc bút lên thì hiện lại
     if (tool === 'select') {
       const h = handleAt(p);
       if (h === 'a' || h === 'b') { drag = { mode: 'lineEnd', it: selItems()[0], end: h }; return; }
@@ -765,6 +792,7 @@ function createBoard(host, hooks) {
     }
   });
   function endDrag(e) {
+    host.classList.remove('bd-busy');
     const d = drag;
     if (!d) return;
     drag = null;

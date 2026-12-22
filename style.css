@@ -379,6 +379,12 @@ body:has(#imgbox.drag){cursor:nwse-resize}
 .bd-insp button.on{background:var(--accs);color:var(--acc)}
 .bd-insp button.dz:hover{color:#e5484d}
 .bd-insp .sep{height:20px;margin:0 4px}
+/* Đang vẽ / kéo: bảng màu mờ đi (trễ một chút để bấm nhanh không bị chớp), nhấc bút lên hiện lại */
+.bd-insp{transition:opacity .25s ease}
+.bd-busy .bd-insp{opacity:0;pointer-events:none;transition:opacity .15s ease .12s}
+/* Công cụ đã ẩn bảng màu: chấm màu đang dùng ở góc nút */
+.bd-tools button{position:relative}
+.bd-tools button.fold::after{content:'';position:absolute;right:5px;bottom:5px;width:8px;height:8px;border-radius:50%;background:var(--dot);box-shadow:0 0 0 1.5px var(--page)}
 .bd-sw i{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
 .bd-sw.sq i{border-radius:5px}
 .bd-sw.on{background:none!important;box-shadow:inset 0 0 0 2px var(--acc)}

@@ -85,6 +85,7 @@ I18N_HELP.vi = [
 <h4>Chỉnh sửa</h4>
 <ul>
   <li>Chọn một thứ sẽ hiện thanh chỉnh ở trên: màu, nền, độ dày nét, kiểu mũi tên, nét đứt, cỡ chữ, đưa lên trước / ra sau, nhân bản, xóa.</li>
+  <li>Khi đang vẽ, bảng màu ở trên tự mờ đi cho khỏi che. Muốn ẩn hẳn thì bấm lại nút công cụ đang dùng (ví dụ nút bút), bấm lần nữa để hiện lại.</li>
   <li>Giữ <kbd>Shift</kbd> khi kéo góc để giữ đúng tỉ lệ.</li>
   <li>Phím mũi tên để dịch từng chút, giữ <kbd>Shift</kbd> để dịch nhanh.</li>
   <li><kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>V</kbd> sao chép, <kbd>Ctrl</kbd>+<kbd>D</kbd> nhân bản, <kbd>Delete</kbd> xóa, <kbd>Ctrl</kbd>+<kbd>A</kbd> chọn hết.</li>
