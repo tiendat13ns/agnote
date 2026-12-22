@@ -15,6 +15,20 @@ const bdDots = {
     document.querySelectorAll('[data-dots]').forEach(b => { b.classList.toggle('on', this.on); b.setAttribute('aria-pressed', this.on); b.title = this.on ? _t('Ẩn chấm nền') : _t('Hiện chấm nền'); });
   }
 };
+// Bản đồ nhỏ ở góc bảng vẽ: lựa chọn chung cho mọi bảng, nhớ cho lần sau
+const bdMap = {
+  on: localStorage.getItem('np_bmap') !== '0',
+  set(v) {
+    this.on = v;
+    try { localStorage.setItem('np_bmap', v ? '1' : '0'); } catch {}
+    this.paint();
+  },
+  boards: new Set(),
+  paint() {
+    document.querySelectorAll('[data-map]').forEach(b => { b.classList.toggle('on', this.on); b.setAttribute('aria-pressed', this.on); b.title = this.on ? _t('Ẩn bản đồ nhỏ') : _t('Hiện bản đồ nhỏ'); });
+    this.boards.forEach(f => f());
+  }
+};
 function createBoard(host, hooks) {
   const SHADOW = 'bdShadow' + ++bdCount;   // mỗi bảng một id, bảng đang ẩn không làm mất bóng của bảng kia
   const NS = 'http://www.w3.org/2000/svg';
@@ -51,13 +65,14 @@ function createBoard(host, hooks) {
     <div class="bd-hint">${_t('Chọn công cụ ở thanh bên dưới để bắt đầu. Nhấp đúp vào chỗ trống để gõ chữ.')}<br>${_t('Giữ <b>Space</b> rồi kéo (hoặc lăn chuột) để di chuyển, <b>Ctrl + lăn chuột</b> để phóng to.')}</div>
     <div class="bd-insp" hidden></div>
     <div class="bd-tools">${TOOLS.map(t => (t === '|' ? '<span class="sep"></span>' : `<button data-tool="${t[0]}" title="${t[2]}${FOLDS.includes(t[0]) ? '\n' + _t('Bấm lại để ẩn hoặc hiện bảng màu') : ''}">${icon(t[1])}</button>`)).join('')}</div>
-    <div class="bd-zoom"><button data-dots>${icon('dots')}</button><span class="sep"></span><button data-z="out" title="${_t('Thu nhỏ (Ctrl+-)')}">${icon('minus')}</button><button data-z="fit" class="bd-zv" title="${_t('Vừa màn hình (Ctrl+0)')}">100%</button><button data-z="in" title="${_t('Phóng to (Ctrl+=)')}">${icon('plus')}</button></div>`;
+    <div class="bd-map" hidden title="${_t('Bấm hoặc kéo để đi tới chỗ đó')}"><canvas></canvas></div>
+    <div class="bd-zoom"><button data-map>${icon('map')}</button><button data-dots>${icon('dots')}</button><span class="sep"></span><button data-z="out" title="${_t('Thu nhỏ (Ctrl+-)')}">${icon('minus')}</button><button data-z="fit" class="bd-zv" title="${_t('Vừa màn hình (Ctrl+0)')}">100%</button><button data-z="in" title="${_t('Phóng to (Ctrl+=)')}">${icon('plus')}</button></div>`;
   const svg = host.querySelector('.bd-svg'), world = host.querySelector('.bd-world');
   const layer = host.querySelector('.bd-items'), ui = host.querySelector('.bd-ui');
   const insp = host.querySelector('.bd-insp'), toolsEl = host.querySelector('.bd-tools'), zv = host.querySelector('.bd-zv'), hint = host.querySelector('.bd-hint');
 
   // Khung hẹp: thanh công cụ gọn lại, ô phóng to lên trên để không đè nhau
-  new ResizeObserver(([e]) => { const w = e.contentRect.width; if (w) { host.classList.toggle('narrow', w < 960); host.classList.toggle('tiny', w < 500); } }).observe(host);
+  new ResizeObserver(([e]) => { const w = e.contentRect.width; if (w) { host.classList.toggle('narrow', w < 960); host.classList.toggle('tiny', w < 500); paintMap(); } }).observe(host);
 
   // ---------- Hình học ----------
   const byId = id => items.find(i => i.id === id);
@@ -288,6 +303,7 @@ function createBoard(host, hooks) {
   function applyView() {
     world.setAttribute('transform', `translate(${view.x} ${view.y}) scale(${view.z})`);
     world.style.setProperty('--mw', 1 / view.z + 'px');
+    paintMap();
     const g = 24 * view.z;
     host.style.backgroundSize = `${g}px ${g}px`;
     host.style.backgroundPosition = `${view.x}px ${view.y}px`;
@@ -342,6 +358,7 @@ function createBoard(host, hooks) {
     hist = hist.slice(0, hi + 1);
     hist.push(s);
     bCache = null;
+    mapThumb = null;
     if (hist.length > 150) hist.shift();
     hi = hist.length - 1;
     hint.hidden = items.length > 0;
@@ -351,6 +368,7 @@ function createBoard(host, hooks) {
     hi = i;
     items = JSON.parse(hist[hi]);
     bCache = null;
+    mapThumb = null;
     for (const id of [...sel]) if (!byId(id)) sel.delete(id);
     renderAll();
     renderInsp();
@@ -567,6 +585,88 @@ function createBoard(host, hooks) {
   });
   host.querySelector('[data-dots]').onclick = () => bdDots.set(!bdDots.on);
   bdDots.paint();
+  host.querySelector('[data-map]').onclick = () => bdMap.set(!bdMap.on);
+
+  // ---------- Bản đồ nhỏ ----------
+  // Ảnh thu nhỏ cả bảng vẽ bằng canvas (lưu tạm, chỉ vẽ lại khi bảng đổi); khung màu nhấn là phần đang xem.
+  // Chỉ hiện khi bảng to hơn màn hình. Bấm / kéo trên bản đồ để đi tới chỗ đó
+  const mapEl = host.querySelector('.bd-map'), mapCv = mapEl.querySelector('canvas');
+  let mapThumb = null, mapRaf = 0, mapGeo = null;
+  function paintMap() { if (!mapRaf) mapRaf = requestAnimationFrame(() => { mapRaf = 0; drawMap(); }); }
+  bdMap.boards.add(paintMap);
+  bdMap.paint();
+  function drawMap() {
+    const r = svg.getBoundingClientRect();
+    let show = bdMap.on && items.length > 0 && r.width > 0 && !host.classList.contains('tiny');
+    const B = show ? boundsC() : null;
+    if (show) { const x = B.x * view.z + view.x, y = B.y * view.z + view.y; show = x < -2 || y < -2 || x + B.w * view.z > r.width + 2 || y + B.h * view.z > r.height + 2; }
+    mapEl.hidden = !show;
+    if (!show) return;
+    const cs = getComputedStyle(host), ink = cs.getPropertyValue('--strong').trim() || '#222', acc = cs.getPropertyValue('--acc').trim() || '#555';
+    const pad = Math.max(B.w, B.h) * 0.06, W0 = { x: B.x - pad, y: B.y - pad, w: B.w + 2 * pad, h: B.h + 2 * pad };
+    const MW = 190, MH = Math.round(Math.min(150, Math.max(70, MW * W0.h / W0.w))), dpr = devicePixelRatio || 1;
+    const s = Math.min(MW / W0.w, MH / W0.h), ox = (MW - W0.w * s) / 2 - W0.x * s, oy = (MH - W0.h * s) / 2 - W0.y * s;
+    mapGeo = { s, ox, oy };
+    const key = [MW, MH, dpr, ink].join();
+    if (!mapThumb || mapThumb.key !== key) mapThumb = { key, cv: thumb(MW, MH, dpr, s, ox, oy, ink) };
+    mapCv.width = MW * dpr; mapCv.height = MH * dpr;
+    mapCv.style.width = MW + 'px'; mapCv.style.height = MH + 'px';
+    const g = mapCv.getContext('2d');
+    g.drawImage(mapThumb.cv, 0, 0);
+    g.scale(dpr, dpr);
+    const vx = -view.x / view.z * s + ox, vy = -view.y / view.z * s + oy, vw = r.width / view.z * s, vh = r.height / view.z * s;
+    g.fillStyle = acc; g.globalAlpha = 0.12; g.fillRect(vx, vy, vw, vh);
+    g.globalAlpha = 1; g.strokeStyle = acc; g.lineWidth = 1.5; g.strokeRect(vx + 0.75, vy + 0.75, Math.max(2, vw - 1.5), Math.max(2, vh - 1.5));
+  }
+  function thumb(MW, MH, dpr, s, ox, oy, ink) {
+    const cv = document.createElement('canvas');
+    cv.width = MW * dpr; cv.height = MH * dpr;
+    const g = cv.getContext('2d');
+    g.scale(dpr, dpr);
+    g.lineCap = g.lineJoin = 'round';
+    const X = x => x * s + ox, Y = y => y * s + oy, C = c => (c === INK ? ink : c);
+    for (const it of items) {
+      g.globalAlpha = 1;
+      if (it.t === 'stroke') {
+        const p = it.pts, step = Math.max(1, Math.floor(p.length / 60));
+        g.strokeStyle = C(it.c); g.globalAlpha = it.hl ? 0.38 : 1; g.lineWidth = Math.max(0.8, it.w * s);
+        g.beginPath(); g.moveTo(X(p[0][0]), Y(p[0][1]));
+        for (let i = step; i < p.length; i += step) g.lineTo(X(p[i][0]), Y(p[i][1]));
+        g.lineTo(X(p[p.length - 1][0]), Y(p[p.length - 1][1]));
+        g.stroke();
+      } else if (it.t === 'line') {
+        const [A, B] = ends(it);
+        g.strokeStyle = C(it.c); g.lineWidth = Math.max(0.8, it.w * s);
+        g.beginPath(); g.moveTo(X(A.x), Y(A.y)); g.lineTo(X(B.x), Y(B.y)); g.stroke();
+      } else {
+        const b = box(it), x = X(b.x), y = Y(b.y), w = Math.max(1, b.w * s), h = Math.max(1, b.h * s);
+        if (it.t === 'sticky') { g.fillStyle = it.color; g.fillRect(x, y, w, h); }
+        else if (it.t === 'shape') { g.fillStyle = g.strokeStyle = C(it.c); if (it.fill !== 'none') { g.globalAlpha = it.fill === 'tint' ? 0.2 : 1; g.fillRect(x, y, w, h); g.globalAlpha = 1; } g.lineWidth = Math.max(0.8, it.sw * s); g.strokeRect(x, y, w, h); }
+        else if (it.t === 'image') { g.fillStyle = ink; g.globalAlpha = 0.25; g.fillRect(x, y, w, h); }
+        else { g.fillStyle = C(it.c); g.globalAlpha = 0.45; g.fillRect(x, y + h * 0.3, w, Math.max(1, h * 0.4)); }
+      }
+    }
+    return cv;
+  }
+  function mapGo(e) {
+    if (!mapGeo) return;
+    const m = mapCv.getBoundingClientRect(), r = svg.getBoundingClientRect();
+    const wx = (e.clientX - m.left - mapGeo.ox) / mapGeo.s, wy = (e.clientY - m.top - mapGeo.oy) / mapGeo.s;
+    view.x = r.width / 2 - wx * view.z; view.y = r.height / 2 - wy * view.z;
+    applyView();
+  }
+  let mapDrag = false;
+  mapEl.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    e.preventDefault(); e.stopPropagation();
+    try { mapEl.setPointerCapture(e.pointerId); } catch {}
+    mapDrag = true; mapEl.classList.add('drag'); mapGo(e);
+  });
+  mapEl.addEventListener('pointermove', e => { if (mapDrag) mapGo(e); });
+  const mapUp = () => { if (!mapDrag) return; mapDrag = false; mapEl.classList.remove('drag'); viewChanged(); };
+  mapEl.addEventListener('pointerup', mapUp);
+  mapEl.addEventListener('pointercancel', mapUp);
+  mapEl.addEventListener('wheel', e => e.stopPropagation());
   paintFold();
   host.querySelector('.bd-zoom').addEventListener('click', e => {
     const b = e.target.closest('[data-z]');
@@ -1051,6 +1151,7 @@ function createBoard(host, hooks) {
       if (editing) { editing = null; }
       items = Array.isArray(d.items) ? d.items : [];
       bCache = null;
+      mapThumb = null;
       assets = d.assets || {};
       sel = new Set();
       drag = null;
