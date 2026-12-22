@@ -131,6 +131,9 @@ function createBoard(host, hooks) {
   const selItems = () => items.filter(i => sel.has(i.id));
   const selBox = () => union(selItems().map(box));
   const bounds = () => union(items.map(box)) || { x: 0, y: 0, w: 400, h: 300 };
+  // Khung bao toàn bảng, lưu tạm cho lúc lăn chuột phóng to / thu nhỏ (tính lại sau mỗi thay đổi)
+  let bCache = null;
+  const boundsC = () => bCache || (bCache = bounds());
   function simplify(pts, eps) {
     if (pts.length < 3) return pts;
     const keep = new Uint8Array(pts.length);
@@ -177,14 +180,16 @@ function createBoard(host, hooks) {
     if (it.t === 'sticky') return `<div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:100%;height:100%;padding:14px 16px;overflow:hidden">${tx}</div>`;
     return tx;
   }
+  // Độ dày nét khi hiện trên màn hình: không mảnh hơn 1px dù thu nhỏ tới đâu (--mw đặt theo mức zoom). File xuất ra giữ đúng độ dày thật
+  const swOf = (w, exp) => (exp ? w : `max(${w}px,var(--mw,0px))`);
   function svgOf(it, exp) {
     if (it.t === 'stroke') {
-      return `<path d="${pathD(it.pts)}" style="fill:none;stroke:${col(it.c, exp)};stroke-width:${it.w};stroke-linecap:round;stroke-linejoin:round${it.hl ? ';stroke-opacity:.38' : ''}"/>`;
+      return `<path d="${pathD(it.pts)}" style="fill:none;stroke:${col(it.c, exp)};stroke-width:${swOf(it.w, exp)};stroke-linecap:round;stroke-linejoin:round${it.hl ? ';stroke-opacity:.38' : ''}"/>`;
     }
     if (it.t === 'line') {
       const [A, B] = ends(it), c = col(it.c, exp);
-      let s = `<line x1="${f1(A.x)}" y1="${f1(A.y)}" x2="${f1(B.x)}" y2="${f1(B.y)}" style="stroke:${c};stroke-width:${it.w};stroke-linecap:round${it.dash ? `;stroke-dasharray:${it.w * 3} ${it.w * 2.5}` : ''}"/>`;
-      const head = pts => `<polygon points="${pts.map(p => p.map(f1).join(',')).join(' ')}" style="fill:${c};stroke:${c};stroke-width:${it.w};stroke-linejoin:round"/>`;
+      let s = `<line x1="${f1(A.x)}" y1="${f1(A.y)}" x2="${f1(B.x)}" y2="${f1(B.y)}" style="stroke:${c};stroke-width:${swOf(it.w, exp)};stroke-linecap:round${it.dash ? `;stroke-dasharray:${it.w * 3} ${it.w * 2.5}` : ''}"/>`;
+      const head = pts => `<polygon points="${pts.map(p => p.map(f1).join(',')).join(' ')}" style="fill:${c};stroke:${c};stroke-width:${swOf(it.w, exp)};stroke-linejoin:round"/>`;
       if (it.ah === 'end' || it.ah === 'both') s += head(headPts(B, A, it.w));
       if (it.ah === 'both') s += head(headPts(A, B, it.w));
       return s;
@@ -192,7 +197,7 @@ function createBoard(host, hooks) {
     const { x, y, w, h } = it;
     if (it.t === 'shape') {
       const c = col(it.c, exp);
-      const st = `style="fill:${it.fill === 'none' ? 'none' : c};${it.fill === 'tint' ? 'fill-opacity:.16;' : ''}stroke:${c};stroke-width:${it.sw};stroke-linejoin:round"`;
+      const st = `style="fill:${it.fill === 'none' ? 'none' : c};${it.fill === 'tint' ? 'fill-opacity:.16;' : ''}stroke:${c};stroke-width:${swOf(it.sw, exp)};stroke-linejoin:round"`;
       const pts = shapePoints(it);
       const sh = it.k === 'ellipse' ? `<ellipse cx="${x + w / 2}" cy="${y + h / 2}" rx="${w / 2}" ry="${h / 2}" ${st}/>`
         : pts ? `<polygon points="${pts.map(p => p.map(f1).join(',')).join(' ')}" ${st}/>`
@@ -282,11 +287,13 @@ function createBoard(host, hooks) {
   // ---------- Khung nhìn ----------
   function applyView() {
     world.setAttribute('transform', `translate(${view.x} ${view.y}) scale(${view.z})`);
+    world.style.setProperty('--mw', 1 / view.z + 'px');
     const g = 24 * view.z;
     host.style.backgroundSize = `${g}px ${g}px`;
     host.style.backgroundPosition = `${view.x}px ${view.y}px`;
     host.classList.toggle('nodots', view.z < 0.45);
-    zv.textContent = Math.round(view.z * 100) + '%';
+    const pc = view.z * 100;
+    zv.textContent = (pc < 9.95 ? +pc.toFixed(pc < 1 ? 2 : 1) : Math.round(pc)) + '%';
     drawUI();
     if (editing) placeEditCaret();
   }
@@ -295,7 +302,7 @@ function createBoard(host, hooks) {
   const local = e => { const r = svg.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
   const toWorld = e => { const l = local(e); return { x: (l.x - view.x) / view.z, y: (l.y - view.y) / view.z }; };
   function zoomAt(f, cx, cy) {
-    const z = clamp(view.z * f, 0.1, 8), k = z / view.z;
+    const z = clamp(view.z * f, minZoom(), 8), k = z / view.z;
     view.x = cx - (cx - view.x) * k;
     view.y = cy - (cy - view.y) * k;
     view.z = z;
@@ -306,11 +313,22 @@ function createBoard(host, hooks) {
   const viewCenter = () => { const c = center(); return { x: (c.x - view.x) / view.z, y: (c.y - view.y) / view.z }; };
   let peek = null;   // { was: góc nhìn trước khi thu nhỏ, now: góc nhìn đã thu nhỏ }
   const peeking = () => !!peek && ['x', 'y', 'z'].every(k => view[k] === peek.now[k]);
+  // Mức zoom vừa đủ thấy cả bảng. Thu nhỏ không có mức tối thiểu cố định: luôn thu được tới khi thấy hết
+  // (thêm khoảng trống quanh), bảng rộng bao nhiêu cũng vậy
+  function fitZoom(b, r) { const pad = Math.min(80, r.width * 0.1, r.height * 0.1); return Math.max(1e-4, Math.min((r.width - 2 * pad) / b.w, (r.height - 2 * pad) / b.h)); }
+  function minZoom() {
+    if (!items.length) return 0.1;
+    const r = svg.getBoundingClientRect();
+    return r.width ? Math.min(0.1, fitZoom(boundsC(), r) * 0.5) : 0.1;
+  }
+  // Vẽ lúc đang thu nhỏ / phóng to: nét, chữ, giấy note to theo mức zoom để trên màn hình trông như vẽ ở 100%
+  const zsc = () => (Math.abs(view.z - 1) < 0.02 ? 1 : +(1 / view.z).toPrecision(3));
+  const scOf = it => it.sc || 1;
   function fit(quiet) {
     const r = svg.getBoundingClientRect();
     if (!items.length) { view = { x: r.width / 2, y: r.height / 2, z: 1 }; applyView(); return; }
-    const b = bounds(), pad = 80;
-    const z = clamp(Math.min((r.width - 2 * pad) / b.w, (r.height - 2 * pad) / b.h), 0.1, 1.5);
+    const b = bounds();
+    const z = Math.min(fitZoom(b, r), 1.5);
     view = { z, x: r.width / 2 - (b.x + b.w / 2) * z, y: r.height / 2 - (b.y + b.h / 2) * z };
     applyView();
     if (quiet !== true) viewChanged();
@@ -323,6 +341,7 @@ function createBoard(host, hooks) {
     if (hist[hi] === s) return;
     hist = hist.slice(0, hi + 1);
     hist.push(s);
+    bCache = null;
     if (hist.length > 150) hist.shift();
     hi = hist.length - 1;
     hint.hidden = items.length > 0;
@@ -331,6 +350,7 @@ function createBoard(host, hooks) {
   function restore(i) {
     hi = i;
     items = JSON.parse(hist[hi]);
+    bCache = null;
     for (const id of [...sel]) if (!byId(id)) sel.delete(id);
     renderAll();
     renderInsp();
@@ -590,10 +610,10 @@ function createBoard(host, hooks) {
     const wi = (() => {
       const it = first(['stroke', 'line', 'shape']);
       if (!it) return ctx === 'pen' ? style.pw : ctx === 'hl' ? style.hw : style.lw;
-      const arr = it.t === 'stroke' ? (it.hl ? HL_W : PEN_W) : LINE_W, v = it.t === 'shape' ? it.sw : it.w;
+      const arr = it.t === 'stroke' ? (it.hl ? HL_W : PEN_W) : LINE_W, v = (it.t === 'shape' ? it.sw : it.w) / scOf(it);
       return arr.reduce((bi, x, i) => (Math.abs(x - v) < Math.abs(arr[bi] - v) ? i : bi), 0);
     })();
-    const fi = (() => { const it = first(['text', 'shape', 'sticky']); if (!it) return style.fs; return FS.reduce((bi, x, i) => (Math.abs(x - it.fs) < Math.abs(FS[bi] - it.fs) ? i : bi), 0); })();
+    const fi = (() => { const it = first(['text', 'shape', 'sticky']); if (!it) return style.fs; const f = it.fs / scOf(it); return FS.reduce((bi, x, i) => (Math.abs(x - f) < Math.abs(FS[bi] - f) ? i : bi), 0); })();
     const groups = [];
     if (on.kind) groups.push(SHAPES.map(([k, ic, t]) => `<button data-a="kind" data-v="${k}" class="${cur.kind === k ? 'on' : ''}" title="${t}">${icon(ic)}</button>`).join(''));
     if (on.color) groups.push(COLORS.map(([c, t]) => `<button data-a="color" data-v="${c}" class="bd-sw${cur.c === c ? ' on' : ''}" title="${t}"><i style="background:${c === INK ? 'var(--strong)' : c}"></i></button>`).join(''));
@@ -633,11 +653,11 @@ function createBoard(host, hooks) {
         if (a === 'kind' && it.t === 'shape') it.k = v;
         if (a === 'arrow' && it.t === 'line') it.ah = v;
         if (a === 'dash' && it.t === 'line') it.dash = style.dash || undefined;
-        if (a === 'font' && ['text', 'shape', 'sticky'].includes(it.t)) it.fs = FS[+v];
+        if (a === 'font' && ['text', 'shape', 'sticky'].includes(it.t)) it.fs = FS[+v] * scOf(it);
         if (a === 'width') {
-          if (it.t === 'stroke') it.w = (it.hl ? HL_W : PEN_W)[+v];
-          if (it.t === 'line') it.w = LINE_W[+v];
-          if (it.t === 'shape') it.sw = LINE_W[+v];
+          if (it.t === 'stroke') it.w = (it.hl ? HL_W : PEN_W)[+v] * scOf(it);
+          if (it.t === 'line') it.w = LINE_W[+v] * scOf(it);
+          if (it.t === 'shape') it.sw = LINE_W[+v] * scOf(it);
         }
       }
       const wasEditing = editing;
@@ -682,7 +702,8 @@ function createBoard(host, hooks) {
       return;
     }
     if (tool === 'pen' || tool === 'hl') {
-      const it = { id: bid(), t: 'stroke', pts: [[p.x, p.y]], c: style.c, w: tool === 'hl' ? HL_W[style.hw] : PEN_W[style.pw] };
+      const sc = zsc(), it = { id: bid(), t: 'stroke', pts: [[p.x, p.y]], c: style.c, w: (tool === 'hl' ? HL_W[style.hw] : PEN_W[style.pw]) * sc };
+      if (sc !== 1) it.sc = sc;
       if (tool === 'hl') it.hl = true;
       items.push(it);
       draw(it);
@@ -692,7 +713,8 @@ function createBoard(host, hooks) {
     }
     if (tool === 'eraser') { drag = { mode: 'erase', removed: false }; eraseAt(p); return; }
     if (tool === 'shape') {
-      const it = { id: bid(), t: 'shape', k: style.shape, x: p.x, y: p.y, w: 0, h: 0, c: style.c, fill: style.fill, sw: LINE_W[style.lw], fs: FS[style.fs], text: '' };
+      const sc = zsc(), it = { id: bid(), t: 'shape', k: style.shape, x: p.x, y: p.y, w: 0, h: 0, c: style.c, fill: style.fill, sw: LINE_W[style.lw] * sc, fs: FS[style.fs] * sc, text: '' };
+      if (sc !== 1) it.sc = sc;
       items.push(it);
       hint.hidden = true;
       drag = { mode: 'shape', it, p0: p };
@@ -700,7 +722,8 @@ function createBoard(host, hooks) {
     }
     if (tool === 'line') {
       const tgt = hitTest(p, canAttach);
-      const it = { id: bid(), t: 'line', a: tgt ? { id: tgt.id } : { x: p.x, y: p.y }, b: { x: p.x, y: p.y }, c: style.c, w: LINE_W[style.lw], ah: style.ah };
+      const sc = zsc(), it = { id: bid(), t: 'line', a: tgt ? { id: tgt.id } : { x: p.x, y: p.y }, b: { x: p.x, y: p.y }, c: style.c, w: LINE_W[style.lw] * sc, ah: style.ah };
+      if (sc !== 1) it.sc = sc;
       if (style.dash) it.dash = true;
       items.push(it);
       hint.hidden = true;
@@ -708,8 +731,9 @@ function createBoard(host, hooks) {
       return;
     }
     if (tool === 'sticky') {
-      const s = 220;
-      const it = { id: bid(), t: 'sticky', x: p.x - s / 2, y: p.y - s / 2, w: s, h: s, color: style.sticky, fs: FS[1] + 2, text: '' };
+      const sc = zsc(), s = 220 * sc;
+      const it = { id: bid(), t: 'sticky', x: p.x - s / 2, y: p.y - s / 2, w: s, h: s, color: style.sticky, fs: (FS[1] + 2) * sc, text: '' };
+      if (sc !== 1) it.sc = sc;
       items.push(it);
       draw(it);
       setTool('select');
@@ -723,8 +747,9 @@ function createBoard(host, hooks) {
   function newText(p) {
     const hit = hitTest(p, i => ['text', 'shape', 'sticky'].includes(i.t));
     if (hit) { setTool('select'); startEdit(hit.id); return; }
-    const fs = FS[style.fs] + 2;
-    const it = { id: bid(), t: 'text', x: p.x, y: p.y - fs * 0.65, w: 320, h: fs * 1.3, c: style.c, fs, text: '' };
+    const sc = zsc(), fs = (FS[style.fs] + 2) * sc;
+    const it = { id: bid(), t: 'text', x: p.x, y: p.y - fs * 0.65, w: 320 * sc, h: fs * 1.3, c: style.c, fs, text: '' };
+    if (sc !== 1) it.sc = sc;
     items.push(it);
     draw(it);
     hint.hidden = true;
@@ -805,7 +830,7 @@ function createBoard(host, hooks) {
     else if (d.mode === 'erase') { if (d.removed) commit(); }
     else if (d.mode === 'shape') {
       const it = d.it;
-      if (it.w * view.z < 6 && it.h * view.z < 6) { const W = 160, H = it.k === 'ellipse' || it.k === 'diamond' ? 120 : 110; Object.assign(it, { x: d.p0.x - W / 2, y: d.p0.y - H / 2, w: W, h: H }); }
+      if (it.w * view.z < 6 && it.h * view.z < 6) { const W = 160 * scOf(it), H = (it.k === 'ellipse' || it.k === 'diamond' ? 120 : 110) * scOf(it); Object.assign(it, { x: d.p0.x - W / 2, y: d.p0.y - H / 2, w: W, h: H }); }
       draw(it);
       setTool('select');
       sel = new Set([it.id]);
@@ -896,8 +921,9 @@ function createBoard(host, hooks) {
     const txt = e.clipboardData.getData('text/plain');
     if (txt.trim()) {
       e.preventDefault();
-      const c = viewCenter(), fs = FS[style.fs] + 2;
-      const it = { id: bid(), t: 'text', x: c.x - 160, y: c.y, w: 320, h: fs * 1.3, c: style.c, fs, text: txt.trim() };
+      const c = viewCenter(), sc = zsc(), fs = (FS[style.fs] + 2) * sc;
+      const it = { id: bid(), t: 'text', x: c.x - 160 * sc, y: c.y, w: 320 * sc, h: fs * 1.3, c: style.c, fs, text: txt.trim() };
+      if (sc !== 1) it.sc = sc;
       items.push(it);
       draw(it);
       sel = new Set([it.id]);
@@ -1024,6 +1050,7 @@ function createBoard(host, hooks) {
       try { d = JSON.parse(content || '{}'); } catch {}
       if (editing) { editing = null; }
       items = Array.isArray(d.items) ? d.items : [];
+      bCache = null;
       assets = d.assets || {};
       sel = new Set();
       drag = null;

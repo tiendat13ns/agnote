@@ -194,6 +194,7 @@ I18N_HELP.en = [
 <ul>
   <li>Hold <kbd>Space</kbd> and drag, drag with the middle mouse button, or scroll to move the board.</li>
   <li><kbd>Ctrl</kbd> + scroll to zoom. <kbd>Ctrl</kbd>+<kbd>0</kbd> fits everything, <kbd>Ctrl</kbd>+<kbd>1</kbd> goes back to 100%.</li>
+  <li>However big a board gets, you can always zoom out far enough to see all of it. Anything you draw, write or stick on while zoomed out is sized to match, so it looks the same as at 100%.</li>
   <li>The dots button next to the zoom controls hides or shows the background dots.</li>
 </ul>
 <h4>Exporting a board</h4>

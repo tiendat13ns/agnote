@@ -194,6 +194,7 @@ I18N_HELP.es = [
 <ul>
   <li>Mantén <kbd>Espacio</kbd> y arrastra, arrastra con el botón central o usa la rueda para mover la pizarra.</li>
   <li><kbd>Ctrl</kbd> + rueda para acercar o alejar. <kbd>Ctrl</kbd>+<kbd>0</kbd> muestra todo, <kbd>Ctrl</kbd>+<kbd>1</kbd> vuelve al 100%.</li>
+  <li>Por grande que sea la pizarra, siempre puedes alejarte hasta verla entera. Lo que dibujes, escribas o pegues con la vista alejada se ajusta de tamaño y se ve igual que al 100%.</li>
   <li>El botón de puntos, junto a los controles de zoom, oculta o muestra los puntos del fondo.</li>
 </ul>
 <h4>Exportar una pizarra</h4>

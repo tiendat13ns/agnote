@@ -95,6 +95,7 @@ I18N_HELP.vi = [
 <ul>
   <li>Giữ <kbd>Space</kbd> rồi kéo, kéo bằng chuột giữa, hoặc lăn chuột để di chuyển bảng.</li>
   <li><kbd>Ctrl</kbd> + lăn chuột để phóng to, thu nhỏ. <kbd>Ctrl</kbd>+<kbd>0</kbd> xem toàn bộ, <kbd>Ctrl</kbd>+<kbd>1</kbd> về 100%.</li>
+  <li>Bảng rộng bao nhiêu cũng thu nhỏ được tới khi thấy hết. Vẽ, viết chữ hay dán giấy note lúc đang thu nhỏ thì nét và cỡ tự to theo, trông như khi vẽ ở 100%.</li>
   <li>Nút chấm cạnh cụm phóng to để ẩn hoặc hiện chấm nền.</li>
 </ul>
 <h4>Xuất bảng vẽ</h4>
