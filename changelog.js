@@ -3,6 +3,13 @@
 // Viết cho người dùng đọc: mỗi dòng một thay đổi họ thấy được, không ghi chuyện trong mã nguồn.
 const CHANGELOG = [
   {
+    v: '1.2.3', date: '2026-12-22',
+    vi: ['<b>Bảng vẽ:</b> bảng màu phía trên tự mờ đi khi bạn vẽ cho khỏi che hình, nhấc bút lên là hiện lại.', 'Muốn ẩn hẳn bảng màu thì bấm lại nút công cụ đang dùng (ví dụ nút bút), bấm lần nữa để hiện lại. Khi ẩn, nút có chấm nhỏ mang màu đang vẽ.'],
+    en: ['<b>Boards:</b> the color bar at the top fades out while you draw so it doesn’t cover your drawing, and comes back when you lift the pen.', 'To hide the color bar completely, click the tool you are using again (for example the pen); click once more to bring it back. While it is hidden, a small dot on the button shows your current color.'],
+    es: ['<b>Pizarras:</b> la barra de colores de arriba se desvanece mientras dibujas para no tapar el dibujo, y vuelve al levantar el lápiz.', 'Para ocultarla del todo, vuelve a hacer clic en la herramienta que usas (por ejemplo, el lápiz); otro clic la vuelve a mostrar. Mientras está oculta, un punto en el botón muestra el color actual.'],
+    ja: ['<b>ボード:</b> 描いている間は上のカラーバーが薄くなり、絵を隠しません。ペンを離すと元に戻ります。', 'カラーバーを完全に隠すには、使っているツール（ペンなど）をもう一度クリックします。もう一度クリックすると表示されます。隠している間は、ボタンの小さな点で今の色がわかります。']
+  },
+  {
     v: '1.2.2', date: '2026-12-16',
     vi: ['<b>Logo mới:</b> tờ note trắng trên nền đen, gọn và rõ hơn ở cỡ nhỏ.', '<b>Màu Đen trắng:</b> tông màu mới hợp với logo, chọn ở mục Màu nhấn trong Cài đặt. Đây là màu mặc định cho người mới; màu bạn đang dùng giữ nguyên.', 'Màn hình chào đổi sang tông xám sáng.'],
     en: ['<b>New logo:</b> a white note on a dark background, cleaner and easier to read at small sizes.', '<b>Black and white:</b> a new color to match the logo. Pick it under Accent color in Settings. It is the default for new users; your current color stays as it is.', 'The welcome screen now has a light gray look.'],
