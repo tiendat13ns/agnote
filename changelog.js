@@ -3,6 +3,13 @@
 // Viết cho người dùng đọc: mỗi dòng một thay đổi họ thấy được, không ghi chuyện trong mã nguồn.
 const CHANGELOG = [
   {
+    v: '1.2.4', date: '2026-12-22',
+    vi: ['<b>Bảng vẽ to bao nhiêu cũng xem hết được:</b> thu nhỏ tới khi thấy cả bảng, không còn bị chặn ở 10%. Vẽ, viết hay dán giấy note lúc đang thu nhỏ thì nét và cỡ tự to theo, trông như khi vẽ ở 100%.', '<b>Bản đồ nhỏ:</b> khi bảng vẽ to hơn màn hình, góc dưới bên phải hiện bản đồ cả bảng. Bấm hoặc kéo trên đó để đi tới chỗ muốn xem.', '<b>Sắp xếp việc cần làm:</b> kéo việc lên hoặc xuống để đổi thứ tự, có vạch màu báo chỗ thả.'],
+    en: ['<b>See all of a board, however big:</b> zoom out until the whole board fits, with no more 10% limit. Anything you draw, write or stick on while zoomed out is sized to match, so it looks the same as at 100%.', '<b>Minimap:</b> when a board is bigger than the screen, a map of the whole board appears in the bottom-right corner. Click or drag on it to go where you want.', '<b>Reorder to-dos:</b> drag a task up or down to change the order; a colored line shows where it will land.'],
+    es: ['<b>Ve toda la pizarra, por grande que sea:</b> aléjate hasta que quepa entera, sin el límite del 10%. Lo que dibujes, escribas o pegues con la vista alejada se ajusta de tamaño y se ve igual que al 100%.', '<b>Minimapa:</b> cuando la pizarra es más grande que la pantalla, aparece un mapa de toda la pizarra en la esquina inferior derecha. Haz clic o arrastra en él para ir donde quieras.', '<b>Ordena tus tareas:</b> arrastra una tarea hacia arriba o abajo para cambiar el orden; una línea de color indica dónde quedará.'],
+    ja: ['<b>どんなに大きなボードも全体を表示:</b> 10% の制限がなくなり、ボード全体が収まるまで縮小できます。縮小中に描いた線や文字、付箋はそれに合わせた大きさになり、100% で描いたときと同じように見えます。', '<b>ミニマップ:</b> ボードが画面より大きいと、右下にボード全体のマップが表示されます。クリックかドラッグで見たい場所へ移動できます。', '<b>タスクの並べ替え:</b> タスクを上下にドラッグして順番を変えられます。色の線が入る位置を示します。']
+  },
+  {
     v: '1.2.3', date: '2026-12-22',
     vi: ['<b>Bảng vẽ:</b> bảng màu phía trên tự mờ đi khi bạn vẽ cho khỏi che hình, nhấc bút lên là hiện lại.', 'Muốn ẩn hẳn bảng màu thì bấm lại nút công cụ đang dùng (ví dụ nút bút), bấm lần nữa để hiện lại. Khi ẩn, nút có chấm nhỏ mang màu đang vẽ.'],
     en: ['<b>Boards:</b> the color bar at the top fades out while you draw so it doesn’t cover your drawing, and comes back when you lift the pen.', 'To hide the color bar completely, click the tool you are using again (for example the pen); click once more to bring it back. While it is hidden, a small dot on the button shows your current color.'],
