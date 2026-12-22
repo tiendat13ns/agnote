@@ -215,6 +215,7 @@ I18N_HELP.es = [
   <li>Pulsa el <b>círculo</b> para marcar una tarea como hecha.</li>
   <li>Haz clic en cualquier parte de una tarea para marcarla como hecha / pendiente. Para editarla, pulsa el lápiz al final de la fila (aparece al pasar el ratón) o haz clic derecho: nombre, fecha, hora, color, importante, eliminar.</li>
   <li><b>Arrastra</b> una tarea a otro día del calendario (o de la lista) para moverla.</li>
+  <li>Para <b>cambiar el orden</b>, arrastra una tarea hacia arriba o abajo en la lista (o dentro de un día en la vista Mes); una línea de color indica dónde quedará. En un día que ya ordenaste, las tareas nuevas se añaden al final.</li>
   <li>Las tareas pendientes se quedan en su día. Al abrir <b>Hoy</b> aparecen arriba como recordatorio: márcalas o pulsa <b>Pasar todo a hoy</b>.</li>
   <li>¿La borraste sin querer? <kbd>Ctrl</kbd>+<kbd>Z</kbd> la recupera.</li>
 </ul>

@@ -215,6 +215,7 @@ I18N_HELP.en = [
   <li>Click the <b>circle</b> to mark a task done.</li>
   <li>Click anywhere on a task to tick it done / undone. To edit it, click the pencil at the end of the row (shows on hover) or right-click: name, date, time, color, important, delete.</li>
   <li><b>Drag</b> a task onto another day in the calendar (or in the list) to move it.</li>
+  <li>To <b>reorder</b>, drag a task up or down in the list (or inside a day in Month view); a colored line shows where it will go. On a day you have reordered, new tasks are added at the end.</li>
   <li>Unfinished tasks stay on their day. When you open <b>Today</b>, they are listed at the top as a reminder: tick them, or press <b>Move all to today</b>.</li>
   <li>Deleted by mistake? <kbd>Ctrl</kbd>+<kbd>Z</kbd> brings it back.</li>
 </ul>

@@ -60,10 +60,33 @@ function createTasks(host, hooks) {
   // ---------- Dữ liệu ----------
   const byId = id => tasks.find(t => t.id === id);
   const onDay = k => tasks.filter(t => t.date === k).sort(order);
-  // Thứ tự cố định theo giờ / quan trọng / lúc tạo; tick xong vẫn nằm yên tại chỗ (không dồn xuống cuối)
+  // Thứ tự: ngày nào người dùng đã tự kéo xếp lại (có ord) thì theo đó; còn lại theo giờ / quan trọng / lúc tạo.
+  // Tick xong vẫn nằm yên tại chỗ (không dồn xuống cuối)
   function order(a, b) {
+    const oa = a.ord ?? Infinity, ob = b.ord ?? Infinity;
+    if (oa !== ob) return oa - ob;
     if (!!a.start !== !!b.start) return a.start ? 1 : -1;
     return (a.start || '').localeCompare(b.start || '') || (b.imp ? 1 : 0) - (a.imp ? 1 : 0) || a.created - b.created;
+  }
+  // Việc mới / chuyển sang một ngày đã được xếp tay: đứng cuối danh sách ngày đó
+  function placeEnd(t) {
+    delete t.ord;
+    const o = tasks.filter(x => x !== t && x.date === t.date && x.ord != null).map(x => x.ord);
+    if (o.length) t.ord = Math.max(...o) + 1;
+  }
+  // Kéo thả để đổi thứ tự: đặt việc id vào ngày day, ngay trước việc beforeId (null = cuối ngày)
+  function reorder(id, day, beforeId) {
+    const t = byId(id);
+    if (!t || id === beforeId) return;
+    const was = t.date;
+    t.date = day;
+    const l = onDay(day).filter(x => x !== t);
+    const i = beforeId ? l.findIndex(x => x.id === beforeId) : -1;
+    l.splice(i < 0 ? l.length : i, 0, t);
+    l.forEach((x, n) => (x.ord = n));
+    commit();
+    render();
+    if (was !== day && !range().includes(day)) hooks.toast(_t('Đã chuyển sang {d}', { d: dayLabel(day) }));
   }
   function commit() {
     const s = JSON.stringify(tasks);
@@ -274,7 +297,7 @@ function createTasks(host, hooks) {
   }
   function moveLate() {
     const l = late().filter(t => !t.done);
-    l.forEach(t => (t.date = today));
+    l.forEach(t => { t.date = today; placeEnd(t); });
     commit();
     render();
     fadeList();
@@ -338,6 +361,7 @@ function createTasks(host, hooks) {
   function pushTask(raw, day) {
     const q = parseQuick(raw);
     tasks.push({ id: uid(), title: q.title, date: day, start: q.start, end: q.end, color: 'acc', imp: q.imp, done: false, created: Date.now() });
+    placeEnd(tasks[tasks.length - 1]);
     commit();
   }
   function update(id, patch, { rerender = true } = {}) {
@@ -358,6 +382,7 @@ function createTasks(host, hooks) {
     const t = byId(id);
     if (!t || t.date === k) return;
     t.date = k;
+    placeEnd(t);
     commit();
     render();
     if (!range().includes(k)) hooks.toast(_t('Đã chuyển sang {d}', { d: dayLabel(k) }));
@@ -481,21 +506,41 @@ function createTasks(host, hooks) {
     e.dataTransfer.setData('text/plain', byId(dragId)?.title || '');
   });
   const dropTarget = e => e.target.closest && e.target.closest('.tk-cell,.tk-day,.tk-mc');
+  // Thả lên một việc khác trong danh sách / ô tháng: chen vào trước hoặc sau việc đó (nửa trên / nửa dưới).
+  // Mục "Chưa xong từ trước" gồm nhiều ngày nên không xếp ở đó
+  function rowSlot(e) {
+    const r = e.target.closest && e.target.closest('.tk-row,.tk-chip');
+    if (!r || r.closest('.tk-late')) return null;
+    const t = byId(r.dataset.id);
+    if (!t) return null;
+    const b = r.getBoundingClientRect(), after = e.clientY > b.top + b.height / 2;
+    return { r, day: t.date, after, id: t.id };
+  }
+  const clearDrop = () => host.querySelectorAll('.drop,.drop-b,.drop-a').forEach(x => x.classList.remove('drop', 'drop-b', 'drop-a'));
   host.addEventListener('dragover', e => {
-    const t = dragId && dropTarget(e);
-    if (!t) return;
+    if (!dragId) return;
+    const s = rowSlot(e), t = dropTarget(e);
+    if (!s && !t) return;
     e.preventDefault();
-    host.querySelectorAll('.drop').forEach(x => x !== t && x.classList.remove('drop'));
-    t.classList.add('drop');
+    clearDrop();
+    if (s) { if (s.id !== dragId) s.r.classList.add(s.after ? 'drop-a' : 'drop-b'); if (s.day !== byId(dragId)?.date && t) t.classList.add('drop'); }
+    else t.classList.add('drop');
   });
-  host.addEventListener('dragleave', e => { const t = dropTarget(e); if (t && !t.contains(e.relatedTarget)) t.classList.remove('drop'); });
+  host.addEventListener('dragleave', e => { if (!host.contains(e.relatedTarget)) clearDrop(); });
   host.addEventListener('drop', e => {
-    const t = dragId && dropTarget(e);
-    if (!t) return;
+    if (!dragId) return;
+    const s = rowSlot(e), t = dropTarget(e);
+    if (!s && !t) return;
     e.preventDefault();
-    moveTo(dragId, t.dataset.day);
+    clearDrop();
+    if (s) {
+      if (s.id === dragId) return;
+      // "sau việc X" = "trước việc kế tiếp X" trong danh sách ngày đó (bỏ qua chính việc đang kéo)
+      const l = onDay(s.day).filter(x => x.id !== dragId), i = l.findIndex(x => x.id === s.id);
+      reorder(dragId, s.day, s.after ? l[i + 1]?.id || null : s.id);
+    } else moveTo(dragId, t.dataset.day);
   });
-  host.addEventListener('dragend', () => { dragId = null; host.querySelectorAll('.drop').forEach(x => x.classList.remove('drop')); });
+  host.addEventListener('dragend', () => { dragId = null; clearDrop(); });
 
   // Phím tắt khi đang ở trang Việc cần làm
   const typing = t => t && t.closest && t.closest('input,textarea,select,[contenteditable="true"]');
