@@ -354,7 +354,8 @@ body:has(#imgbox.drag){cursor:nwse-resize}
 .bd-h{fill:var(--page);stroke:var(--acc)}
 .bd-hover{fill:color-mix(in oklab,var(--acc) 10%,transparent);stroke:var(--acc);opacity:.8}
 .bd-marq{fill:color-mix(in oklab,var(--acc) 10%,transparent);stroke:var(--acc)}
-.bd-eraser{fill:color-mix(in oklab,var(--page) 60%,transparent);stroke:var(--mut)}
+.bd-eraser{position:absolute;z-index:4;left:-10px;top:-10px;width:20px;height:20px;box-sizing:border-box;border:1.5px solid var(--mut);border-radius:50%;background:color-mix(in oklab,var(--page) 60%,transparent);pointer-events:none;will-change:transform}
+.bd-eraser[hidden]{display:none}
 .bd-hint{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);text-align:center;color:var(--mut);font-size:14px;line-height:1.7;pointer-events:none;max-width:460px}
 .bd-hint b{color:var(--ink)}
 

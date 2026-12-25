@@ -62,6 +62,7 @@ function createBoard(host, hooks) {
   const FOLDS = ['pen', 'hl', 'shape', 'line', 'sticky', 'text'];
   host.classList.add('board');
   host.innerHTML = `<svg class="bd-svg"><defs><filter id="${SHADOW}" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity=".2"/></filter></defs><g class="bd-world"><g class="bd-items"></g><g class="bd-ui"></g></g></svg>
+    <div class="bd-eraser" hidden></div>
     <div class="bd-hint">${_t('Chọn công cụ ở thanh bên dưới để bắt đầu. Nhấp đúp vào chỗ trống để gõ chữ.')}<br>${_t('Giữ <b>Space</b> rồi kéo (hoặc lăn chuột) để di chuyển, <b>Ctrl + lăn chuột</b> để phóng to.')}</div>
     <div class="bd-insp" hidden></div>
     <div class="bd-tools">${TOOLS.map(t => (t === '|' ? '<span class="sep"></span>' : `<button data-tool="${t[0]}" title="${t[2]}${FOLDS.includes(t[0]) ? '\n' + _t('Bấm lại để ẩn hoặc hiện bảng màu') : ''}">${icon(t[1])}</button>`)).join('')}</div>
@@ -69,7 +70,7 @@ function createBoard(host, hooks) {
     <div class="bd-zoom"><button data-map>${icon('map')}</button><button data-dots>${icon('dots')}</button><span class="sep"></span><button data-z="out" title="${_t('Thu nhỏ (Ctrl+-)')}">${icon('minus')}</button><button data-z="fit" class="bd-zv" title="${_t('Vừa màn hình (Ctrl+0)')}">100%</button><button data-z="in" title="${_t('Phóng to (Ctrl+=)')}">${icon('plus')}</button></div>`;
   const svg = host.querySelector('.bd-svg'), world = host.querySelector('.bd-world');
   const layer = host.querySelector('.bd-items'), ui = host.querySelector('.bd-ui');
-  const insp = host.querySelector('.bd-insp'), toolsEl = host.querySelector('.bd-tools'), zv = host.querySelector('.bd-zv'), hint = host.querySelector('.bd-hint');
+  const insp = host.querySelector('.bd-insp'), toolsEl = host.querySelector('.bd-tools'), zv = host.querySelector('.bd-zv'), hint = host.querySelector('.bd-hint'), eraserEl = host.querySelector('.bd-eraser');
 
   // Khung hẹp: thanh công cụ gọn lại, ô phóng to lên trên để không đè nhau
   new ResizeObserver(([e]) => { const w = e.contentRect.width; if (w) { host.classList.toggle('narrow', w < 960); host.classList.toggle('tiny', w < 500); paintMap(); } }).observe(host);
@@ -281,8 +282,13 @@ function createBoard(host, hooks) {
     }
     if (hoverTarget) { const b = box(hoverTarget); s += `<rect class="bd-hover" x="${b.x - 4 / z}" y="${b.y - 4 / z}" width="${b.w + 8 / z}" height="${b.h + 8 / z}" rx="${6 / z}" style="stroke-width:${2 / z}"/>`; }
     if (marq) s += `<rect class="bd-marq" x="${marq.x}" y="${marq.y}" width="${marq.w}" height="${marq.h}" style="stroke-width:${1 / z}"/>`;
-    if (eraserPos && tool === 'eraser') s += `<circle class="bd-eraser" cx="${eraserPos.x}" cy="${eraserPos.y}" r="${10 / z}" style="stroke-width:${1.5 / z}"/>`;
     ui.innerHTML = s;
+    paintEraser();
+  }
+  // Vòng tròn tẩy là lớp riêng nằm trên bảng: di tẩy chỉ dời lớp này, không phải vẽ lại các nét bên dưới
+  function paintEraser() {
+    eraserEl.hidden = !eraserPos || tool !== 'eraser';
+    if (!eraserEl.hidden) eraserEl.style.transform = `translate(${eraserPos.x * view.z + view.x}px,${eraserPos.y * view.z + view.y}px)`;
   }
   function handleAt(p) {
     const its = selItems();
@@ -380,15 +386,26 @@ function createBoard(host, hooks) {
   // ---------- Thao tác trên đối tượng ----------
   function removeItems(ids) {
     ids = new Set(ids);
+    const freed = [];
     for (const l of items) {
       if (l.t !== 'line' || ids.has(l.id)) continue;
+      const a = l.a.id && ids.has(l.a.id), b = l.b.id && ids.has(l.b.id);
+      if (!a && !b) continue;
       const [A, B] = ends(l);
-      if (l.a.id && ids.has(l.a.id)) l.a = { x: A.x, y: A.y };
-      if (l.b.id && ids.has(l.b.id)) l.b = { x: B.x, y: B.y };
+      if (a) l.a = { x: A.x, y: A.y };
+      if (b) l.b = { x: B.x, y: B.y };
+      freed.push(l);
     }
     items = items.filter(i => !ids.has(i.id));
-    ids.forEach(id => sel.delete(id));
-    renderAll();
+    // Chỉ gỡ đúng những thứ bị xoá, không vẽ lại cả bảng (bảng nhiều nét mà vẽ lại hết thì tẩy bị giật)
+    for (const id of ids) {
+      sel.delete(id);
+      const g = nodes.get(id);
+      if (g) { g.remove(); nodes.delete(id); }
+    }
+    freed.forEach(draw);
+    hint.hidden = items.length > 0;
+    drawUI();
   }
   function del() { if (!sel.size) return; removeItems([...sel]); commit(); renderInsp(); }
   function copy() {
@@ -469,12 +486,32 @@ function createBoard(host, hooks) {
     }
     redraw(d.orig.map(o => byId(o.id)).filter(Boolean));
   }
-  function eraseAt(p) {
-    const r = 10 / view.z;
-    const hit = items.filter(it => it.t === 'stroke' && hitItem(it, p, r));
+  // Hai đoạn thẳng a-b và c-d cách nhau không quá r
+  function segNear(a, b, c, d, r) {
+    const P = q => ({ x: q[0], y: q[1] });
+    if (segDist(P(a), c, d) <= r || segDist(P(b), c, d) <= r || segDist(P(c), a, b) <= r || segDist(P(d), a, b) <= r) return true;
+    const side = (o, p, q) => (p[0] - o[0]) * (q[1] - o[1]) - (p[1] - o[1]) * (q[0] - o[0]);
+    return side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0;
+  }
+  // Tẩy mọi nét nằm trên quãng đường vừa di từ d.at tới p, nên di nhanh cũng không bỏ sót nét ở giữa
+  function eraseTo(d, p) {
+    const a = [d.at.x, d.at.y], b = [p.x, p.y], tol = 10 / view.z;
+    d.at = p;
+    const x0 = Math.min(a[0], b[0]) - tol, x1 = Math.max(a[0], b[0]) + tol, y0 = Math.min(a[1], b[1]) - tol, y1 = Math.max(a[1], b[1]) + tol;
+    const hit = [];
+    for (const it of items) {
+      if (it.t !== 'stroke') continue;
+      let B = d.boxes.get(it);   // khung bao của nét, tính một lần cho cả lượt tẩy
+      if (!B) d.boxes.set(it, B = box(it));
+      if (B.x > x1 || B.x + B.w < x0 || B.y > y1 || B.y + B.h < y0) continue;
+      const P = it.pts, r = it.w / 2 + tol;
+      let on = P.length === 1 && segNear(a, b, P[0], P[0], r);
+      for (let i = 1; i < P.length && !on; i++) on = segNear(a, b, P[i - 1], P[i], r);
+      if (on) hit.push(it.id);
+    }
     if (!hit.length) return;
-    removeItems(hit.map(i => i.id));
-    drag.removed = true;
+    removeItems(hit);
+    d.removed = true;
   }
   async function fileToData(file, max = 2000) {
     const url = URL.createObjectURL(file);
@@ -811,7 +848,7 @@ function createBoard(host, hooks) {
       drag = { mode: 'draw', it };
       return;
     }
-    if (tool === 'eraser') { drag = { mode: 'erase', removed: false }; eraseAt(p); return; }
+    if (tool === 'eraser') { drag = { mode: 'erase', removed: false, at: p, boxes: new Map() }; eraseTo(drag, p); return; }
     if (tool === 'shape') {
       const sc = zsc(), it = { id: bid(), t: 'shape', k: style.shape, x: p.x, y: p.y, w: 0, h: 0, c: style.c, fill: style.fill, sw: LINE_W[style.lw] * sc, fs: FS[style.fs] * sc, text: '' };
       if (sc !== 1) it.sc = sc;
@@ -859,7 +896,7 @@ function createBoard(host, hooks) {
   svg.addEventListener('pointermove', e => {
     const p = toWorld(e);
     if (!drag) {
-      if (tool === 'eraser') { eraserPos = p; drawUI(); }
+      if (tool === 'eraser') { eraserPos = p; paintEraser(); }
       else if (tool === 'line') { const t = hitTest(p, canAttach); if (t !== hoverTarget) { hoverTarget = t; drawUI(); } }
       else if (tool === 'select' && !space) {
         const h = handleAt(p);
@@ -894,7 +931,13 @@ function createBoard(host, hooks) {
       draw(d.it);
       return;
     }
-    if (d.mode === 'erase') { eraserPos = p; eraseAt(p); drawUI(); return; }
+    if (d.mode === 'erase') {
+      const way = (e.getCoalescedEvents ? e.getCoalescedEvents() : []).map(toWorld);
+      for (const q of [...way, p]) eraseTo(d, q);
+      eraserPos = p;
+      paintEraser();
+      return;
+    }
     if (d.mode === 'shape') {
       let w = p.x - d.p0.x, h = p.y - d.p0.y;
       if (e.shiftKey) { const m = Math.max(Math.abs(w), Math.abs(h)); w = Math.sign(w || 1) * m; h = Math.sign(h || 1) * m; }
@@ -945,7 +988,7 @@ function createBoard(host, hooks) {
   }
   svg.addEventListener('pointerup', endDrag);
   svg.addEventListener('pointercancel', endDrag);
-  svg.addEventListener('pointerleave', () => { if (!drag && eraserPos) { eraserPos = null; drawUI(); } });
+  svg.addEventListener('pointerleave', () => { if (!drag && eraserPos) { eraserPos = null; paintEraser(); } });
   svg.addEventListener('dblclick', e => {
     if (tool !== 'select' || editing) return;
     const p = toWorld(e);
