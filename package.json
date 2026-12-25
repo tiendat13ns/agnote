@@ -3,7 +3,7 @@
   "productName": "agnote",
   "version": "1.2.4",
   "description": "agnote — ghi chú, bảng vẽ và việc cần làm",
-  "main": "main.js",
+  "main": "electron/main.js",
   "private": true,
   "scripts": {
     "start": "electron .",
@@ -24,18 +24,13 @@
       "output": "dist"
     },
     "files": [
-      "*.js",
-      "*.html",
-      "*.css",
-      "lang/**",
-      "logo.png",
-      "logo-small.png",
-      "logo.ico",
+      "electron/**",
+      "src/**",
       "package.json"
     ],
     "extraFiles": [
       {
-        "from": "logo.ico",
+        "from": "build/logo.ico",
         "to": "logo-lines.ico"
       }
     ],
@@ -48,7 +43,7 @@
           ]
         }
       ],
-      "icon": "logo.ico",
+      "icon": "build/logo.ico",
       "executableName": "agnote"
     },
     "electronFuses": {
@@ -65,8 +60,8 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "shortcutName": "agnote",
-      "installerIcon": "logo.ico",
-      "uninstallerIcon": "logo.ico",
+      "installerIcon": "build/logo.ico",
+      "uninstallerIcon": "build/logo.ico",
       "uninstallDisplayName": "agnote",
       "artifactName": "agnote-Setup-${version}.${ext}",
       "deleteAppDataOnUninstall": false,

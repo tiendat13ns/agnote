@@ -2,11 +2,12 @@ const { app, BrowserWindow, ipcMain, dialog, shell, clipboard, nativeImage, Menu
 const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
+const APP = path.join(__dirname, '..');   // thư mục gốc của app: electron/ (chạy nền), src/ (giao diện), build/ (icon)
 
 // Dữ liệu ở %APPDATA%\agnote\data: pages/<id>.json (thông tin trang) + <id>.html (nội dung ghi chú),
 // tasks.json, settings.json. Nằm ngoài thư mục cài đặt nên gỡ / cài lại / cập nhật app không mất dữ liệu.
 // Bản cũ lưu ở thư mục data cạnh mã nguồn: lần đầu chạy bản mới thì chép sang (giữ nguyên bản cũ làm dự phòng).
-const LEGACY = path.join(__dirname, 'data');
+const LEGACY = path.join(APP, 'data');
 const ROOT = process.env.AGNOTE_DATA || path.join(app.getPath('userData'), 'data');
 if (!process.env.AGNOTE_DATA && !fs.existsSync(ROOT) && fs.existsSync(LEGACY)) {
   try { fs.cpSync(LEGACY, ROOT, { recursive: true }); } catch (e) { console.error('Không chép được dữ liệu cũ:', e); }
@@ -42,7 +43,7 @@ function createWindow() {
   const b = { width: 1280, height: 820, ...readJson(BOUNDS, {}) };
   // Lần trước để app ở màn hình phụ, giờ đã rút ra → bỏ vị trí cũ, mở lại ở màn hình chính
   if (b.x !== undefined && !screen.getAllDisplays().some(({ workArea: d }) => b.x < d.x + d.width - 80 && b.x + b.width > d.x + 80 && b.y >= d.y - 20 && b.y < d.y + d.height - 40)) delete b.x, delete b.y;
-  const icon = app.isPackaged ? path.join(path.dirname(process.execPath), 'logo-lines.ico') : path.join(__dirname, 'logo.ico');
+  const icon = app.isPackaged ? path.join(path.dirname(process.execPath), 'logo-lines.ico') : path.join(APP, 'build', 'logo.ico');
   // Lần đầu (chưa có hồ sơ) app mở bằng màn hình chào nền xám sáng → cửa sổ và thanh tiêu đề cùng tông từ đầu, khỏi chớp tối
   const first = !readJson(SETTINGS, {}).profile;
   win = new BrowserWindow({
@@ -68,11 +69,11 @@ function createWindow() {
   if (process.platform === 'win32') win.setAppDetails({
     appId: 'agnote',
     appIconPath: icon,
-    relaunchCommand: app.isPackaged ? `"${process.execPath}"` : `"${process.execPath}" "${__dirname}"`,
+    relaunchCommand: app.isPackaged ? `"${process.execPath}"` : `"${process.execPath}" "${APP}"`,
     relaunchDisplayName: 'agnote'
   });
   win.once('ready-to-show', () => win.show());
-  win.loadFile(path.join(__dirname, 'index.html'));
+  win.loadFile(path.join(APP, 'src', 'index.html'));
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (/^(https?:|mailto:)/i.test(url)) shell.openExternal(url);
     return { action: 'deny' };

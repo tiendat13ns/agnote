@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="logo.png" alt="agnote logo" width="128">
+<img src="src/img/logo.png" alt="agnote logo" width="128">
 
 # agnote
 
@@ -99,31 +99,33 @@ Running from source uses the same data as the installed app. Set the `AGNOTE_DAT
 
 Code comments are in Vietnamese.
 
-| File | Role |
+| Path | Role |
 |---|---|
-| `main.js`, `preload.js` | Window, file access, updates, bridge to the UI |
-| `app.js` | Sidebar, pages, search, export |
-| `editor.js` | Note editor |
-| `board.js` | Whiteboard |
-| `tasks.js`, `lunar.js` | To-dos and the lunar calendar |
-| `theme.js`, `motion.js`, `style.css` | Colors, motion, styling |
-| `profile.js`, `tour.js`, `help.js` | Welcome screen, first-run tips, settings, F1 guide |
-| `changelog.js` | Contents of "What's new" in the app |
-| `i18n.js`, `lang/` | Translations |
+| `electron/` | `main.js`, `preload.js`: window, file access, updates, bridge to the UI |
+| `src/app.js` | Sidebar, pages, search, export |
+| `src/editor.js` | Note editor |
+| `src/board.js` | Whiteboard |
+| `src/tasks.js`, `src/lunar.js` | To-dos and the lunar calendar |
+| `src/theme.js`, `src/motion.js`, `src/style.css` | Colors, motion, styling |
+| `src/profile.js`, `src/tour.js`, `src/help.js` | Welcome screen, first-run tips, settings, F1 guide |
+| `src/changelog.js` | Contents of "What's new" in the app |
+| `src/i18n.js`, `src/lang/` | Translations |
+| `src/img/` | Logos shown in the app |
+| `build/` | App icon and installer script |
 
 </details>
 
 <details>
 <summary><b>Add or fix a translation</b></summary>
 
-Vietnamese is the source language: every visible string is written as `_t('Vietnamese text')`. Translations live in `lang/en.js`, `lang/es.js` and `lang/ja.js`. Strings without a translation fall back to Vietnamese.
+Vietnamese is the source language: every visible string is written as `_t('Vietnamese text')`. Translations live in `src/lang/en.js`, `src/lang/es.js` and `src/lang/ja.js`. Strings without a translation fall back to Vietnamese.
 
 </details>
 
 <details>
 <summary><b>Release a new version</b></summary>
 
-1. Bump `version` in `package.json` and add an entry with the same version at the top of `changelog.js`, in all four languages.
+1. Bump `version` in `package.json` and add an entry with the same version at the top of `src/changelog.js`, in all four languages.
 2. Run `npm run dist`.
 3. Create a Release tagged `v<version>` and attach the three files from `dist/`: `agnote-Setup-<version>.exe`, its `.blockmap`, and `latest.yml`.
 
@@ -133,6 +135,6 @@ Installed apps will find the new version and show a card in the sidebar.
 
 ## License
 
-agnote is released under the [MIT License](LICENSE), except for `lunar.js`.
+agnote is released under the [MIT License](LICENSE), except for `src/lunar.js`.
 
-The lunar calendar conversion in `lunar.js` is based on the algorithm and code by **Hồ Ngọc Đức**. It is not covered by agnote's MIT license; anyone who wants to reuse it, especially commercially, must follow the original author's terms.
+The lunar calendar conversion in `src/lunar.js` is based on the algorithm and code by **Hồ Ngọc Đức**. It is not covered by agnote's MIT license; anyone who wants to reuse it, especially commercially, must follow the original author's terms.
