@@ -3,6 +3,13 @@
 // Viết cho người dùng đọc: mỗi dòng một thay đổi họ thấy được, không ghi chuyện trong mã nguồn.
 const CHANGELOG = [
   {
+    v: '1.2.5', date: '2026-12-25',
+    vi: ['<b>Tẩy mượt hơn:</b> bảng vẽ có nhiều nét không còn bị giật khi tẩy.', 'Di tẩy nhanh cũng xoá hết các nét trên đường đi, không còn bỏ sót.'],
+    en: ['<b>Smoother eraser:</b> boards with lots of strokes no longer stutter while you erase.', 'Moving the eraser quickly now removes every stroke along the way instead of skipping some.'],
+    es: ['<b>Borrador más fluido:</b> las pizarras con muchos trazos ya no van a tirones al borrar.', 'Al mover el borrador rápido se eliminan todos los trazos del recorrido, sin saltarse ninguno.'],
+    ja: ['<b>消しゴムがなめらかに:</b> 線の多いボードでも、消すときにカクつかなくなりました。', '消しゴムをすばやく動かしても、通った線を残さず消せるようになりました。']
+  },
+  {
     v: '1.2.4', date: '2026-12-22',
     vi: ['<b>Bảng vẽ to bao nhiêu cũng xem hết được:</b> thu nhỏ tới khi thấy cả bảng, không còn bị chặn ở 10%. Vẽ, viết hay dán giấy note lúc đang thu nhỏ thì nét và cỡ tự to theo, trông như khi vẽ ở 100%.', '<b>Bản đồ nhỏ:</b> khi bảng vẽ to hơn màn hình, góc dưới bên phải hiện bản đồ cả bảng. Bấm hoặc kéo trên đó để đi tới chỗ muốn xem.', '<b>Sắp xếp việc cần làm:</b> kéo việc lên hoặc xuống để đổi thứ tự, có vạch màu báo chỗ thả.'],
     en: ['<b>See all of a board, however big:</b> zoom out until the whole board fits, with no more 10% limit. Anything you draw, write or stick on while zoomed out is sized to match, so it looks the same as at 100%.', '<b>Minimap:</b> when a board is bigger than the screen, a map of the whole board appears in the bottom-right corner. Click or drag on it to go where you want.', '<b>Reorder to-dos:</b> drag a task up or down to change the order; a colored line shows where it will land.'],

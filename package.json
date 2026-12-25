@@ -1,7 +1,7 @@
 {
   "name": "agnote",
   "productName": "agnote",
-  "version": "1.2.4",
+  "version": "1.2.5",
   "description": "agnote — ghi chú, bảng vẽ và việc cần làm",
   "main": "electron/main.js",
   "private": true,
