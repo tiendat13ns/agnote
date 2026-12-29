@@ -3,6 +3,13 @@
 // Viết cho người dùng đọc: mỗi dòng một thay đổi họ thấy được, không ghi chuyện trong mã nguồn.
 const CHANGELOG = [
   {
+    v: '1.2.6', date: '2026-12-29',
+    vi: ['<b>Khoá trang:</b> bấm chuột phải vào trang rồi chọn khoá để không lỡ tay xoá mất. Trang đã khoá vẫn viết và sửa bình thường.', '<b>Tên trang nằm ở thanh trên cùng</b>, không còn chiếm một dòng lớn đầu trang. Bấm vào tên để đổi. Trang chưa đặt tên sẽ lấy dòng chữ đầu tiên làm tên.', '<b>Xuất ghi chú ra Word:</b> có file .docx để sửa tiếp trong Word. Hộp chọn kiểu xuất cũng có biểu tượng mới dễ nhìn hơn.', '<b>Bảng vẽ mượt hơn:</b> di chuyển bằng bản đồ nhỏ hay con lăn chuột không còn bị khựng, và chấm nền hiện ở mọi mức thu phóng.'],
+    en: ['<b>Lock a page:</b> right-click a page and lock it so it can’t be deleted by accident. You can still write and edit in it as usual.', '<b>Page names are now in the top bar</b> instead of a big heading on the page. Click the name to change it. A page without a name uses its first line of text.', '<b>Export notes to Word:</b> get a .docx file you can keep editing in Word. The export window also has new, clearer icons.', '<b>Smoother boards:</b> moving around with the minimap or the mouse wheel no longer jerks, and the background dots show at every zoom level.'],
+    es: ['<b>Bloquea una página:</b> haz clic derecho en ella y bloquéala para no eliminarla por error. Puedes seguir escribiendo y editando como siempre.', '<b>El nombre de la página está ahora en la barra superior</b> y ya no ocupa un gran título. Haz clic en él para cambiarlo. Una página sin nombre usa su primera línea de texto.', '<b>Exporta notas a Word:</b> obtén un archivo .docx para seguir editando en Word. La ventana de exportación también tiene iconos nuevos y más claros.', '<b>Pizarras más fluidas:</b> moverse con el minimapa o la rueda del ratón ya no va a saltos, y los puntos del fondo se ven con cualquier zoom.'],
+    ja: ['<b>ページのロック:</b> ページを右クリックしてロックすると、うっかり削除するのを防げます。ロック中も今までどおり編集できます。', '<b>ページ名を上のバーに移動:</b> ページ先頭の大きな見出しはなくなりました。名前をクリックすると変更できます。名前のないページは最初の行が名前になります。', '<b>Word への書き出し:</b> Word で続けて編集できる .docx ファイルを保存できます。書き出し画面のアイコンも見やすくなりました。', '<b>ボードがなめらかに:</b> ミニマップやマウスホイールでの移動がカクつかなくなり、背景の点がどの倍率でも表示されます。']
+  },
+  {
     v: '1.2.5', date: '2026-12-25',
     vi: ['<b>Tẩy mượt hơn:</b> bảng vẽ có nhiều nét không còn bị giật khi tẩy.', 'Di tẩy nhanh cũng xoá hết các nét trên đường đi, không còn bỏ sót.'],
     en: ['<b>Smoother eraser:</b> boards with lots of strokes no longer stutter while you erase.', 'Moving the eraser quickly now removes every stroke along the way instead of skipping some.'],
