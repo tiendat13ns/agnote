@@ -15,6 +15,8 @@ const ICONS = {
   chevD: 'M6 9l6 6 6-6',
   search: 'M11 4a7 7 0 1 0 .01 0 M20 20l-4-4',
   sidebar: 'M4 4h16v16H4z M9 4v16',
+  lock: 'M6 11h12v9H6z M8.5 11V8a3.5 3.5 0 0 1 7 0v3',
+  unlock: 'M6 11h12v9H6z M8.5 11V8a3.5 3.5 0 0 1 6.8-1.2',
   pin: 'M12 17v5 M9 10.8V4h6v6.8l2.5 3.7h-11z',
   toc: 'M4 6h16 M8 12h12 M8 18h12 M4 12h.01 M4 18h.01',
   download: 'M12 3v12 M7 10l5 5 5-5 M5 21h14',
@@ -181,7 +183,9 @@ let cur = null;
 const kindOf = p => (p.type === 'board' ? 'board' : 'text');
 const expanded = new Set(ls.get('exp', []));
 const saveExp = () => ls.set('exp', [...expanded]);
-const titleOf = p => (p && p.title) || _t('Không tiêu đề');
+// Trang ghi chú chưa đặt tên thì lấy dòng chữ đầu tiên làm tên hiển thị
+const firstLine = p => (kindOf(p) === 'text' && /[^\s\u200b].*/.exec(p.text || '')?.[0].replace(/\u200b/g, '').trim().slice(0, 80)) || '';
+const titleOf = p => (p && (p.title || firstLine(p))) || _t('Không tiêu đề');
 const parentOf = p => (p.parent && pages[p.parent] ? p.parent : null);
 const kids = pid => Object.values(pages).filter(p => parentOf(p) === (pid || null)).sort((a, b) => (a.order ?? 0) - (b.order ?? 0) || a.created - b.created);
 function ancestors(p) { const a = []; let x = p && pages[parentOf(p)]; while (x && a.length < 50) { a.unshift(x); x = pages[parentOf(x)]; } return a; }
@@ -198,7 +202,7 @@ const isBoard = () => cur && cur.type === 'board';
 }
 const P = ['', '2'].map(n => {
   const g = id => $('#' + id + n);
-  const p = { el: g('pane'), scroller: g('scroller'), title: g('title'), editor: g('editor'), toc: g('toc'), boardWrap: g('boardWrap'), bTitle: g('bTitle'), page: null, dirty: false, t: 0, heads: [], tocOn: -1 };
+  const p = { el: g('pane'), scroller: g('scroller'), editor: g('editor'), toc: g('toc'), boardWrap: g('boardWrap'), bTitle: g('bTitle'), page: null, dirty: false, t: 0, heads: [], tocOn: -1 };
   p.ed = createEditor(p.editor, {
     onChange: () => changed(p, 'text'),
     onSelection: () => { if (p === T) syncToolbar(); },
@@ -209,7 +213,7 @@ const P = ['', '2'].map(n => {
     pickImage,
     saveAsset: d => saveAsset(d),
     ask,
-    pageTitle: id => (pages[id] ? pages[id].title || '' : null),
+    pageTitle: id => (pages[id] ? titleOf(pages[id]) : null),
     jumpTo: h => jumpTo(p, h)
   });
   p.bd = createBoard(g('boardView'), {
@@ -221,6 +225,7 @@ const P = ['', '2'].map(n => {
   });
   return p;
 });
+const titleIn = $('#title');   // tên trang ghi chú đang dùng, ở thanh trên cùng
 const isText = p => !!p.page && kindOf(p.page) === 'text';
 const isDraw = p => !!p.page && kindOf(p.page) === 'board';
 const isSplit = () => P.every(p => p.page);
@@ -303,9 +308,11 @@ async function saveSlot(p) {
   if (!m || !p.dirty) return;
   p.dirty = false;
   const board = kindOf(m) === 'board';
-  m.title = (board ? p.bTitle : p.title).value.trim();
+  const was = titleOf(m);
+  m.title = (board ? p.bTitle.value : m.title || '').trim();
   m.updated = Date.now();
   m.text = (board ? p.bd : p.ed).text().slice(0, 20000);
+  if (titleOf(m) !== was) nameChanged();   // trang chưa đặt tên: dòng đầu tiên vừa đổi
   const content = board ? p.bd.serialize() : p.ed.html();
   try { await db.save(m, content); if (m === p.page && !P.some(x => x.dirty)) setStatus(_t('Đã lưu')); }
   catch (e) { if (m === p.page) p.dirty = true; setStatus(_t('Lỗi khi lưu!')); toast(_t('Không lưu được: {e}', { e: e.message })); }
@@ -413,6 +420,7 @@ function setCur(p) {
 function clearSlots() {
   P.forEach(emptyPane);
   cur = null;
+  titleIn.hidden = true;
 }
 function layoutPanes() {
   const two = isSplit(), tight = two && $('#main').clientWidth < TIGHT;
@@ -536,7 +544,7 @@ async function open(id, o = {}) {
   setCur(p);
   $('#empty').hidden = true;
   leaveTasks();
-  (board ? p.bTitle : p.title).value = pg.title || '';
+  if (board) p.bTitle.value = pg.title || '';
   ancestors(pg).forEach(a => expanded.add(a.id));
   saveExp();
   layoutPanes();   // khung phải hiện trước khi nạp: bảng vẽ cần biết kích thước để canh giữa
@@ -546,8 +554,8 @@ async function open(id, o = {}) {
   setStatus('');
   renderToc(p);
   paintCur();
-  if (o.focusTitle || !pg.title) { const t = board ? p.bTitle : p.title; t.focus(); t.select(); }
-  else if (!board) p.ed.focusStart();
+  if (!board) p.ed.focusStart();
+  else if (o.focusTitle || !pg.title) { p.bTitle.focus(); p.bTitle.select(); }
 }
 function showEmpty() {
   clearSlots();
@@ -563,8 +571,19 @@ function showEmpty() {
 
 // Xóa một hoặc nhiều trang (kèm trang con) vào Thùng rác
 async function deletePages(rootIds) {
-  rootIds = [...new Set(rootIds)].filter(id => pages[id]);
-  if (!rootIds.length) return;
+  const asked = [...new Set(rootIds)].filter(id => pages[id]);
+  if (!asked.length) return;
+  // Trang đang khóa, hoặc có trang con đang khóa, thì giữ lại cả nhánh
+  const lockedIn = id => descendants(id).find(i => pages[i].locked);
+  rootIds = asked.filter(id => !lockedIn(id));
+  const kept = asked.length - rootIds.length;
+  if (!rootIds.length) {
+    const t = titleOf(pages[lockedIn(asked[0])]);
+    toast(asked.length > 1 ? _t('Các trang đã chọn đang khóa hoặc có trang con đang khóa nên không xóa được')
+      : pages[asked[0]].locked ? _t('Trang "{t}" đang khóa, hãy mở khóa trước khi xóa', { t })
+      : _t('Không xóa được vì trang con "{t}" đang khóa', { t }));
+    return;
+  }
   const tops = rootIds.filter(id => !ancestors(pages[id]).some(a => rootIds.includes(a.id)));
   const ids = [...new Set(tops.flatMap(descendants))];
   const sub = ids.length - tops.length;
@@ -572,7 +591,8 @@ async function deletePages(rootIds) {
   const r = await ask({
     msg: tops.length === 1 ? _t('Xóa "{t}"?', { t: titleOf(pages[tops[0]]) }) : _t('Xóa {n} trang?', { n: tops.length }),
     html: (tops.length > 1 ? `<ul class="dlist">${names}</ul>` : '') +
-      `<p style="margin:0">${sub ? _t('Kèm theo {n} trang con bên trong.', { n: sub }) + ' ' : ''}${_t('Các file sẽ được chuyển vào Thùng rác của Windows nên vẫn khôi phục được.')}</p>`,
+      `<p style="margin:0">${sub ? _t('Kèm theo {n} trang con bên trong.', { n: sub }) + ' ' : ''}${_t('Các file sẽ được chuyển vào Thùng rác của Windows nên vẫn khôi phục được.')}</p>` +
+      (kept ? `<p style="margin:8px 0 0">${_t('Giữ lại {n} trang đã chọn vì đang khóa hoặc có trang con đang khóa.', { n: kept })}</p>` : ''),
     buttons: [[_t('Hủy'), null], [tops.length > 1 ? _t('Xóa {n} trang', { n: ids.length }) : _t('Xóa'), true, 'danger']]
   });
   if (!r) return;
@@ -636,6 +656,16 @@ function togglePin(id) {
   renderNav();
 }
 
+// Khóa trang: không xóa được (kể cả khi xóa trang cha) cho tới khi mở khóa; vẫn viết và vẽ bình thường
+function toggleLock(id) {
+  const p = pages[id];
+  p.locked = !p.locked;
+  saveMeta(p);
+  renderNav();
+  toast(p.locked ? _t('Đã khóa, trang này không xóa được cho tới khi mở khóa') : _t('Đã mở khóa'));
+}
+const lockItem = id => ({ t: pages[id].locked ? _t('Mở khóa') : _t('Khóa, không cho xóa'), i: pages[id].locked ? 'unlock' : 'lock', run: () => toggleLock(id) });
+
 // ---------- Thanh bên: cây trang ----------
 function row(p, d, flat, withPath) {
   const has = !flat && kids(p.id).length > 0;
@@ -644,6 +674,7 @@ function row(p, d, flat, withPath) {
     (flat ? '<span style="width:4px"></span>' : `<button class="tw${has ? '' : ' leaf'}" data-act="tog" tabindex="-1">${icon(expanded.has(p.id) ? 'chevD' : 'chevR')}</button>`) +
     `<span class="pi">${icon(p.type === 'board' ? 'board' : 'page')}</span>` +
     `<span class="nm">${esc(titleOf(p))}${path ? `<small>${esc(path)}</small>` : ''}</span>` +
+    (p.locked ? `<span class="lk" title="${_t('Đang khóa, không xóa được')}">${icon('lock')}</span>` : '') +
     `<button class="ra" data-act="more" title="${_t('Tùy chọn')}" tabindex="-1">${icon('more')}</button>` +
     `<button class="ra" data-act="add" title="${_t('Thêm trang con')}" tabindex="-1">${icon('plus')}</button></div>`;
 }
@@ -685,9 +716,15 @@ const emptyNav = () => `<div class="nav-empty">
 </div>`;
 function renderCrumbs() {
   if (!cur) return;
-  // Trang ngoài cùng thì tên đã có ở tiêu đề, chỉ trang con mới cần đường dẫn để quay lại trang cha
-  const up = ancestors(cur), list = up.length ? [...up, cur] : [];
-  $('#crumbs').innerHTML = list.map(p => `<button data-id="${p.id}" title="${esc(titleOf(p))}">${esc(titleOf(p))}</button>`).join('<span class="crumb-sep">/</span>');
+  // Ghi chú: đường dẫn trang cha, rồi tới ô tên trang (sửa được). Bảng vẽ: tên nằm trên bảng, chỉ trang con mới cần đường dẫn
+  const up = ancestors(cur), text = kindOf(cur) === 'text', list = text || !up.length ? up : [...up, cur];
+  titleIn.hidden = !text;
+  if (text) {
+    if (document.activeElement !== titleIn || titleIn.dataset.id !== cur.id) titleIn.value = cur.title || '';
+    titleIn.dataset.id = cur.id;
+    titleIn.placeholder = titleOf({ ...cur, title: '' });
+  }
+  $('#crumbs').innerHTML = list.map(p => `<button data-id="${p.id}" title="${esc(titleOf(p))}">${esc(titleOf(p))}</button>`).join('<span class="crumb-sep">/</span>') + (text && up.length ? '<span class="crumb-sep">/</span>' : '');
 }
 $('#crumbs').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b && b.dataset.id !== cur?.id) open(b.dataset.id); });
 
@@ -699,6 +736,7 @@ function pageMenu(id, anchor) {
     { t: _t('Thêm trang con'), i: 'plus', run: () => newPage(id) },
     { t: _t('Thêm trang vẽ con'), i: 'board', run: () => newPage(id, { type: 'board' }) },
     { t: p.pinned ? _t('Bỏ ghim') : _t('Ghim lên đầu'), i: 'pin', run: () => togglePin(id) },
+    lockItem(id),
     { t: _t('Xuất file…'), i: 'download', run: async () => { if (cur?.id !== id) await open(id); if (cur?.id === id) exportDialog(); } },
     '-',
     { t: _t('Xóa trang'), i: 'trash', danger: true, run: () => deletePage(id) }
@@ -784,19 +822,23 @@ function movePage(id, tid, pos) {
 }
 
 // ---------- Tiêu đề trang ----------
+// Ghi chú: một ô ở thanh trên cùng, theo trang đang dùng. Bảng vẽ: ô riêng nằm trên mỗi bảng
 let titleT;
+function nameChanged() { renderNav(); renderCrumbs(); if (isSplit()) P.forEach(x => { if (isText(x)) x.ed.refreshLinks(); }); }
+function setTitle(p, k, v) {
+  if (!p.page || kindOf(p.page) !== k) return;
+  p.page.title = v;
+  changed(p, k);
+  clearTimeout(titleT);
+  titleT = setTimeout(nameChanged, 150);
+}
+titleIn.addEventListener('input', () => setTitle(A, 'text', titleIn.value));
+titleIn.addEventListener('keydown', e => {
+  if (['Enter', 'ArrowDown', 'Escape'].includes(e.key) && !e.isComposing && isText(A)) { e.preventDefault(); A.ed.focusStart(); }
+});
 for (const p of P) {
-  for (const t of [p.title, p.bTitle]) t.addEventListener('input', () => {
-    if (!p.page) return;
-    p.page.title = t.value.replace(/\n/g, ' ');
-    changed(p, t === p.bTitle ? 'board' : 'text');
-    clearTimeout(titleT);
-    titleT = setTimeout(() => { renderNav(); renderCrumbs(); if (isSplit()) P.forEach(x => { if (isText(x)) x.ed.refreshLinks(); }); }, 150);
-  });
+  p.bTitle.addEventListener('input', () => setTitle(p, 'board', p.bTitle.value));
   p.bTitle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); p.bTitle.blur(); } });
-  p.title.addEventListener('keydown', e => {
-    if (e.key === 'Enter' || (e.key === 'ArrowDown' && p.title.selectionStart === p.title.value.length)) { e.preventDefault(); p.ed.focusStart(); }
-  });
 }
 
 // ---------- Thanh công cụ ----------
@@ -959,7 +1001,7 @@ async function inlineAssets(html) {
   return html;
 }
 async function exportHtml() {
-  return inlineAssets(`<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>${esc(titleOf(cur))}</title><style>${EXPORT_CSS}</style></head><body><h1 class="title">${esc(titleOf(cur))}</h1>${A.ed.html()}</body></html>`);
+  return inlineAssets(`<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>${esc(titleOf(cur))}</title><style>${EXPORT_CSS}</style></head><body>${cur.title ? `<h1 class="title">${esc(cur.title)}</h1>` : ''}${A.ed.html()}</body></html>`);
 }
 function toMarkdown(root) {
   const inl = n => [...n.childNodes].map(c => {
@@ -1000,9 +1042,25 @@ function toMarkdown(root) {
   }
   return out.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
 }
-// Các ô chọn định dạng (bấm vào là xuất luôn), nút Hủy để riêng ở dưới
+// Icon từng loại file: tờ giấy gập góc, mỗi loại một màu và một hình (tự vẽ, không dùng logo của hãng nào)
+const FILE_ICONS = {
+  pdf: ['#ff6b5e', '#d92d20', '<path d="M12.2 30v-8h2.6a2.4 2.4 0 0 1 0 4.8h-2.6M19 22v8h1.6a4 4 0 0 0 0-8zM27 30v-8h4.4M27 26.2h3.6" stroke-width="1.9"/>'],
+  docx: ['#4c9bff', '#1d5fd1', '<path d="M12.6 19.5l3 10.5 4.4-9.4 4.4 9.4 3-10.5" stroke-width="2.6"/>'],
+  html: ['#ffa24d', '#e8590c', '<path d="M15.6 20.5L11 25l4.6 4.5M24.4 20.5L29 25l-4.6 4.5M21.6 19l-3.2 12" stroke-width="2.4"/>'],
+  md: ['#8b93a7', '#4a5168', '<path d="M11.4 29.6v-8.4l3.8 4.6 3.8-4.6v8.4M26.4 21v8M23 26l3.4 3.6 3.4-3.6" stroke-width="2.3"/>'],
+  txt: ['#43c6b5', '#0f8f80', '<path d="M13 19.5h14M13 24.5h14M13 29.5h8.5" stroke-width="2.4"/>'],
+  png: ['#b07bff', '#7b2fe0', '<circle cx="15.4" cy="19.6" r="2" fill="#fff" stroke="none"/><path d="M10.8 31l6-6.6 3.8 3.9 3.2-3.4 5.4 6.1" stroke-width="2.3"/>'],
+  svg: ['#ffc53d', '#e08700', '<path d="M12.6 28.6c1-7.2 5-9.4 7.4-9.4s6.4 2.2 7.4 9.4M13.6 19.2h12.8" stroke-width="2"/><g fill="#fff" stroke="none"><rect x="10.2" y="27.2" width="4.6" height="4.6" rx="1"/><rect x="25.2" y="27.2" width="4.6" height="4.6" rx="1"/><rect x="17.7" y="16.9" width="4.6" height="4.6" rx="1"/><circle cx="12.6" cy="19.2" r="1.7"/><circle cx="27.4" cy="19.2" r="1.7"/></g>']
+};
+const fileIcon = k => {
+  const [a, b, art] = FILE_ICONS[k];
+  return `<svg class="fmt-ic" viewBox="0 0 40 40" fill="none" aria-hidden="true"><defs><linearGradient id="fi-${k}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
+    <path d="M10 2h14l10 10v22a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4z" fill="url(#fi-${k})"/><path d="M24 2l10 10h-7a3 3 0 0 1-3-3z" fill="#fff" fill-opacity=".42"/>
+    <g stroke="#fff" stroke-linecap="round" stroke-linejoin="round">${art}</g></svg>`;
+};
+// Các ô chọn định dạng (bấm vào là xuất luôn), nút Hủy để riêng ở dưới. Hai loại hay dùng nằm hàng trên, còn lại là ô nhỏ
 const fmtCards = (intro, list) => `<p class="fmt-intro">${intro}</p><div class="fmts">${list.map(([v, name, desc]) =>
-  `<button class="fmt" data-pick="${v}"><span class="fmt-ext">${name.length > 4 ? name.slice(0, 2).toUpperCase() : name}</span><span class="fmt-t"><b>${name}</b><small>${desc}</small></span></button>`).join('')}</div>`;
+  `<button class="fmt" data-pick="${v}">${fileIcon(v)}<span class="fmt-t"><b>${name}</b><small>${desc}</small></span></button>`).join('')}</div>`;
 async function exportDialog() {
   if (!cur) return;
   await saveNow();
@@ -1027,6 +1085,7 @@ async function exportDialog() {
     msg: _t('Xuất trang ra file'),
     html: fmtCards(_t('Chọn định dạng. File được lưu vào nơi bạn chọn, mặc định là thư mục Documents.'), [
       ['pdf', 'PDF', _t('Để in hoặc gửi đi, giữ nguyên định dạng')],
+      ['docx', 'Word', _t('Mở ra sửa tiếp bằng Word')],
       ['html', 'HTML', _t('Mở bằng trình duyệt web')],
       ['md', 'Markdown', _t('Dùng cho Notion, Obsidian, GitHub')],
       ['txt', 'TXT', _t('Chỉ có chữ, không định dạng')]
@@ -1035,9 +1094,10 @@ async function exportDialog() {
   });
   if (!r) return;
   const ext = r.v;
-  const data = ext === 'txt' ? titleOf(cur) + '\n\n' + A.ed.text() : ext === 'md' ? `# ${titleOf(cur)}\n\n` + toMarkdown(A.editor) : await exportHtml();
+  const lang = { vi: 'vi-VN', en: 'en-US', es: 'es-ES' }[I18N.lang] || 'en-US';
   try {
-    const path = await db.exportFile({ name: titleOf(cur), ext, data, label: { pdf: 'PDF', html: _t('Trang web'), txt: _t('Văn bản'), md: 'Markdown' }[ext] });
+    const data = ext === 'docx' ? await Docx.toDataUrl(A.editor, { title: cur.title, lang, load: assetToData }) : ext === 'txt' ? (cur.title ? cur.title + '\n\n' : '') + A.ed.text() : ext === 'md' ? (cur.title ? `# ${cur.title}\n\n` : '') + toMarkdown(A.editor) : await exportHtml();
+    const path = await db.exportFile({ name: titleOf(cur), ext, data, label: { pdf: 'PDF', docx: 'Word', html: _t('Trang web'), txt: _t('Văn bản'), md: 'Markdown' }[ext] });
     if (path) toast(_t('Đã xuất: {p}', { p: typeof path === 'string' ? path : ext.toUpperCase() }));
   } catch (e) { toast(_t('Xuất file lỗi: {e}', { e: e.message })); }
 }
@@ -1163,6 +1223,7 @@ $('#export').onclick = exportDialog;
 $('#more').onclick = e => cur && menu(e.currentTarget, [
   { t: _t('Thêm trang con'), i: 'plus', run: () => newPage(cur.id) },
   { t: _t('Thêm trang vẽ con'), i: 'board', run: () => newPage(cur.id, { type: 'board' }) },
+  lockItem(cur.id),
   { t: _t('Mở thư mục các trang'), i: 'folder', run: () => db.openDir() },
   '-',
   { t: _t('Xóa trang'), i: 'trash', danger: true, run: () => deletePage(cur.id) }

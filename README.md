@@ -19,7 +19,7 @@ Works offline, needs no account, and keeps your data on your own PC.
 
 ### Notes
 
-A familiar, Word-style editor with headings, lists, checklists, tables, images, highlights and links. Type `/` to insert anything quickly. Nest pages inside pages, and jump around with the outline on the right. Export to PDF, HTML, Markdown or TXT.
+A familiar, Word-style editor with headings, lists, checklists, tables, images, highlights and links. Type `/` to insert anything quickly. Nest pages inside pages, and jump around with the outline on the right. Lock a page so it can't be deleted by accident. Export to PDF, Word, HTML, Markdown or TXT.
 
 <img src="docs/note.png" alt="A note with headings, lists and a checklist" width="880">
 
@@ -105,6 +105,7 @@ Code comments are in Vietnamese.
 | `src/app.js` | Sidebar, pages, search, export |
 | `src/editor.js` | Note editor |
 | `src/board.js` | Whiteboard |
+| `src/docx.js` | Word (.docx) export |
 | `src/tasks.js`, `src/lunar.js` | To-dos and the lunar calendar |
 | `src/theme.js`, `src/motion.js`, `src/style.css` | Colors, motion, styling |
 | `src/profile.js`, `src/tour.js`, `src/help.js` | Welcome screen, first-run tips, settings, F1 guide |

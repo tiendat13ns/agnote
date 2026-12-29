@@ -310,15 +310,45 @@ function createBoard(host, hooks) {
     world.setAttribute('transform', `translate(${view.x} ${view.y}) scale(${view.z})`);
     world.style.setProperty('--mw', 1 / view.z + 'px');
     paintMap();
-    const g = 24 * view.z;
-    host.style.backgroundSize = `${g}px ${g}px`;
-    host.style.backgroundPosition = `${view.x}px ${view.y}px`;
-    host.classList.toggle('nodots', view.z < 0.45);
+    paintDots();
     const pc = view.z * 100;
     zv.textContent = (pc < 9.95 ? +pc.toFixed(pc < 1 ? 2 : 1) : Math.round(pc)) + '%';
     drawUI();
     if (editing) placeEditCaret();
   }
+  // Chấm nền luôn hiện ở mọi mức zoom: thu nhỏ thì cứ cách một chấm lại mờ dần một chấm, nên không bao giờ dày đặc.
+  // Mỗi ô nền có 4 chấm: 1 chấm giữ lại, 3 chấm xen kẽ (độ đậm --da)
+  function paintDots() {
+    let g = 24 * view.z;
+    while (g < 16) g *= 2;
+    const x = view.x + 12 * view.z - g, y = view.y + 12 * view.z - g;
+    host.style.setProperty('--da', Math.min(100, (g - 16) / 8 * 100).toFixed(1) + '%');
+    host.style.backgroundSize = `${2 * g}px ${2 * g}px`;
+    host.style.backgroundPosition = [[x, y], [x + g, y], [x, y + g], [x + g, y + g]].map(p => `${p[0]}px ${p[1]}px`).join();
+  }
+  // Lướt êm tới chỗ mới thay vì nhảy: dùng cho bản đồ nhỏ (chuột nhích 1px là bảng đi vài chục px) và con lăn chuột (đi từng nấc).
+  // Có gì khác đổi khung nhìn giữa chừng (phóng to, kéo bảng, mở trang khác) thì thôi lướt
+  let glide = null;
+  function glideTo(x, y) {
+    if (Motion.reduced()) { view.x = x; view.y = y; applyView(); return; }
+    if (glide && sameView(glide.at)) { glide.x = x; glide.y = y; return; }
+    const g = glide = { x, y, at: { ...view }, t: performance.now() };
+    const step = now => {
+      if (glide !== g) return;
+      if (!sameView(g.at)) { glide = null; return; }
+      const k = 1 - Math.exp(-Math.min(50, Math.max(1, now - g.t)) / 45);
+      g.t = now;
+      view.x += (g.x - view.x) * k;
+      view.y += (g.y - view.y) * k;
+      const end = Math.hypot(g.x - view.x, g.y - view.y) < 0.4;
+      if (end) { view.x = g.x; view.y = g.y; glide = null; }
+      g.at = { ...view };
+      applyView();
+      if (!end) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  const sameView = v => v.x === view.x && v.y === view.y && v.z === view.z;
   let viewT;
   function viewChanged() { clearTimeout(viewT); viewT = setTimeout(() => hooks.onChange(), 800); }
   const local = e => { const r = svg.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
@@ -689,8 +719,7 @@ function createBoard(host, hooks) {
     if (!mapGeo) return;
     const m = mapCv.getBoundingClientRect(), r = svg.getBoundingClientRect();
     const wx = (e.clientX - m.left - mapGeo.ox) / mapGeo.s, wy = (e.clientY - m.top - mapGeo.oy) / mapGeo.s;
-    view.x = r.width / 2 - wx * view.z; view.y = r.height / 2 - wy * view.z;
-    applyView();
+    glideTo(r.width / 2 - wx * view.z, r.height / 2 - wy * view.z);
   }
   let mapDrag = false;
   mapEl.addEventListener('pointerdown', e => {
@@ -813,6 +842,7 @@ function createBoard(host, hooks) {
     if (editing) finishEdit();
     if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
     if (e.button === 2) return;
+    glide = null;   // chạm vào bảng là dừng lướt
     svg.setPointerCapture(e.pointerId);
     const p = toWorld(e);
     if (e.button === 1 || space || tool === 'hand') {
@@ -1002,9 +1032,11 @@ function createBoard(host, hooks) {
     if (e.ctrlKey || e.metaKey) zoomAt(Math.exp(-e.deltaY * 0.0025), l.x, l.y);
     else {
       const k = e.deltaMode === 1 ? 20 : 1;
-      view.x -= (e.shiftKey ? e.deltaY : e.deltaX) * k;
-      view.y -= (e.shiftKey ? 0 : e.deltaY) * k;
-      applyView();
+      const dx = (e.shiftKey ? e.deltaY : e.deltaX) * k, dy = (e.shiftKey ? 0 : e.deltaY) * k;
+      // Con lăn chuột đi từng nấc lớn thì lướt; bàn di chuột gửi bước nhỏ liên tục thì theo ngay
+      const on = glide && sameView(glide.at);
+      if (on || Math.hypot(dx, dy) >= 40) glideTo((on ? glide.x : view.x) - dx, (on ? glide.y : view.y) - dy);
+      else { view.x -= dx; view.y -= dy; applyView(); }
       viewChanged();
     }
   }, { passive: false });

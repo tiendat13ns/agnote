@@ -51,6 +51,7 @@ I18N_DICT.es = {
   'Xóa {n} trang': 'Eliminar {n} páginas', 'Đã chuyển {n} trang vào Thùng rác': '{n} páginas movidas a la Papelera', 'Đã chuyển vào Thùng rác': 'Movida a la Papelera',
   'Đã chọn {n} trang': '{n} páginas seleccionadas', 'Tùy chọn': 'Opciones', 'Thêm trang con': 'Añadir subpágina', 'Kết quả tìm kiếm': 'Resultados de búsqueda', 'Không có trang nào khớp': 'Ninguna página coincide',
   'Đã ghim': 'Fijadas', 'Trang': 'Páginas', 'Mở': 'Abrir', 'Thêm trang vẽ con': 'Añadir pizarra hija', 'Bỏ ghim': 'Desfijar', 'Ghim lên đầu': 'Fijar arriba',
+  'Mở ra sửa tiếp bằng Word': 'Ábrelo y sigue editando en Word', 'Tên trang': 'Nombre de la página', 'Khóa, không cho xóa': 'Bloquear para no eliminar', 'Mở khóa': 'Desbloquear', 'Đang khóa, không xóa được': 'Bloqueada, no se puede eliminar', 'Đã khóa, trang này không xóa được cho tới khi mở khóa': 'Bloqueada. Esta página no se puede eliminar hasta que la desbloquees', 'Đã mở khóa': 'Desbloqueada', 'Trang "{t}" đang khóa, hãy mở khóa trước khi xóa': '"{t}" está bloqueada. Desbloquéala antes de eliminarla', 'Không xóa được vì trang con "{t}" đang khóa': 'No se puede eliminar: la subpágina "{t}" está bloqueada', 'Các trang đã chọn đang khóa hoặc có trang con đang khóa nên không xóa được': 'Las páginas seleccionadas están bloqueadas o tienen una subpágina bloqueada, así que no se pueden eliminar', 'Giữ lại {n} trang đã chọn vì đang khóa hoặc có trang con đang khóa.': 'Se conservan {n} páginas seleccionadas por estar bloqueadas o tener una subpágina bloqueada.',
   'Xuất file…': 'Exportar…', 'Xóa trang': 'Eliminar página', 'Xóa {n} trang đã chọn': 'Eliminar {n} páginas seleccionadas', 'Bỏ chọn': 'Quitar selección', 'ảnh': 'imagen',
   'Xuất bảng vẽ ra file': 'Exportar la pizarra a un archivo',   'Ảnh PNG': 'Imagen PNG', 'Ảnh vector SVG': 'Imagen vectorial SVG', 'Đã xuất: {p}': 'Exportado: {p}', 'Xuất file lỗi: {e}': 'Error al exportar: {e}', 'Xuất trang ra file': 'Exportar la página a un archivo',
   'Chọn định dạng. File được lưu vào nơi bạn chọn, mặc định là thư mục Documents.': 'Elige un formato. El archivo se guarda donde elijas; por defecto, en Documentos.',
@@ -163,7 +164,7 @@ I18N_HELP.es = [
   <li>Haz clic en una imagen y <b>arrastra sus esquinas</b> para cambiar el tamaño. La barra pequeña tiene los tamaños Pequeña / Mediana / Ancha / Original.</li>
 </ul>
 <h4>Exportar</h4>
-<p>El botón de descarga de arriba, o <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>: exporta a PDF, HTML, Markdown o TXT.</p>` },
+<p>El botón de descarga de arriba, o <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>: exporta a PDF, Word (editable), HTML, Markdown o TXT.</p>` },
   {
     id: 'board', t: 'Pizarras', html: `
 <h4>Herramientas (barra inferior)</h4>
@@ -234,8 +235,10 @@ I18N_HELP.es = [
 <h4>Ordenar páginas</h4>
 <ul>
   <li><b>Arrastra y suelta</b> páginas en la barra lateral: suéltalas en el borde superior / inferior para reordenar, o en el centro de una página para convertirlas en subpágina.</li>
-  <li>El botón <b>+</b> junto a una página añade una subpágina. El botón <b>…</b> o el clic derecho abren el menú: fijar, exportar, eliminar…</li>
+  <li>El botón <b>+</b> junto a una página añade una subpágina. El botón <b>…</b> o el clic derecho abren el menú: fijar, bloquear, exportar, eliminar…</li>
   <li><b>Fija</b> las páginas que más usas para que estén siempre en "Fijadas", arriba.</li>
+  <li><b>Bloquea</b> una página importante para no eliminarla por error: aparece un candado junto a su nombre y tampoco se puede eliminar su página padre. Puedes seguir escribiendo y dibujando en ella. Elige <b>Desbloquear</b> en el mismo menú cuando quieras eliminarla.</li>
+  <li>El nombre de la nota está en la barra superior; haz clic en él para cambiarlo. Si no tiene nombre, se muestra su primera línea de texto.</li>
   <li>La ruta de arriba muestra dentro de qué página está la actual; púlsala para volver a la página padre.</li>
 </ul>
 <h4>Abrir dos páginas lado a lado</h4>

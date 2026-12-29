@@ -63,7 +63,7 @@ I18N_HELP.vi = [
   <li>Bấm vào ảnh rồi <b>kéo 4 góc</b> để phóng to, thu nhỏ tùy ý. Thanh nhỏ có sẵn cỡ Nhỏ / Vừa / Rộng / Gốc.</li>
 </ul>
 <h4>Xuất file</h4>
-<p>Nút tải xuống ở góc trên, hoặc <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>: xuất ra PDF, HTML, Markdown hoặc TXT.</p>` },
+<p>Nút tải xuống ở góc trên, hoặc <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>: xuất ra PDF, Word (sửa tiếp được), HTML, Markdown hoặc TXT.</p>` },
   {
     id: 'board', t: 'Bảng vẽ', html: `
 <h4>Công cụ (thanh dưới cùng)</h4>
@@ -134,8 +134,10 @@ I18N_HELP.vi = [
 <h4>Sắp xếp trang</h4>
 <ul>
   <li><b>Kéo thả</b> trang ở thanh bên: thả vào mép trên / dưới để đổi thứ tự, thả vào giữa một trang để thành trang con.</li>
-  <li>Nút <b>+</b> cạnh tên trang để thêm trang con. Nút <b>…</b> hoặc chuột phải để mở menu: ghim, xuất file, xóa…</li>
+  <li>Nút <b>+</b> cạnh tên trang để thêm trang con. Nút <b>…</b> hoặc chuột phải để mở menu: ghim, khóa, xuất file, xóa…</li>
   <li><b>Ghim</b> trang hay dùng để nó luôn nằm ở mục "Đã ghim" trên cùng.</li>
+  <li><b>Khóa</b> trang quan trọng để khỏi xóa nhầm: cạnh tên trang hiện ổ khóa nhỏ, trang cha của nó cũng không xóa được. Vẫn viết và vẽ trong trang bình thường. Khi muốn xóa thì chọn <b>Mở khóa</b> trong cùng menu.</li>
+  <li>Tên trang ghi chú nằm ở thanh trên cùng, bấm vào để sửa. Trang chưa đặt tên thì hiện dòng chữ đầu tiên của trang.</li>
   <li>Thanh đường dẫn ở góc trên cho biết trang đang nằm trong trang nào, bấm để quay lại trang cha.</li>
 </ul>
 <h4>Mở hai trang cạnh nhau</h4>

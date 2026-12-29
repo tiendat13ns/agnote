@@ -51,6 +51,7 @@ I18N_DICT.en = {
   'Xóa {n} trang': 'Delete {n} pages', 'Đã chuyển {n} trang vào Thùng rác': 'Moved {n} pages to the Recycle Bin', 'Đã chuyển vào Thùng rác': 'Moved to the Recycle Bin',
   'Đã chọn {n} trang': '{n} pages selected', 'Tùy chọn': 'Options', 'Thêm trang con': 'Add subpage', 'Kết quả tìm kiếm': 'Search results', 'Không có trang nào khớp': 'No matching pages',
   'Đã ghim': 'Pinned', 'Trang': 'Pages', 'Mở': 'Open', 'Thêm trang vẽ con': 'Add board subpage', 'Bỏ ghim': 'Unpin', 'Ghim lên đầu': 'Pin to top',
+  'Mở ra sửa tiếp bằng Word': 'Open and keep editing in Word', 'Tên trang': 'Page name', 'Khóa, không cho xóa': 'Lock against deletion', 'Mở khóa': 'Unlock', 'Đang khóa, không xóa được': 'Locked, can\'t be deleted', 'Đã khóa, trang này không xóa được cho tới khi mở khóa': 'Locked. This page can\'t be deleted until you unlock it', 'Đã mở khóa': 'Unlocked', 'Trang "{t}" đang khóa, hãy mở khóa trước khi xóa': '"{t}" is locked. Unlock it before deleting', 'Không xóa được vì trang con "{t}" đang khóa': 'Can\'t delete: the subpage "{t}" is locked', 'Các trang đã chọn đang khóa hoặc có trang con đang khóa nên không xóa được': 'The selected pages are locked or have a locked subpage, so they can\'t be deleted', 'Giữ lại {n} trang đã chọn vì đang khóa hoặc có trang con đang khóa.': 'Keeping {n} selected page(s) that are locked or have a locked subpage.',
   'Xuất file…': 'Export…', 'Xóa trang': 'Delete page', 'Xóa {n} trang đã chọn': 'Delete {n} selected pages', 'Bỏ chọn': 'Clear selection', 'ảnh': 'image',
   'Xuất bảng vẽ ra file': 'Export board to a file',   'Ảnh PNG': 'PNG image', 'Ảnh vector SVG': 'SVG vector image', 'Đã xuất: {p}': 'Exported: {p}', 'Xuất file lỗi: {e}': 'Export failed: {e}', 'Xuất trang ra file': 'Export page to a file',
   'Chọn định dạng. File được lưu vào nơi bạn chọn, mặc định là thư mục Documents.': 'Pick a format. The file is saved where you choose, Documents by default.',
@@ -163,7 +164,7 @@ I18N_HELP.en = [
   <li>Click an image and <b>drag its corners</b> to resize freely. The small bar has Small / Medium / Wide / Original presets.</li>
 </ul>
 <h4>Export</h4>
-<p>The download button at the top, or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>: export to PDF, HTML, Markdown or TXT.</p>` },
+<p>The download button at the top, or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>: export to PDF, Word (still editable), HTML, Markdown or TXT.</p>` },
   {
     id: 'board', t: 'Boards', html: `
 <h4>Tools (bottom bar)</h4>
@@ -234,8 +235,10 @@ I18N_HELP.en = [
 <h4>Organizing pages</h4>
 <ul>
   <li><b>Drag and drop</b> pages in the sidebar: drop on the top / bottom edge to reorder, drop on the middle of a page to make it a subpage.</li>
-  <li>The <b>+</b> button next to a page adds a subpage. The <b>…</b> button or a right-click opens the menu: pin, export, delete…</li>
+  <li>The <b>+</b> button next to a page adds a subpage. The <b>…</b> button or a right-click opens the menu: pin, lock, export, delete…</li>
   <li><b>Pin</b> pages you use often so they stay in "Pinned" at the top.</li>
+  <li><b>Lock</b> an important page so it can't be deleted by mistake: a small padlock appears next to its name, and its parent page can't be deleted either. You can still write and draw in it. Choose <b>Unlock</b> in the same menu when you want to delete it.</li>
+  <li>The name of a note is in the top bar; click it to change it. A note without a name shows its first line of text instead.</li>
   <li>The path at the top shows which page the current one is inside; click it to go back to the parent.</li>
 </ul>
 <h4>Open two pages side by side</h4>
